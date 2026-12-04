@@ -1,0 +1,849 @@
+# Step 3B assembly sidecar (machine-readable; not part of the rendered report).
+report_governance:
+  schema_id: CODE-LEVEL-RESILIENCY-ASSESSMENT-REPORT
+  schema_version: 1.17.0
+  schema_path: grounding/governance/assessment-report-schema.md
+  schema_validation: passed
+  generated_by_phase: Step 3B
+  artifact_type: assessment_documentation
+  implementation_artifact: false
+  template_path: grounding/governance/templates/code-level-resiliency-assessment-template.md
+  source_artifacts:
+  - path: .copilot-tracking/research/2026-11-12/meitem-service-research.md
+    sha256: 45a8fc9dfee50ea441a34d7322e6563926a49d2f4ea4b7ea544d7e68ef6888fd
+  - path: .copilot-tracking/reviews/2026-11-12/meitem-service-research-review.md
+    sha256: 25fae178680638535ae874144585d6e6223aad0c84b61d5761bf8c8a14da4638
+  - path: .copilot-tracking/plans/2026-11-12/meitem-service-remediation-plan.instructions.md
+    sha256: cac7ca3883e798ea9e7bbd26adacb38f7508f8db63eb505b6835b6facf5cfdf4
+  context_artifacts:
+  - path: application-context/application-architecture-context.yml
+    sha256: 43bc96952b00bf84d36a0c3ff29639b9227fd9cb6a236fabd7debf6b7f83e0b6
+  - path: application-context/assessment-context.md
+    sha256: 75068cfbfc5994a365b795f19173d2f8ec8926c9bbc3a68b69327250b934383a
+  - path: application-context/assessment-scope-context.yml
+    sha256: 31ab1c53f91688dffe5c7f3ce11bc639496148bb8e0c7723d6c9ead9b5f4764a
+  - path: application-context/reference-architecture-registry.yml
+    sha256: abf1950649e75b386bcf509743ad26a07bf30b1871dbfae16d0961c02581068e
+  - path: grounding/registry/microsoft-pattern-registry.yml
+    sha256: f72447160428726174a6fbe8bc39742ee00de89041db38dec05289bbc0dc8e4f
+  - path: grounding/governance/assessment-scope-schema.yml
+    sha256: 9dce01ff03ea76aa633de9a9d301f5cc926686e3fc491acba02d3607f12cd275
+  - path: grounding/governance/remediation-prioritization.md
+    sha256: 8805b3c17f2cdbc83e3a766c584980074ec3391c289389667040ba385a0ab4e1
+  - path: grounding/exclusions/pcf-code-assessment-exclusion.md
+    sha256: 475b9380c4a2397cf07362d7f02bc282c49f9e7aaef44651176243c15e816a5e
+  - path: grounding/governance/phase-handoff-schema.yml
+    sha256: 5cf2c9aee5a1d2f483cf8762df24bbde91c94fa86585507da8de6a08260d76ae
+  solution_architecture_context: not_supplied
+  applied_report_preferences:
+    finding_selection:
+      mode: all_priorities
+      include_priorities:
+      - P0
+      - P1
+      - P2
+      - P3
+      include_conditional_findings: true
+      include_verified_controls: false
+      include_evidence_gaps: true
+      excluded_priority_behavior: omit_from_filtered_report
+    testing_output:
+      mode: hidden
+      show_test_findings: true
+      show_test_code: false
+      show_validation_commands: false
+      show_acceptance_criteria: false
+      show_validation_evidence: false
+      include_consolidated_validation_strategy: false
+    finding_classification_output:
+      include_resiliency_findings: true
+      include_non_resiliency_findings: true
+      report_section_order:
+      - resiliency
+      - non_resiliency
+      priority_order_within_each_class:
+      - P0
+      - P1
+      - P2
+      - P3
+      non_resiliency_allowed_priorities:
+      - P2
+      - P3
+report_assembly_manifest:
+  report_path: .copilot-tracking/plans/reports/11-12-2026-meitem-service-code-level-resiliency-assessment.md
+  selected_priorities:
+  - P0
+  - P1
+  - P2
+  - P3
+  omitted_priorities: []
+  selected_finding_ids:
+  - F-005
+  - F-007
+  - F-008
+  - F-009
+  - F-010
+  - F-001
+  - F-002
+  - F-003
+  - F-004
+  - F-006
+  - F-011
+  - F-012
+  - F-013
+  - F-014
+  - F-015
+  - F-018
+  - F-016
+  - F-017
+  - F-019
+  - F-020
+  - F-021
+  - F-022
+  - F-023
+  - F-024
+  selected_change_ids:
+  - CHANGE-AA-005
+  - CHANGE-AA-007
+  - CHANGE-AA-008
+  - CHANGE-AA-009
+  - CHANGE-AA-010
+  - CHANGE-AA-001
+  - CHANGE-AA-002
+  - CHANGE-AA-003
+  - CHANGE-AA-004
+  - CHANGE-AA-006
+  - CHANGE-AA-011
+  - CHANGE-AA-012
+  - CHANGE-AA-013
+  - CHANGE-AA-014
+  - CHANGE-AA-015
+  - CHANGE-AA-018
+  - CHANGE-AA-016
+  - CHANGE-AA-017
+  - CHANGE-AA-019
+  - CHANGE-AA-020
+  - CHANGE-AA-021
+  - CHANGE-AA-022
+  - CHANGE-AA-023
+  - CHANGE-AA-024
+  expected_finding_count: 24
+  display_id_map:
+  - display_id: P0-001
+    finding_id: F-005
+    change_ids:
+    - CHANGE-AA-005
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-004
+    change_priorities:
+    - P0
+    category: Health Probes / GLB Readiness
+    microsoft_pattern_id: MSFT-HEALTH-001
+  - display_id: P0-002
+    finding_id: F-007
+    change_ids:
+    - CHANGE-AA-007
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-006
+    change_priorities:
+    - P0
+    category: Scheduled Jobs / Workload Ownership
+    microsoft_pattern_id: MSFT-LEADER-001
+  - display_id: P0-003
+    finding_id: F-008
+    change_ids:
+    - CHANGE-AA-008
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-003
+    change_priorities:
+    - P0
+    category: Regional Ownership / Data Placement
+    microsoft_pattern_id: null
+  - display_id: P0-004
+    finding_id: F-009
+    change_ids:
+    - CHANGE-AA-009
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-006
+    change_priorities:
+    - P0
+    category: Data Integrity / Idempotency
+    microsoft_pattern_id: null
+  - display_id: P0-005
+    finding_id: F-010
+    change_ids:
+    - CHANGE-AA-010
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-DUR-003
+    change_priorities:
+    - P0
+    category: Data Integrity / Idempotency
+    microsoft_pattern_id: MSFT-AKSSCHED-001
+  - display_id: P1-001
+    finding_id: F-001
+    change_ids:
+    - CHANGE-AA-001
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-002
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-002
+    finding_id: F-002
+    change_ids:
+    - CHANGE-AA-002
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-003
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-003
+    finding_id: F-003
+    change_ids:
+    - CHANGE-AA-003
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-003
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-BULKHEAD-001
+  - display_id: P1-004
+    finding_id: F-004
+    change_ids:
+    - CHANGE-AA-004
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-009
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-BULKHEAD-001
+  - display_id: P1-005
+    finding_id: F-006
+    change_ids:
+    - CHANGE-AA-006
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-007
+    change_priorities:
+    - P1
+    category: Graceful Shutdown / Work Draining
+    microsoft_pattern_id: MSFT-AKSSCHED-001
+  - display_id: P1-006
+    finding_id: F-011
+    change_ids:
+    - CHANGE-AA-011
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-004
+    change_priorities:
+    - P1
+    category: Data Integrity / Idempotency
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-007
+    finding_id: F-012
+    change_ids:
+    - CHANGE-AA-012
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-DUR-001
+    change_priorities:
+    - P1
+    category: Kafka / Event Delivery
+    microsoft_pattern_id: MSFT-PUBSUB-001
+  - display_id: P1-008
+    finding_id: F-013
+    change_ids:
+    - CHANGE-AA-013
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-004
+    change_priorities:
+    - P1
+    category: Kafka / Event Delivery
+    microsoft_pattern_id: MSFT-APIDESIGN-001
+  - display_id: P1-009
+    finding_id: F-014
+    change_ids:
+    - CHANGE-AA-014
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-001
+    change_priorities:
+    - P1
+    category: Failure Handling / Outcome Reporting
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P1-010
+    finding_id: F-015
+    change_ids:
+    - CHANGE-AA-015
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-008
+    change_priorities:
+    - P1
+    category: Observability
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P1-011
+    finding_id: F-018
+    change_ids:
+    - CHANGE-AA-018
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-009
+    change_priorities:
+    - P1
+    category: Resource Management / Memory Bounds
+    microsoft_pattern_id: MSFT-RESOURCE-001
+  - display_id: P2-001
+    finding_id: F-016
+    change_ids:
+    - CHANGE-AA-016
+    classification: resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-OBS-001
+    change_priorities:
+    - P2
+    category: Observability
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P2-002
+    finding_id: F-017
+    change_ids:
+    - CHANGE-AA-017
+    classification: resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-ASSURE-001
+    change_priorities:
+    - P2
+    category: Testing / Failure Verification
+    microsoft_pattern_id: MSFT-FMA-001
+  - display_id: P2-003
+    finding_id: F-019
+    change_ids:
+    - CHANGE-AA-019
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Data Integrity / Concurrency Control
+    microsoft_pattern_id: MSFT-THROTTLE-001
+  - display_id: P2-004
+    finding_id: F-020
+    change_ids:
+    - CHANGE-AA-020
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Request State / Thread Safety
+    microsoft_pattern_id: MSFT-RESOURCE-001
+  - display_id: P2-005
+    finding_id: F-021
+    change_ids:
+    - CHANGE-AA-021
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Security / Configuration Hygiene
+    microsoft_pattern_id: MSFT-KVBEST-001
+  - display_id: P2-006
+    finding_id: F-022
+    change_ids:
+    - CHANGE-AA-022
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Security / Configuration Hygiene
+    microsoft_pattern_id: MSFT-KVBEST-001
+  - display_id: P2-007
+    finding_id: F-023
+    change_ids:
+    - CHANGE-AA-023
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Config Server / Startup Configuration
+    microsoft_pattern_id: MSFT-EXTCONFIG-001
+  - display_id: P2-008
+    finding_id: F-024
+    change_ids:
+    - CHANGE-AA-024
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Build / Packaging
+    microsoft_pattern_id: MSFT-RELENG-001
+  sections:
+  - assessment_overview
+  - resiliency_recommendations
+  - non_resiliency_recommendations
+  - evidence_gap_analysis
+  - full_finding_matrix
+  - standards_alignment
+  assembly_status:
+    report_initialized: true
+    completed_sections:
+    - assessment_overview
+    - resiliency_recommendations
+    - non_resiliency_recommendations
+    - evidence_gap_analysis
+    - full_finding_matrix
+    - standards_alignment
+    completed_finding_ids:
+    - F-005
+    - F-007
+    - F-008
+    - F-009
+    - F-010
+    - F-001
+    - F-002
+    - F-003
+    - F-004
+    - F-006
+    - F-011
+    - F-012
+    - F-013
+    - F-014
+    - F-015
+    - F-018
+    - F-016
+    - F-017
+    - F-019
+    - F-020
+    - F-021
+    - F-022
+    - F-023
+    - F-024
+    recovery_count: 0
+    final_validation_complete: true
+    pre_final_regenerations: []
+report_metadata:
+  application: MEITEM (Merchandising Item)
+  assessment_date: '2026-11-12'
+  repository_scope: meitem-service
+  current_deployment: Active-standby; West US primary (active), East US disaster recovery (standby); same application artifact in both regions.
+  approved_target_deployment: Active-active; West US 2 and West US both active with multi-active traffic; same application artifact in both regions.
+  language_and_framework: Java 17; Spring Boot 3.3.4 (servlet MVC and GraphQL, Spring Data MongoDB, Spring Kafka producer, WebClient and RestTemplate clients, Azure Storage Blob SDK, JDBC for IBM Db2);
+    Gradle 7.6.1 wrapper; repository_root source
+  runtime_platform: Containers on AKS (approved context execution_platform aks; not repository-verified because deployment configuration is not assessed)
+  report_version: '1.0'
+  report_title: Code-Level Resiliency Assessment
+  filtered_view: false
+  microservice_slug: meitem-service
+  report_date_prefix: 11-12-2026
+  run_date: '2026-11-12'
+  assessment_run_id: meitem-service-2026-11-12-001
+  assessment_snapshot:
+    type: workspace_snapshot
+    identifier: sha256:6ff06337047c21281e7361e555d14a971a7d5483393a3c228c715d6f0146e550
+    provenance: workspace_generated
+    git_commit_sha: not_applicable
+  repository_root_prefix_removed: source/
+  standards_verified_against_step2_sha256:
+  - grounding/master/springboot-aks-active-active-master.md 4.0.0
+  - grounding/dependencies/springboot-mongodb.md 1.1.0
+  - grounding/dependencies/springboot-confluent-kafka.md 3.2.0
+  - grounding/dependencies/springboot-storage-blob.md 2.2.0
+  - grounding/dependencies/springboot-apim.md 2.2.0
+  - grounding/dependencies/springboot-http-client.md 2.2.0
+  - grounding/dependencies/jvm-runtime-resiliency.md 1.1.0
+  - grounding/dependencies/springboot-aks-istio.md 2.2.0
+  prioritization_policy: grounding/governance/remediation-prioritization.md AA-REMEDIATION-PRIORITY 1.3.0; every change rule_id found in the policy text
+  pcf_exclusion_applied: grounding/exclusions/pcf-code-assessment-exclusion.md; Step 2 pcf_findings 0; none rendered
+  external_configuration_sources: none declared and no Config Server client detected; the Resolved via local configuration equivalent subsection is omitted per schema
+  kafka_operating_scenario:
+    value: independent_regional_active_active
+    policy_id: KAFKA-OPERATING-SCENARIO
+    policy_version: 3.4.0
+    rule_id: KAFKA-SCENARIO-006
+    validation_status: consistent
+    source: approved_application_architecture_context
+    regional_processing_model: multi_active
+    processing_model: stateless_producer
+    rendered_as: Operating scenario overview bullet
+  deployment_evolution:
+    source: active_standby westus primary active, eastus disaster_recovery standby
+    target: active_active westus2 active, westus active (multi_active)
+    rendered_separately: true
+  atlas_kafka_scenario:
+    policy_id: MONGODB-ATLAS-KAFKA-OPERATING-SCENARIO
+    policy_version: 1.0.0
+    source_deployment_model: replica_set
+    target_deployment_model: global_cluster
+    zones:
+    - westus2-zone (highest priority westus2)
+    - westus-zone (highest priority westus)
+    single_primary_per_shard: true
+    unrestricted_multi_primary_per_record: false
+    resolution_status: consistent
+    deployed_topology_verified: false
+  mongodb_scope_bindings:
+  - MDB-INT-001 mongodb in_scope native_mongodb atlas (primary)
+  - MDB-INT-002 mongodb in_scope native_mongodb atlas (secondary)
+  - MDB-INT-003 mongodb in_scope native_mongodb atlas (Liquibase)
+  architecture_conflict: ARCH-CONFLICT-001 (IBM Db2 role) open; rendered only as an external evidence-gap row and plain-language notes; Db2 paths not assessed
+  health_and_probe_emphasis:
+    user_emphasis: health checks and probes (presentation only)
+    overview_paragraph: '54 health-probe controls: 20 non_compliant, 7 compliant, 6 not_assessed, 21 not_applicable (Step 2 health_probe_coverage; Step 3A health_probe_plan_coverage)'
+    findings:
+      F-005: P0-001
+      F-004: P1-004
+      F-006: P1-005
+      F-015: P1-010
+      F-016: P2-001
+      F-017: P2-002
+      F-021: P2-005
+      F-023: P2-007
+    categories:
+    - Health Probes / GLB Readiness
+    - Graceful Shutdown / Work Draining
+    - Observability
+    - Testing / Failure Verification
+    evidence_gap_rows_available:
+    - '`application.yml` management block and probe settings'
+    - 'Shutdown behavior: absent shutdown keys, `AsyncConfig.java`, `ExecutorConfig.java`, and the static item-list pool'
+    - Custom `/item/health/jdbc` endpoint and filters on probe paths
+    evidence_gap_rows_external:
+    - Kubernetes liveness, readiness, and startup probe paths, thresholds, and timeouts in each region
+    - Pod termination grace period, preStop hook, and container entrypoint signal handling
+    - Deployment values of the token-validation exclusion list, the security switch, and the forbidden URL list
+    not_planned_health_items_preserved: startup probe group not added (APP-AA-013 not_assessed, AKS-ISTIO-002 compliant); deployed probes and termination grace remain external evidence (EG-G-001)
+    operating_model_emphasis: active-active target (Atlas Global Cluster, zones westus2-zone and westus-zone, single primary per shard; KAFKA-SCENARIO-006 independent regional clusters, producer only);
+      header renders source and target separately
+schema_conformance:
+  schema_id: CODE-LEVEL-RESILIENCY-ASSESSMENT-REPORT
+  schema_version: 1.17.0
+  required_sections_present: true
+  required_section_order_valid: true
+  required_finding_fields_present: true
+  summary_counts_reconcile: true
+  finding_matrix_reconciles: true
+  unsupported_findings_added: false
+  priorities_changed: false
+  infrastructure_findings_added: false
+  pcf_findings_added: false
+  report_written_by_step_3b: true
+  delegated_to_task_implementor: false
+  target_paths_present: true
+  original_line_ranges_present: true
+  original_source_excerpts_present: true
+  original_source_matches_step_2: true
+  illustrative_code_matches_step_3a: true
+  original_and_proposed_code_separated: true
+  invented_source_excerpts: false
+  illustrative_code_status_present: true
+  generated_proposals_contain_code: true
+  narrative_only_code_blocks_rendered: false
+  targeted_discovery_reasons_present: true
+  invalid_generated_proposals: 0
+  reference_architecture_registry_supplied: true
+  reference_architecture_registry_lifecycle_status: approved
+  reference_architecture_table_rendered: true
+  reference_architecture_source: approved_registry
+  reference_architecture_column_order_valid: true
+  reference_architecture_rows:
+  - ARCH-AKS-001
+  - ARCH-APIM-001
+  - ARCH-KAFKA-001
+  - ARCH-STORAGE-001
+  - ARCH-STORAGE-002
+  no_registry_statement_used: false
+  invented_reference_links: 0
+  microsoft_pattern_registry_supplied: true
+  microsoft_pattern_registry_lifecycle_status: approved
+  microsoft_standards_alignment_table_rendered: true
+  microsoft_reference_source: approved_registry
+  invented_microsoft_links: 0
+  microsoft_links_locale_neutral: true
+  microsoft_reference_max_one_per_finding: true
+  alignment_only_patterns_used_as_finding_reference: false
+  priority_heading_labels_from_fixed_set: true
+  invented_priority_labels: 0
+  governance_state_rendered_as_priority_heading: false
+  summary_findings_table_heading_exact: true
+  summary_findings_table_total_row_rendered: true
+  findings_grouped_under_category_headings: true
+  ungrouped_findings: 0
+  finding_matrix_ids_are_anchor_links: true
+  finding_matrix_column_count: 5
+  per_proposal_illustrative_disclaimer_rendered: false
+  illustrative_code_notice_extra_content_rendered: false
+  workspace_root_prefix_rendered_in_paths: false
+  workflow_phase_names_in_sections_1_to_7: 0
+  internal_identifiers_in_sections_1_to_7: 0
+  report_scope_subsection_rendered_only_when_filtered: true
+  deployment_source_and_target_separated: true
+  current_deployment_rendered_from_source: true
+  approved_target_deployment_rendered_from_target: true
+  report_header_block_rendered: true
+  report_header_block_fields_single_line: true
+  overview_bullets_rendered: true
+  overview_bullet_count_within_three_to_five: true
+  overview_bullets_single_line: true
+  overview_subsection_heading_rendered: false
+  finding_severity_field_rendered: false
+  finding_status_field_rendered: false
+  finding_priority_policy_field_rendered: false
+  conditional_findings_declare_conditions: true
+  standards_reference_rendered: false
+  conditional_finding_field_rendered: false
+  targeted_discovery_extra_fields_rendered: false
+  assessment_attributes_subsection_rendered: false
+  assessment_themes_subsection_rendered: false
+  multi_region_coverage_checklist_rendered: false
+  assessment_attributes_table_rendered: false
+  operating_scenario_subsection_rendered: false
+  operating_scenario_table_rendered: false
+  deployment_evolution_subsection_rendered: false
+  repo_scope_name_only: true
+  source_locator_notice_rendered: false
+  target_reported_as_current: false
+  source_reported_as_target: false
+  source_and_target_regions_merged: false
+  dependency_topology_used_as_application_topology: false
+  migration_delta_reported_as_finding: false
+  qualification_policy_id: RESILIENCY-FINDING-QUALIFICATION
+  qualification_policy_version: 1.1.0
+  every_finding_has_classification: true
+  resiliency_findings_have_complete_impact_chain: true
+  non_resiliency_findings_retained: true
+  resiliency_section_precedes_non_resiliency_section: true
+  priority_order_within_each_class:
+  - P0
+  - P1
+  - P2
+  - P3
+  classes_not_intermixed: true
+  class_priority_counts_reconcile: true
+  excluded_unprioritized_finding_ids: []
+  finding_exclusion_disclosed_in_report: false
+  final_report_sanitized: true
+  html_comments_in_final_report: 0
+  html_tags_in_final_report: 0
+  internal_identifiers_in_final_report: 0
+  workflow_references_in_final_report: 0
+  workflow_references_in_proposal_code_comments: 0
+  in_document_links_resolve: true
+  repository_git_metadata_required: false
+  assessment_snapshot_type_valid: true
+  report_assembly_conformance:
+    incremental_assembly_used: true
+    report_manifest_frozen: true
+    selected_findings_written_once: true
+    required_sections_written_once: true
+    duplicate_section_markers: 0
+    duplicate_finding_markers: 0
+    missing_selected_finding_markers: 0
+    unexpected_finding_markers: 0
+    report_reopened_after_write: true
+    final_report_parse_complete: true
+    recovery_count: 0
+  source_rendering_conformance:
+    full_fingerprints_preserved_in_authoritative_artifacts: true
+    fingerprints_displayed_in_report: false
+    original_source_blocks_unmodified: true
+    comments_added_inside_original_source_blocks: false
+    original_source_blocks_verified: 142
+    proposal_blocks_verified: 193
+    excerpt_rendering_note: Each block holds the Step 2 excerpt byte-for-byte without its final line terminator.
+  illustrative_code_conformance:
+    applicable_targets: 207
+    generated_code_blocks_rendered: 193
+    targeted_discovery_targets_rendered: 14
+    not_applicable_targets: 0
+    invalid_generated_proposals: 0
+    narrative_only_code_blocks_rendered: 0
+    hidden_test_targets: 115
+    status: passed
+  report_finding_selection:
+    mode: all_priorities
+    requested_priorities:
+    - P0
+    - P1
+    - P2
+    - P3
+    included_priorities:
+    - P0
+    - P1
+    - P2
+    - P3
+    omitted_priorities: []
+    included_finding_ids:
+    - F-005
+    - F-007
+    - F-008
+    - F-009
+    - F-010
+    - F-001
+    - F-002
+    - F-003
+    - F-004
+    - F-006
+    - F-011
+    - F-012
+    - F-013
+    - F-014
+    - F-015
+    - F-018
+    - F-016
+    - F-017
+    - F-019
+    - F-020
+    - F-021
+    - F-022
+    - F-023
+    - F-024
+    omitted_finding_ids: []
+    included_change_ids:
+    - CHANGE-AA-005
+    - CHANGE-AA-007
+    - CHANGE-AA-008
+    - CHANGE-AA-009
+    - CHANGE-AA-010
+    - CHANGE-AA-001
+    - CHANGE-AA-002
+    - CHANGE-AA-003
+    - CHANGE-AA-004
+    - CHANGE-AA-006
+    - CHANGE-AA-011
+    - CHANGE-AA-012
+    - CHANGE-AA-013
+    - CHANGE-AA-014
+    - CHANGE-AA-015
+    - CHANGE-AA-018
+    - CHANGE-AA-016
+    - CHANGE-AA-017
+    - CHANGE-AA-019
+    - CHANGE-AA-020
+    - CHANGE-AA-021
+    - CHANGE-AA-022
+    - CHANGE-AA-023
+    - CHANGE-AA-024
+    omitted_change_ids: []
+    selection_frozen: true
+    authoritative_findings_changed: false
+    priorities_recalculated: false
+  testing_output_applied:
+    mode: hidden
+    test_targets_hidden: 115
+    test_findings_shown: true
+    step2_test_file_excerpts_rendered_as_evidence: true
+    test_path_configuration_targets_rendered:
+      TGT-022-01: application-test.yml credential removal is the security fix of P2-006
+  validators:
+    schema_current_validator: 'TEMP gen_ms12.py validate() before and after sanitization and again after re-reading from disk: 0 errors (142 excerpts and 193 proposals verified, 0 vocabulary hits, 24 matrix
+      rows); the byte-identical text was first validated as an in-memory simulation'
+    independent_validator: 'indep_ms12.py re-parse of the review and plan: 142/142 excerpts byte-identical to the review and matching their recorded fingerprints (2 redacted excerpts are intentionally not
+      verbatim in source); 193/193 generated non-test proposals present (2 with comment-only rewrites); 114 generated test proposals absent; 14 targeted-discovery lines; 0 HTML comments; 0 internal identifiers
+      including code; 0 angle-bracket tokens in prose; concise-mode word limits met; 24 unique Notes of at most 3 sentences; the health, probe, and shutdown findings and their evidence-gap rows present;
+      report byte-identical to the in-memory simulation'
+    repository_tool: tools/validate_assessment_report.py
+    repository_tool_result_on_report: failed (exit 1)
+    repository_tool_output_on_report: 'exit=1 FAILED: # 7. Implementation Roadmap, # 8. Appendix A: Traceability, <!-- section:appendix-traceability -->, <!-- section:assessment-overview -->, <!-- section:evidence-gap-analysis
+      -->, <!-- section:full-finding-matrix -->, <!-- section:implementation-roadmap -->, <!-- section:non-resiliency-recommendations -->, <!-- section:resiliency-recommendations -->, <!-- section:standards-alignment
+      -->, appendix-traceability:end, appendix-traceability:start, assessment-overview:end, assessment-overview:start, back-to-top count, evidence-gap-analysis:end, evidence-gap-analysis:start, full-finding-matrix:end,
+      full-finding-matrix:start, implementation-roadmap:end, implementation-roadmap:start, non-resiliency-recommendations:end, non-resiliency-recommendations:start, report-header:end, report-header:start,
+      resiliency-recommendations:end, resiliency-recommendations:start, section order, standards-alignment:end, standards-alignment:start'
+    repository_tool_result_on_canonical_template: 'failed (exit 1): exit=1 FAILED: <!-- section:appendix-traceability -->, <!-- section:implementation-roadmap -->, appendix-traceability:end, appendix-traceability:start,
+      back-to-top count, implementation-roadmap:end, implementation-roadmap:start, section order'
+    template_tool: tools/validate_assessment_report_template.py
+    template_tool_result_on_canonical_template: 'failed (exit 1): exit=1 FAILED | - heading must occur once: ## Assessment Overview | - heading must occur once: ## Resiliency-Focused Recommendations | -
+      heading must occur once: ## Non-Resiliency-Focused Recommendations | - heading must occur once: ## Repository and IaC Evidence Gap Analysis | - heading must occur once: ## Full Finding Matrix | -
+      heading must occur once: ## Standards Alignment | - section marker must occur once: <!-- section:implementation-roadmap --> | - heading must occur once: ## Implementation Roadmap | - start marker
+      must occur once: <!-- content:implementation-roadmap:start --> | - end marker must occur once: <!-- content:implementation-roadmap:end --> | - section marker must occur once: <!-- section:appendix-traceability
+      --> | - heading must occur once: ## Appendix A: Traceability | - start marker must occur once: <!-- content:appendix-traceability:start --> | - end marker must occur once: <!-- content:appendix-traceability:end
+      --> | - section order invalid | - back-to-top count invalid | - governance region invalid | - metadata region invalid | - conformance region invalid'
+    repository_tool_failure_basis: Both tools require retired sections 7 and 8 and their markers, '## ' section headings or '[Back to Top](#top)' links, and unsanitized assembly markers in the report. Schema
+      1.17.0 retires sections 7-8, uses H1 numbered sections, moves governance, metadata, and conformance to the sidecar, and requires final sanitization of all markers. Both tools fail the canonical template
+      itself, so they are stale against the schema.
+    repository_tool_used_as_gate: false
+    vocabulary_exemption: 'Framework terms exempted by the schema-current validator: ''shutdown phase'' (Spring lifecycle shutdown phase) and ''endpoint registry'' (Spring Kafka KafkaListenerEndpointRegistry).
+      The validator also keeps its ''durable handoff'' exemption, which this report does not use.'
+    source_snapshot_fingerprint_recomputed: sha256:6FF06337047C21281E7361E555D14A971A7D5483393A3C228C715D6F0146E550 (matches the Step 2 assessment snapshot; 2131 files; source unchanged)
+  presentation_rewrites:
+    narrative_wording_target_ids:
+    - TGT-001-05
+    - TGT-001-08
+    - TGT-001-12
+    - TGT-001-13
+    - TGT-001-14
+    - TGT-001-15
+    - TGT-001-16
+    - TGT-001-17
+    - TGT-001-18
+    - TGT-001-19
+    - TGT-001-20
+    - TGT-001-21
+    - TGT-001-22
+    - TGT-003-09
+    - TGT-004-12
+    - TGT-005-02
+    - TGT-006-01
+    - TGT-006-02
+    - TGT-006-03
+    - TGT-006-05
+    - TGT-008-02
+    - TGT-011-04
+    - TGT-013-03
+    - TGT-014-09
+    - TGT-015-05
+    - TGT-016-01
+    - TGT-016-04
+    - TGT-021-01
+    - TGT-021-06
+    - TGT-023-01
+    - TGT-023-05
+    - TGT-023-08
+    - TGT-024-03
+    proposal_comment_target_ids:
+    - TGT-013-03
+    - TGT-023-01
+    validator_framework_term_exemptions:
+    - shutdown phase (Spring lifecycle term)
+    - endpoint registry (Spring Kafka listener endpoint registry)
+  failed_checks: []
+  status: passed

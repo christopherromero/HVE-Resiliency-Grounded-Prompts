@@ -1,0 +1,2601 @@
+# Step 3B report handoff summary (non-authoritative phase index).
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: assessment_report
+  phase_order: 3B
+  assessment_run_id: meitem-service-2026-11-12-001
+  generated_at: '2026-11-13T09:35:01-08:00'
+  generation_status: complete
+  generator: task-planner
+  model_used: Claude Opus 5.5 (copilot)
+  schema_path: grounding/governance/phase-handoff-schema.yml
+  invocation: /03b-report runDate=2026-11-12 taskSlug=meitem-service planSlug=meitem-service-remediation-plan
+  derived_values:
+    RUN_DATE: '2026-11-12'
+    TASK_SLUG: meitem-service
+    PLAN_SLUG: meitem-service-remediation-plan
+    MICROSERVICE_SLUG: meitem-service
+    REPORT_DATE: 11-12-2026
+  subagents_invoked: false
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/plans/reports/11-12-2026-meitem-service-code-level-resiliency-assessment.md
+  - .copilot-tracking/reviews/2026-11-12/meitem-service-research-review.md
+  - .copilot-tracking/plans/2026-11-12/meitem-service-remediation-plan.instructions.md
+  - .copilot-tracking/research/2026-11-12/meitem-service-research.md
+  source_of_truth: Step 2 review for findings and evidence; Step 3A plan for priorities, changes, and illustrative code; the report is presentation only
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  authorizes_implementation: false
+input_artifacts:
+- path: .copilot-tracking/research/2026-11-12/meitem-service-research.md
+  role: authoritative_inventory
+  sha256: 45a8fc9dfee50ea441a34d7322e6563926a49d2f4ea4b7ea544d7e68ef6888fd
+- path: .copilot-tracking/reviews/2026-11-12/meitem-service-research-review.md
+  role: authoritative_assessment_review
+  sha256: 25fae178680638535ae874144585d6e6223aad0c84b61d5761bf8c8a14da4638
+- path: .copilot-tracking/plans/2026-11-12/meitem-service-remediation-plan.instructions.md
+  role: authoritative_remediation_plan
+  sha256: cac7ca3883e798ea9e7bbd26adacb38f7508f8db63eb505b6835b6facf5cfdf4
+- path: grounding/governance/assessment-report-schema.md
+  role: report_schema
+  sha256: f0bc95b8fbc5886f3d5d5c4bef214a115d9291c1ef8f63fbca4f6a3a54bc2f8c
+- path: grounding/governance/templates/code-level-resiliency-assessment-template.md
+  role: report_template
+  sha256: 7098a71e583d5a9e19dc1cc403cfa2806e91ed98b561788467572d40880466ad
+- path: application-context/application-architecture-context.yml
+  role: application_architecture_context
+  sha256: 43bc96952b00bf84d36a0c3ff29639b9227fd9cb6a236fabd7debf6b7f83e0b6
+- path: application-context/assessment-context.md
+  role: application_context
+  sha256: 75068cfbfc5994a365b795f19173d2f8ec8926c9bbc3a68b69327250b934383a
+- path: application-context/assessment-scope-context.yml
+  role: assessment_scope_context
+  sha256: 31ab1c53f91688dffe5c7f3ce11bc639496148bb8e0c7723d6c9ead9b5f4764a
+- path: grounding/governance/assessment-scope-schema.yml
+  role: assessment_scope_schema
+  sha256: 9dce01ff03ea76aa633de9a9d301f5cc926686e3fc491acba02d3607f12cd275
+- path: application-context/reference-architecture-registry.yml
+  role: reference_architecture_registry
+  sha256: abf1950649e75b386bcf509743ad26a07bf30b1871dbfae16d0961c02581068e
+- path: grounding/registry/microsoft-pattern-registry.yml
+  role: microsoft_pattern_registry
+  sha256: f72447160428726174a6fbe8bc39742ee00de89041db38dec05289bbc0dc8e4f
+- path: grounding/governance/remediation-prioritization.md
+  role: prioritization_policy
+  sha256: 8805b3c17f2cdbc83e3a766c584980074ec3391c289389667040ba385a0ab4e1
+- path: grounding/governance/resiliency-finding-qualification-policy.yml
+  role: qualification_policy
+  sha256: 86605bbd8185acf1f7f2f8c0c3b3bc8de9631697b47ca7f07f5e55e7dabdf798
+- path: grounding/governance/mongodb-atlas-kafka-operating-scenario-policy.yml
+  role: atlas_kafka_scenario_policy
+  sha256: fb4a764254eabf9b08cd09e8d87ba64d0e1efdacc8ac9ecbabeb4e99c7ad34aa
+- path: grounding/exclusions/pcf-code-assessment-exclusion.md
+  role: pcf_exclusion
+  sha256: 475b9380c4a2397cf07362d7f02bc282c49f9e7aaef44651176243c15e816a5e
+- path: grounding/master/springboot-aks-active-active-master.md
+  role: master_standard
+  sha256: 95af24d103115b45b37e80ea3af07ff4aa8c460db272dff62c9f4087566c0e63
+- path: grounding/dependencies/springboot-mongodb.md
+  role: dependency_standard
+  sha256: 44831791671e234c6c2f6a93b160dd4f14ad29859f2fe0551de5c6468dc1094f
+- path: grounding/dependencies/springboot-confluent-kafka.md
+  role: dependency_standard
+  sha256: ca73b26381b56e6bd3ed5d560f42746e36777bc3903d4e954432500ee268d789
+- path: grounding/dependencies/springboot-storage-blob.md
+  role: dependency_standard
+  sha256: 625afbf09169876522c17d7fd4f185df4fda00a6b76effe4ae4473ce22cf7020
+- path: grounding/dependencies/springboot-apim.md
+  role: dependency_standard
+  sha256: 2cd4acc400ae37880fa30f8ebb8b7d851084f319bcd9c721486033823e2a5eca
+- path: grounding/dependencies/springboot-http-client.md
+  role: dependency_standard
+  sha256: e4541f3cc4211dc00db46252f9312acbe3237cd5a3d7abd526f3dc317f33dd00
+- path: grounding/dependencies/jvm-runtime-resiliency.md
+  role: dependency_standard
+  sha256: c3a26ad19ed86b98e2484800dae53f0bedc395b25e923f7ad3123200ee79a00b
+- path: grounding/dependencies/springboot-aks-istio.md
+  role: dependency_standard
+  sha256: a5d45ed3214984f9d4173708d5551a3568f39f577f1a28b466c16a653749acf0
+- path: grounding/governance/phase-handoff-schema.yml
+  role: handoff_schema
+  sha256: 5cf2c9aee5a1d2f483cf8762df24bbde91c94fa86585507da8de6a08260d76ae
+- path: prompts/03B-create-code-level-resiliency-assessment-report-schema-governed.prompt.md
+  role: governing_prompt
+  sha256: 1bb005aea8cf5221d5cd1180d2ad68cedc59b7b74aff41b20d1c10a62c198053
+- path: .github/prompts/03b-report.prompt.md
+  role: wrapper_prompt
+  sha256: aa949b71ca94bdf2eb33f52d13e3ab0887c84e3cca329eb2d0844ed3c7cb6ed3
+- path: .github/copilot-instructions.md
+  role: repository_governance
+  sha256: 61e2ef62aafd3412fc7202002839c964cc559c56d6232bbfe862033fc9882dcd
+- path: .copilot-tracking/plans/handoffs/03A-planning-summary.yml
+  role: planning_handoff_non_authoritative
+  sha256: f16a28b31eac52a5e9063fe2cde1b5da763ba04a59a0ecf8cd7563bf857c5345
+- path: application-context/solution-architecture-context.yml
+  role: solution_architecture_context
+  status: not_supplied
+output_artifacts:
+- path: .copilot-tracking/plans/reports/11-12-2026-meitem-service-code-level-resiliency-assessment.md
+  role: assessment_report
+  sha256: 747cda193ad2b961e04aa54a72788a809b21009675641009dbba4a59d7c1ee73
+  bytes: 597345
+  line_count: 10863
+  encoding: utf-8 without BOM, LF (original-source excerpts keep their CRLF bytes)
+  preferred_path_used: true
+- path: .copilot-tracking/plans/reports/11-12-2026-meitem-service-code-level-resiliency-assessment.assembly.yml
+  role: report_assembly_sidecar
+  sha256: d6963b21b24e8527227ab4d116b49f57aab3af651320a8bebd689e0b07f21655
+- path: .copilot-tracking/plans/handoffs/03B-report-summary.yml
+  role: report_handoff_summary
+key_decisions:
+- id: S3B-KD-001
+  decision: 'All governed priorities rendered (finding_selection mode all_priorities, include_conditional_findings true, include_evidence_gaps true, include_verified_controls false); no Report Scope subsection.
+    No finding was excluded: every change resolves a governed priority rule, so the schema''s unprioritized-finding exclusion dropped no finding (in particular no P0 or P1 finding).'
+- id: S3B-KD-002
+  decision: 'Display IDs assigned sequentially within priority, resiliency findings first, with findings of one category kept together under one category heading: P0-001=F-005, P0-002=F-007, P0-003=F-008,
+    P0-004=F-009, P0-005=F-010, P1-001=F-001, P1-002=F-002, P1-003=F-003, P1-004=F-004, P1-005=F-006, P1-006=F-011, P1-007=F-012, P1-008=F-013, P1-009=F-014, P1-010=F-015, P1-011=F-018, P2-001=F-016, P2-002=F-017,
+    P2-003=F-019, P2-004=F-020, P2-005=F-021, P2-006=F-022, P2-007=F-023, P2-008=F-024.'
+- id: S3B-KD-003
+  decision: Each finding maps to exactly one primary change (no consolidation or split), so every Full Finding Matrix 'Remediated with' cell is '—'. Cross-change dependencies, co-release groups, waves,
+    and approval boundaries remain in the plan.
+- id: S3B-KD-004
+  decision: 'testing_output mode hidden with show_test_code false: all 115 test targets (114 generated and the targeted-discovery test TGT-017-09) are not rendered. Every finding keeps at least one non-test
+    target (F-017 keeps its two build.gradle targets), so no test-only Fix line was needed. TGT-022-01 is target_kind configuration at source/src/test/resources/application-test.yml and is rendered because
+    removing the committed credentials is the security fix of F-022 (P2-006); its proposal carries emulator placeholders only. Original evidence excerpts from test files are rendered as evidence (show_test_findings
+    true).'
+- id: S3B-KD-005
+  decision: 'Reference-architecture rows per registry selection: ARCH-APIM-001 (apim confirmed dependency), ARCH-KAFKA-001 (confluent-kafka confirmed dependency), ARCH-STORAGE-001 and ARCH-STORAGE-002 (storage-blob
+    confirmed dependency), and ARCH-AKS-001 (matched capability ''runtime_platform: aks'' for aks-istio). The registry has no entry for native MongoDB, IBM Db2, or HTTP clients; keyvault is out of scope
+    and unused, and appgateway-glb was not activated, so their entries are not rendered.'
+- id: S3B-KD-006
+  decision: 'Microsoft pattern per finding resolved by score (control or control-family match count), then precedence, then pattern_id: F-005=MSFT-HEALTH-001, F-007=MSFT-LEADER-001, F-008=None, F-009=None,
+    F-010=MSFT-AKSSCHED-001, F-001=MSFT-RETRY-001, F-002=MSFT-RETRY-001, F-003=MSFT-BULKHEAD-001, F-004=MSFT-BULKHEAD-001, F-006=MSFT-AKSSCHED-001, F-011=MSFT-RETRY-001, F-012=MSFT-PUBSUB-001, F-013=MSFT-APIDESIGN-001,
+    F-014=MSFT-MONALERT-001, F-015=MSFT-MONALERT-001, F-018=MSFT-RESOURCE-001, F-016=MSFT-MONALERT-001, F-017=MSFT-FMA-001, F-019=MSFT-THROTTLE-001, F-020=MSFT-RESOURCE-001, F-021=MSFT-KVBEST-001, F-022=MSFT-KVBEST-001,
+    F-023=MSFT-EXTCONFIG-001, F-024=MSFT-RELENG-001. F-008 (MONGO-011) and F-009 (MONGO-009) cite only controls that no registry pattern or family lists, so their MSFT Reference lines are omitted.'
+- id: S3B-KD-007
+  decision: 'The ''Resolved via local configuration equivalent'' subsection is omitted because no external configuration source is declared and no Config Server client was detected (schema: include only
+    when an external configuration source was recorded).'
+- id: S3B-KD-008
+  decision: 'Repository-specific categories used where no schema vocabulary category fits: Scheduled Jobs / Workload Ownership (F-007), Regional Ownership / Data Placement (F-008), Graceful Shutdown / Work
+    Draining (F-006), Failure Handling / Outcome Reporting (F-014), Resource Management / Memory Bounds (F-018), Testing / Failure Verification (F-017), Data Integrity / Concurrency Control (F-019), Request
+    State / Thread Safety (F-020).'
+- id: S3B-KD-009
+  decision: 'Operating model rendered without changing scope: header Current Deployment from deployment_evolution.source (active-standby, westus primary active, eastus disaster recovery standby) and Target
+    Deployment from deployment_evolution.target (active-active, westus2 and westus both active, multi_active), never merged. The Operating scenario bullet states Kafka independent_regional_active_active
+    (approved, KAFKA-SCENARIO-006, independent regional clusters, multi_active, producer only) and the Atlas Global Cluster target (zones westus2-zone and westus-zone, one writable primary per shard, records
+    owned by the creating region, no unrestricted multi-primary writes), with the caveat that deployed Kafka and Atlas topology was not validated. mongodb_scope_bindings MDB-INT-001/002/003 (native_mongodb,
+    atlas, in_scope) preserved unchanged. ARCH-CONFLICT-001 (IBM Db2 role) stays open: it is rendered only in plain language (scope-table row, external evidence-gap row, one F-001 note); no Db2 finding,
+    priority, or remediation was added.'
+- id: S3B-KD-010
+  decision: 'Vocabulary-only rewording with unchanged technical meaning: narratives of TGT-001-05, TGT-001-08, TGT-001-12, TGT-001-13, TGT-001-14, TGT-001-15, TGT-001-16, TGT-001-17, TGT-001-18, TGT-001-19,
+    TGT-001-20, TGT-001-21, TGT-001-22, TGT-003-09, TGT-004-12, TGT-005-02, TGT-006-01, TGT-006-02, TGT-006-03, TGT-006-05, TGT-008-02, TGT-011-04, TGT-013-03, TGT-014-09, TGT-015-05, TGT-016-01, TGT-016-04,
+    TGT-021-01, TGT-021-06, TGT-023-01, TGT-023-05, TGT-023-08, TGT-024-03 (workflow words such as ''approval-gated'', ''target'', ''release gates'', ''approved library record'', the non-shutdown uses of
+    ''phase'', and Prometheus ''registry'' phrases), and three proposal code comments in TGT-013-03, TGT-023-01; code statements are byte-identical to the plan after removing the leading illustrative label
+    line, and original-source excerpts are byte-identical to the review. The schema-current validator exempts two framework terms: ''shutdown phase'' (Spring lifecycle) and ''endpoint registry'' (Spring
+    Kafka).'
+- id: S3B-KD-011
+  decision: 'User emphasis (health checks and probes), presentation only: the overview narrative states the 54 health-probe control outcomes (20 non-compliant, 7 compliant, 6 not assessed, 21 not applicable);
+    health findings F-005=P0-001, F-004=P1-004, F-006=P1-005, F-015=P1-010, F-016=P2-001, F-017=P2-002, F-021=P2-005, F-023=P2-007 are rendered with all their excerpts and proposals under categories including
+    Health Probes / GLB Readiness, Graceful Shutdown / Work Draining, Observability, and Testing / Failure Verification; the evidence-gap section carries repository-visible rows for the management and probe
+    block, shutdown behavior, and the custom JDBC health endpoint and probe-path filters, and externally owned rows for probe paths and thresholds, termination grace period and preStop and signal handling,
+    and the token-validation exclusion and security values. The plan''s not-planned startup probe group is not presented as a fix. No new section was added; no finding, priority, or scope changed.'
+- id: S3B-KD-012
+  decision: 'Shared-service scope table: databricks and elasticsearch are rendered with their declared out-of-scope intent and owners (noncanonical scope keys are governance detail kept out of the report);
+    IBM Db2 is rendered as not declared with owner Not provided; appgateway-glb is rendered in scope with no production use. No scope record became a finding.'
+report_summary:
+  report_path: .copilot-tracking/plans/reports/11-12-2026-meitem-service-code-level-resiliency-assessment.md
+  sidecar_path: .copilot-tracking/plans/reports/11-12-2026-meitem-service-code-level-resiliency-assessment.assembly.yml
+  report_schema:
+    schema_id: CODE-LEVEL-RESILIENCY-ASSESSMENT-REPORT
+    schema_version: 1.17.0
+    schema_path: grounding/governance/assessment-report-schema.md
+    lifecycle_status: active
+    schema_validation: passed
+  template_path: grounding/governance/templates/code-level-resiliency-assessment-template.md
+  title: Code-Level Resiliency Assessment
+  filtered_view: false
+  sections_rendered:
+  - 1. Assessment Overview
+  - 2. Resiliency-Focused Recommendations
+  - 3. Non-Resiliency-Focused Recommendations
+  - 4. Repository and IaC Evidence Gap Analysis
+  - 5. Full Finding Matrix
+  - 6. Standards Alignment
+  retired_sections_rendered: false
+  testing_output_mode_applied: hidden
+  assembly:
+    incremental: true
+    recovery_count: 0
+    pre_final_regenerations: 0
+    final_validation_complete: true
+report_finding_selection_summary:
+  mode: all_priorities
+  requested_priorities:
+  - P0
+  - P1
+  - P2
+  - P3
+  included_priorities:
+  - P0
+  - P1
+  - P2
+  - P3
+  omitted_priorities: []
+  included_finding_ids:
+  - F-005
+  - F-007
+  - F-008
+  - F-009
+  - F-010
+  - F-001
+  - F-002
+  - F-003
+  - F-004
+  - F-006
+  - F-011
+  - F-012
+  - F-013
+  - F-014
+  - F-015
+  - F-018
+  - F-016
+  - F-017
+  - F-019
+  - F-020
+  - F-021
+  - F-022
+  - F-023
+  - F-024
+  omitted_finding_ids: []
+  included_change_ids:
+  - CHANGE-AA-005
+  - CHANGE-AA-007
+  - CHANGE-AA-008
+  - CHANGE-AA-009
+  - CHANGE-AA-010
+  - CHANGE-AA-001
+  - CHANGE-AA-002
+  - CHANGE-AA-003
+  - CHANGE-AA-004
+  - CHANGE-AA-006
+  - CHANGE-AA-011
+  - CHANGE-AA-012
+  - CHANGE-AA-013
+  - CHANGE-AA-014
+  - CHANGE-AA-015
+  - CHANGE-AA-018
+  - CHANGE-AA-016
+  - CHANGE-AA-017
+  - CHANGE-AA-019
+  - CHANGE-AA-020
+  - CHANGE-AA-021
+  - CHANGE-AA-022
+  - CHANGE-AA-023
+  - CHANGE-AA-024
+  omitted_change_ids: []
+  selection_frozen: true
+  authoritative_findings_changed: false
+  priorities_recalculated: false
+  selection_mode: all_priorities
+finding_rendering_summary:
+  findings_rendered: 24
+  verified: 24
+  conditional: 0
+  by_priority:
+    P0: 5
+    P1: 11
+    P2: 8
+    P3: 0
+  by_class_and_priority:
+    resiliency:
+      P0: 5
+      P1: 11
+      P2: 2
+    non_resiliency:
+      P2: 6
+  display_id_map:
+  - display_id: P0-001
+    finding_id: F-005
+    change_ids:
+    - CHANGE-AA-005
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-004
+    change_priorities:
+    - P0
+    category: Health Probes / GLB Readiness
+    microsoft_pattern_id: MSFT-HEALTH-001
+  - display_id: P0-002
+    finding_id: F-007
+    change_ids:
+    - CHANGE-AA-007
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-006
+    change_priorities:
+    - P0
+    category: Scheduled Jobs / Workload Ownership
+    microsoft_pattern_id: MSFT-LEADER-001
+  - display_id: P0-003
+    finding_id: F-008
+    change_ids:
+    - CHANGE-AA-008
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-003
+    change_priorities:
+    - P0
+    category: Regional Ownership / Data Placement
+    microsoft_pattern_id: null
+  - display_id: P0-004
+    finding_id: F-009
+    change_ids:
+    - CHANGE-AA-009
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-AA-006
+    change_priorities:
+    - P0
+    category: Data Integrity / Idempotency
+    microsoft_pattern_id: null
+  - display_id: P0-005
+    finding_id: F-010
+    change_ids:
+    - CHANGE-AA-010
+    classification: resiliency
+    priority: P0
+    priority_rule_ids:
+    - P0-DUR-003
+    change_priorities:
+    - P0
+    category: Data Integrity / Idempotency
+    microsoft_pattern_id: MSFT-AKSSCHED-001
+  - display_id: P1-001
+    finding_id: F-001
+    change_ids:
+    - CHANGE-AA-001
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-002
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-002
+    finding_id: F-002
+    change_ids:
+    - CHANGE-AA-002
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-003
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-003
+    finding_id: F-003
+    change_ids:
+    - CHANGE-AA-003
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-003
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-BULKHEAD-001
+  - display_id: P1-004
+    finding_id: F-004
+    change_ids:
+    - CHANGE-AA-004
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-009
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-BULKHEAD-001
+  - display_id: P1-005
+    finding_id: F-006
+    change_ids:
+    - CHANGE-AA-006
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-007
+    change_priorities:
+    - P1
+    category: Graceful Shutdown / Work Draining
+    microsoft_pattern_id: MSFT-AKSSCHED-001
+  - display_id: P1-006
+    finding_id: F-011
+    change_ids:
+    - CHANGE-AA-011
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-004
+    change_priorities:
+    - P1
+    category: Data Integrity / Idempotency
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-007
+    finding_id: F-012
+    change_ids:
+    - CHANGE-AA-012
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-DUR-001
+    change_priorities:
+    - P1
+    category: Kafka / Event Delivery
+    microsoft_pattern_id: MSFT-PUBSUB-001
+  - display_id: P1-008
+    finding_id: F-013
+    change_ids:
+    - CHANGE-AA-013
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-004
+    change_priorities:
+    - P1
+    category: Kafka / Event Delivery
+    microsoft_pattern_id: MSFT-APIDESIGN-001
+  - display_id: P1-009
+    finding_id: F-014
+    change_ids:
+    - CHANGE-AA-014
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-001
+    change_priorities:
+    - P1
+    category: Failure Handling / Outcome Reporting
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P1-010
+    finding_id: F-015
+    change_ids:
+    - CHANGE-AA-015
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-008
+    change_priorities:
+    - P1
+    category: Observability
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P1-011
+    finding_id: F-018
+    change_ids:
+    - CHANGE-AA-018
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-009
+    change_priorities:
+    - P1
+    category: Resource Management / Memory Bounds
+    microsoft_pattern_id: MSFT-RESOURCE-001
+  - display_id: P2-001
+    finding_id: F-016
+    change_ids:
+    - CHANGE-AA-016
+    classification: resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-OBS-001
+    change_priorities:
+    - P2
+    category: Observability
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P2-002
+    finding_id: F-017
+    change_ids:
+    - CHANGE-AA-017
+    classification: resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-ASSURE-001
+    change_priorities:
+    - P2
+    category: Testing / Failure Verification
+    microsoft_pattern_id: MSFT-FMA-001
+  - display_id: P2-003
+    finding_id: F-019
+    change_ids:
+    - CHANGE-AA-019
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Data Integrity / Concurrency Control
+    microsoft_pattern_id: MSFT-THROTTLE-001
+  - display_id: P2-004
+    finding_id: F-020
+    change_ids:
+    - CHANGE-AA-020
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Request State / Thread Safety
+    microsoft_pattern_id: MSFT-RESOURCE-001
+  - display_id: P2-005
+    finding_id: F-021
+    change_ids:
+    - CHANGE-AA-021
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Security / Configuration Hygiene
+    microsoft_pattern_id: MSFT-KVBEST-001
+  - display_id: P2-006
+    finding_id: F-022
+    change_ids:
+    - CHANGE-AA-022
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Security / Configuration Hygiene
+    microsoft_pattern_id: MSFT-KVBEST-001
+  - display_id: P2-007
+    finding_id: F-023
+    change_ids:
+    - CHANGE-AA-023
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Config Server / Startup Configuration
+    microsoft_pattern_id: MSFT-EXTCONFIG-001
+  - display_id: P2-008
+    finding_id: F-024
+    change_ids:
+    - CHANGE-AA-024
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Build / Packaging
+    microsoft_pattern_id: MSFT-RELENG-001
+  source_excerpts_rendered: 142
+  source_excerpts_matching_step2: 142
+  redacted_excerpts_rendered_as_recorded:
+  - EV-F-022-01
+  - EV-F-022-02
+  excluded_unprioritized_finding_ids: []
+  p0_p1_findings_dropped_by_schema_exclusion: []
+  verified_controls_count_step2: 34
+  verified_controls_rendered: false
+  not_assessed_controls_step2: 50
+  not_assessed_presented_as_findings: 0
+  external_evidence_rows_rendered: 14
+  repository_visible_rows_rendered: 13
+  local_equivalent_rows_rendered: 0
+  observations_rendered_as_findings: 0
+  infrastructure_findings: 0
+  pcf_findings: 0
+  health_and_probe_findings_rendered:
+    F-005: P0-001
+    F-004: P1-004
+    F-006: P1-005
+    F-015: P1-010
+    F-016: P2-001
+    F-017: P2-002
+    F-021: P2-005
+    F-023: P2-007
+illustrative_code_summary:
+  total_plan_targets: 322
+  rendered_applicable_targets: 207
+  generated_code_blocks_rendered: 193
+  targeted_discovery_targets_rendered: 14
+  targeted_discovery_target_ids_rendered:
+  - TGT-006-09
+  - TGT-007-14
+  - TGT-008-05
+  - TGT-008-06
+  - TGT-008-07
+  - TGT-010-12
+  - TGT-011-05
+  - TGT-011-06
+  - TGT-011-07
+  - TGT-012-06
+  - TGT-014-18
+  - TGT-018-04
+  - TGT-018-09
+  - TGT-024-04
+  targeted_discovery_target_ids_hidden_as_test:
+  - TGT-017-09
+  hidden_test_targets: 115
+  hidden_test_target_ids:
+  - TGT-001-26
+  - TGT-001-27
+  - TGT-001-28
+  - TGT-001-29
+  - TGT-002-08
+  - TGT-002-09
+  - TGT-002-10
+  - TGT-003-12
+  - TGT-003-13
+  - TGT-003-14
+  - TGT-003-15
+  - TGT-004-15
+  - TGT-004-16
+  - TGT-004-17
+  - TGT-004-18
+  - TGT-004-19
+  - TGT-004-20
+  - TGT-005-03
+  - TGT-005-04
+  - TGT-006-10
+  - TGT-006-11
+  - TGT-006-12
+  - TGT-006-13
+  - TGT-006-14
+  - TGT-006-15
+  - TGT-007-15
+  - TGT-007-16
+  - TGT-007-17
+  - TGT-007-18
+  - TGT-007-19
+  - TGT-007-20
+  - TGT-007-21
+  - TGT-008-08
+  - TGT-008-09
+  - TGT-009-07
+  - TGT-009-08
+  - TGT-009-09
+  - TGT-009-10
+  - TGT-009-11
+  - TGT-010-13
+  - TGT-010-14
+  - TGT-010-15
+  - TGT-010-16
+  - TGT-010-17
+  - TGT-010-18
+  - TGT-010-19
+  - TGT-010-20
+  - TGT-010-21
+  - TGT-010-22
+  - TGT-010-23
+  - TGT-011-08
+  - TGT-011-09
+  - TGT-011-10
+  - TGT-011-11
+  - TGT-012-08
+  - TGT-012-09
+  - TGT-012-10
+  - TGT-012-11
+  - TGT-012-12
+  - TGT-013-05
+  - TGT-013-06
+  - TGT-013-07
+  - TGT-013-08
+  - TGT-014-19
+  - TGT-014-20
+  - TGT-014-22
+  - TGT-015-06
+  - TGT-015-07
+  - TGT-015-08
+  - TGT-016-08
+  - TGT-016-09
+  - TGT-016-10
+  - TGT-016-11
+  - TGT-017-03
+  - TGT-017-04
+  - TGT-017-05
+  - TGT-017-06
+  - TGT-017-07
+  - TGT-017-08
+  - TGT-017-09
+  - TGT-017-10
+  - TGT-018-10
+  - TGT-018-11
+  - TGT-018-12
+  - TGT-018-13
+  - TGT-018-14
+  - TGT-019-07
+  - TGT-019-08
+  - TGT-019-09
+  - TGT-019-10
+  - TGT-020-02
+  - TGT-020-04
+  - TGT-020-06
+  - TGT-020-08
+  - TGT-020-10
+  - TGT-021-10
+  - TGT-021-11
+  - TGT-021-12
+  - TGT-021-13
+  - TGT-021-14
+  - TGT-021-15
+  - TGT-021-16
+  - TGT-021-17
+  - TGT-021-18
+  - TGT-022-02
+  - TGT-022-11
+  - TGT-022-12
+  - TGT-022-13
+  - TGT-022-14
+  - TGT-023-07
+  - TGT-023-09
+  - TGT-023-10
+  - TGT-023-11
+  - TGT-024-05
+  - TGT-024-06
+  test_only_findings: []
+  not_applicable_targets: 0
+  invalid_generated_proposals: 0
+  narrative_only_code_blocks_rendered: 0
+  status: passed
+schema_conformance_summary:
+  schema_id: CODE-LEVEL-RESILIENCY-ASSESSMENT-REPORT
+  schema_version: 1.17.0
+  status: passed
+  failed_checks: []
+  final_report_sanitized: true
+  html_comments_in_final_report: 0
+  internal_identifiers_in_final_report: 0
+  repository_validator:
+    tool: tools/validate_assessment_report.py
+    result: failed
+    stale_against_schema: true
+    basis: Both tools require retired sections 7 and 8 and their markers, '## ' section headings or '[Back to Top](#top)' links, and unsanitized assembly markers in the report. Schema 1.17.0 retires sections
+      7-8, uses H1 numbered sections, moves governance, metadata, and conformance to the sidecar, and requires final sanitization of all markers. Both tools fail the canonical template itself, so they are
+      stale against the schema.
+resiliency_qualification_handoff:
+  policy_id: RESILIENCY-FINDING-QUALIFICATION
+  policy_version: 1.1.0
+  counts_by_class_and_priority:
+    resiliency:
+      P0: 5
+      P1: 11
+      P2: 2
+      P3: 0
+    non_resiliency:
+      P0: 0
+      P1: 0
+      P2: 6
+      P3: 0
+  reclassified_in_step_3a: false
+  findings:
+  - finding_id: F-001
+    change_id: CHANGE-AA-001
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - dependency_isolation
+      - fault_tolerance
+      failure_scenario: An HTTP dependency, the APIM token endpoint, the token issuer JWKS endpoint or Blob Storage becomes slow or stops responding without closing connections (CFS-A-011).
+      target_architecture_element: TAE-A-009 APIM-mediated outbound calls; TAE-A-008 Azure Blob Storage dependency; TAE-A-001 AKS multi-region active-active deployment
+      causal_mechanism: Unbounded connect and read waits on request and executor threads, with no caller deadline to cut them.
+      material_impact: Thread exhaustion and stalled item, image and bulk operations in a region while it still reports ready; recovery depends on remote socket closure or pod restart.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows no deadline on any outbound call; the scenario is an approved credible failure (CFS-A-011) on approved target elements; the mechanism and the regional
+        capacity impact are direct and specific to dependency isolation.
+      credible_failure_scenario_refs:
+      - CFS-A-011
+  - finding_id: F-002
+    change_id: CHANGE-AA-002
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - availability
+      - dependency_isolation
+      failure_scenario: The token issuer JWKS endpoint or the APIM token endpoint is slow or unavailable (CFS-A-011).
+      target_architecture_element: TAE-A-001 AKS multi-region active-active deployment (inbound request path in both regions); TAE-A-009 APIM-mediated outbound calls
+      causal_mechanism: A synchronous, unbounded network fetch of trust material and tokens on every request, with no cached value to fall back on.
+      material_impact: All authenticated inbound traffic in both regions fails or stalls together during an issuer disturbance, and DCAT image pushes fail during token endpoint disturbance.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the per-request fetch; the scenario is credible and approved (CFS-A-011); the coupling of every request to one remote endpoint is a direct availability
+        and isolation mechanism, not a general quality concern.
+      credible_failure_scenario_refs:
+      - CFS-A-011
+  - finding_id: F-003
+    change_id: CHANGE-AA-003
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - dependency_isolation
+      - overload_protection
+      failure_scenario: One HTTP dependency or Blob Storage degrades while others remain healthy (CFS-A-011).
+      target_architecture_element: TAE-A-009 APIM-mediated outbound calls; TAE-A-008 Azure Blob Storage dependency
+      causal_mechanism: Shared default client resources and threads with no per-dependency limit or breaker let one failing dependency consume capacity needed by others.
+      material_impact: Cross-dependency capacity loss and amplified load on the failing dependency within a region.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the absence of isolation on approved in-scope dependencies; the failure scenario and the shared-resource mechanism are specific to dependency isolation.
+      credible_failure_scenario_refs:
+      - CFS-A-011
+  - finding_id: F-004
+    change_id: CHANGE-AA-004
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - overload_protection
+      - dependency_isolation
+      failure_scenario: MongoDB server selection pauses during a zone election, or an HTTP dependency slows (CFS-A-002, CFS-A-011).
+      target_architecture_element: TAE-A-003 MongoDB Atlas Global Cluster; TAE-A-002 JVM runtime on AKS with bounded resource strategy
+      causal_mechanism: Blocking calls on the shared common pool and unbounded queues, joined without timeouts on request threads.
+      material_impact: Pod-wide saturation and unbounded queue growth that turns a dependency slowdown into request failure across unrelated APIs.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the executor routing and unbounded queues; the approved failure scenarios directly drive the saturation mechanism; the impact is overload of the
+        regional serving path.
+      credible_failure_scenario_refs:
+      - CFS-A-002
+      - CFS-A-011
+  - finding_id: F-005
+    change_id: CHANGE-AA-005
+    priority: P0
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - traffic_eligibility
+      - availability
+      failure_scenario: A pod or region loses MongoDB server selection while the other region remains healthy (CFS-A-001, CFS-A-002).
+      target_architecture_element: TAE-A-003 MongoDB Atlas Global Cluster; TAE-A-004 driver topology discovery connectivity; TAE-A-001 AKS multi-region active-active deployment
+      causal_mechanism: The readiness group excludes every dependency signal, so readiness cannot change on MongoDB loss.
+      material_impact: Traffic continues to pods that cannot serve item APIs, so regional failover through traffic eligibility does not happen.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository configuration contradicts the approved readiness contract for an approved target element; the mechanism and the traffic-eligibility impact are direct.
+      credible_failure_scenario_refs:
+      - CFS-A-001
+      - CFS-A-002
+  - finding_id: F-006
+    change_id: CHANGE-AA-006
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - graceful_termination
+      - recovery
+      failure_scenario: A pod is terminated for a rolling update or scale-in, or a pod or region is lost (CFS-A-010, CFS-A-001).
+      target_architecture_element: TAE-A-002 JVM runtime on AKS with required graceful shutdown and readiness withdrawal; TAE-A-001 AKS multi-region active-active deployment
+      causal_mechanism: Immediate web-server stop, undrained in-memory executor queues and job state held only in pod memory.
+      material_impact: Lost accepted work and partially processed bulk uploads with no record to resume or reconcile.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the absent drain and pod-local progress; termination is an approved credible scenario for an approved required capability; the loss of accepted
+        work is a direct, material recovery impact.
+      credible_failure_scenario_refs:
+      - CFS-A-010
+      - CFS-A-001
+  - finding_id: F-007
+    change_id: CHANGE-AA-007
+    priority: P0
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - workload_ownership
+      - state_recovery
+      failure_scenario: All pods in both active regions run the same scheduled and change-stream work, and a pod restart or zone election interrupts the change stream (CFS-A-002).
+      target_architecture_element: TAE-A-001 AKS multi-region active-active deployment with the same artifact; TAE-A-003 MongoDB Atlas Global Cluster with zone ownership
+      causal_mechanism: Per-pod triggers with non-atomic select-then-save of whole documents and a change stream without a durable resume point.
+      material_impact: Lost user edits and lock state on authoritative item drafts, multiplied by pod and region count, and missed change events after interruption.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows unowned execution of work that mutates authoritative records under the approved multi_active target; the overwrite mechanism and its state impact
+        are specific to workload ownership.
+      credible_failure_scenario_refs:
+      - CFS-A-002
+  - finding_id: F-008
+    change_id: CHANGE-AA-008
+    priority: P0
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - regional_failover
+      - availability
+      failure_scenario: A zone primary election or loss of a zone quorum, or a cross-zone lookup that cannot reach every zone (CFS-A-002, CFS-A-003).
+      target_architecture_element: TAE-A-003 MongoDB Atlas Global Cluster with zones westus2-zone and westus-zone and owningRegion record ownership
+      causal_mechanism: Records carry no owner and queries carry no shard key, so zone routing and zone-scoped availability cannot apply.
+      material_impact: The approved regional write ownership and partition behavior cannot be achieved; zone loss affects records of both regions and lookups lose deterministic routing.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository behavior is directly incompatible with an approved target contract element (qualification_boundary repository_owned_incompatibility_with_approved_target); the
+        impact is specific to regional failover.
+      credible_failure_scenario_refs:
+      - CFS-A-002
+      - CFS-A-003
+  - finding_id: F-009
+    change_id: CHANGE-AA-009
+    priority: P0
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - state_recovery
+      failure_scenario: A zone primary election, pod termination or write error interrupts a multi-collection update or delete (CFS-A-002, CFS-A-010).
+      target_architecture_element: TAE-A-003 MongoDB Atlas Global Cluster; TAE-A-007 Atlas transaction completion contract
+      causal_mechanism: Independent writes with no atomic boundary or recorded progress.
+      material_impact: Partially deleted or patched items that cannot be detected or recovered automatically.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows non-atomic multi-collection writes; the interruption scenarios are approved; the persistent partial state is a direct recovery impact.
+      credible_failure_scenario_refs:
+      - CFS-A-002
+      - CFS-A-010
+  - finding_id: F-010
+    change_id: CHANGE-AA-010
+    priority: P0
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - state_recovery
+      failure_scenario: A pod termination or a Blob Storage or MongoDB error occurs between the blob write and the metadata write (CFS-A-010, CFS-A-011).
+      target_architecture_element: TAE-A-008 Azure Blob Storage dependency; TAE-A-003 MongoDB Atlas Global Cluster
+      causal_mechanism: Two-store writes with no ordering contract, idempotent naming or reconciliation marker.
+      material_impact: Persistent divergence between stored files and their metadata visible to API clients and DCAT.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the non-atomic two-store sequences on approved dependencies; interruption is an approved scenario; the divergence is a direct state recovery impact.
+      credible_failure_scenario_refs:
+      - CFS-A-010
+      - CFS-A-011
+  - finding_id: F-011
+    change_id: CHANGE-AA-011
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - retry_management
+      - state_recovery
+      failure_scenario: A mutating call times out or fails after taking effect and is retried, or a caller repeats a request after an ambiguous response (CFS-A-004, CFS-A-011).
+      target_architecture_element: TAE-A-007 operation identity and deduplication contract; TAE-A-003 MongoDB Atlas Global Cluster
+      causal_mechanism: Retries and repeats without a stable identity that the receiver can use to detect a duplicate.
+      material_impact: Duplicate items, attributes and distribution cards, and repeated workflow and Optiva effects after recovery.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows identity-free retries of mutating operations; ambiguous outcomes are an approved credible scenario; the duplicate business effects are a direct
+        impact on recovery correctness.
+      credible_failure_scenario_refs:
+      - CFS-A-004
+      - CFS-A-011
+  - finding_id: F-012
+    change_id: CHANGE-AA-012
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - durability
+      - failure_observability
+      failure_scenario: The regional Kafka cluster is unavailable or does not acknowledge, or the pod stops before the async publish runs (CFS-A-005, CFS-A-009, CFS-A-010).
+      target_architecture_element: TAE-A-005 independent regional Kafka clusters; TAE-A-007 completion contract
+      causal_mechanism: The send outcome is not awaited, recorded or retried, and failure is logged only at INFO.
+      material_impact: Silent loss of Optiva events for items that exist, with no recovery path.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the fire-and-forget publish; broker non-acknowledgment is an approved credible scenario; the lost, undetected event is a direct durability impact.
+      credible_failure_scenario_refs:
+      - CFS-A-005
+      - CFS-A-009
+      - CFS-A-010
+  - finding_id: F-013
+    change_id: CHANGE-AA-013
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - regional_failover
+      - recovery
+      failure_scenario: A regional Kafka cluster is lost and recovered through checkpoint and offset translation, or topic mirroring is interrupted (CFS-A-005, CFS-A-006).
+      target_architecture_element: TAE-A-005 independent regional Kafka clusters; TAE-A-006 topic mirroring with origin topics and offset translation
+      causal_mechanism: Records have no stable identity or key that survives mirroring and replay.
+      material_impact: Duplicate Optiva events after failover cannot be deduplicated and per-item ordering is lost.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence contradicts approved contract rows for an approved target element; duplicate delivery after recovery is an approved credible scenario.
+      credible_failure_scenario_refs:
+      - CFS-A-005
+      - CFS-A-006
+  - finding_id: F-014
+    change_id: CHANGE-AA-014
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - fault_tolerance
+      - failure_observability
+      failure_scenario: An HTTP dependency such as the workflow service, the enrichment gateway, the vendor service or IMT is slow or failing (CFS-A-011).
+      target_architecture_element: TAE-A-009 APIM-mediated and service-to-service outbound calls
+      causal_mechanism: Error handlers convert failures into default values or discard them, and asynchronous mutations are detached from the caller.
+      material_impact: Silent incorrect outcomes and lost workflow state changes during dependency failure, invisible to monitoring.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows the conversions; dependency failure is an approved scenario; the loss of failure visibility and of state changes is a direct fault-tolerance impact.
+      credible_failure_scenario_refs:
+      - CFS-A-011
+  - finding_id: F-015
+    change_id: CHANGE-AA-015
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - failure_observability
+      failure_scenario: A dependency failure or stalled background work during normal operation or after failover (CFS-A-008, CFS-A-011).
+      target_architecture_element: TAE-A-002 JVM runtime on AKS with required runtime observability
+      causal_mechanism: Failures are logged at non-alerting levels or not at all, and no counter or progress metric exists.
+      material_impact: Service failures and incomplete recovery cannot be detected or verified (cannot_detect_service_failure, cannot_verify_recovery).
+      non_resiliency_category: not_applicable
+      classification_rationale: Observability findings qualify when they prevent detection of service failure or verification of recovery; repository evidence shows both for approved runtime observability.
+      credible_failure_scenario_refs:
+      - CFS-A-008
+      - CFS-A-011
+  - finding_id: F-016
+    change_id: CHANGE-AA-016
+    priority: P2
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - failure_observability
+      - regional_failover
+      failure_scenario: Loss or degradation of one active region or one Atlas zone (CFS-A-001, CFS-A-002).
+      target_architecture_element: TAE-A-001 AKS multi-region active-active deployment; TAE-A-002 JVM runtime with required runtime observability
+      causal_mechanism: Telemetry lacks region and operation attribution and request correlation.
+      material_impact: Failover verification and incident recovery are blocked by the inability to localize failures (blocks_failover_verification).
+      non_resiliency_category: not_applicable
+      classification_rationale: Observability findings qualify when they block failover verification; region attribution is required for the approved two-region target.
+      credible_failure_scenario_refs:
+      - CFS-A-001
+      - CFS-A-002
+  - finding_id: F-017
+    change_id: CHANGE-AA-017
+    priority: P2
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - recovery
+      - regional_failover
+      failure_scenario: Zone elections, regional Kafka recovery, pod termination and dependency timeouts (CFS-A-002, CFS-A-005, CFS-A-010, CFS-A-011).
+      target_architecture_element: TAE-A-003 MongoDB Atlas Global Cluster; TAE-A-005 independent regional Kafka clusters; TAE-A-002 JVM runtime on AKS
+      causal_mechanism: Failure-path behavior has no executable verification.
+      material_impact: Recovery and failover behavior of the target cannot be verified and can regress silently.
+      non_resiliency_category: not_applicable
+      classification_rationale: Missing tests inherit the classification of the resiliency behaviors they leave unverified (testing_controls rule).
+      credible_failure_scenario_refs:
+      - CFS-A-002
+      - CFS-A-005
+      - CFS-A-010
+      - CFS-A-011
+  - finding_id: F-018
+    change_id: CHANGE-AA-018
+    priority: P1
+    finding_classification:
+      type: resiliency
+      qualification_status: qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains:
+      - overload_protection
+      - availability
+      failure_scenario: A burst of concurrent large transfers, including load shifted from a failed region (CFS-A-001).
+      target_architecture_element: TAE-A-008 Azure Blob Storage dependency; TAE-A-002 JVM runtime with bounded heap strategy
+      causal_mechanism: Full in-memory materialization of large payloads with very high default request limits.
+      material_impact: Heap exhaustion and pod loss under load.
+      non_resiliency_category: not_applicable
+      classification_rationale: Repository evidence shows in-memory materialization on approved dependency paths; regional load shift is an approved scenario; pod loss is a direct availability impact.
+      credible_failure_scenario_refs:
+      - CFS-A-001
+  - finding_id: F-019
+    change_id: CHANGE-AA-019
+    priority: P2
+    finding_classification:
+      type: non_resiliency
+      qualification_status: not_qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains: []
+      failure_scenario: not_applicable
+      target_architecture_element: not_applicable
+      causal_mechanism: not_applicable
+      material_impact: not_applicable
+      non_resiliency_category: correctness
+      classification_rationale: The defect is a lost-update race that exists in any multi-threaded deployment; no approved failure scenario is required to trigger it, so the resiliency gate is not met.
+      credible_failure_scenario_refs: []
+  - finding_id: F-020
+    change_id: CHANGE-AA-020
+    priority: P2
+    finding_classification:
+      type: non_resiliency
+      qualification_status: not_qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains: []
+      failure_scenario: not_applicable
+      target_architecture_element: not_applicable
+      causal_mechanism: not_applicable
+      material_impact: not_applicable
+      non_resiliency_category: correctness
+      classification_rationale: Cross-request state leakage is a concurrency and data-isolation defect without an approved resiliency failure scenario.
+      credible_failure_scenario_refs: []
+  - finding_id: F-021
+    change_id: CHANGE-AA-021
+    priority: P2
+    finding_classification:
+      type: non_resiliency
+      qualification_status: not_qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains: []
+      failure_scenario: not_applicable
+      target_architecture_element: not_applicable
+      causal_mechanism: not_applicable
+      material_impact: not_applicable
+      non_resiliency_category: security
+      classification_rationale: Credential and data exposure through logs and responses is a security defect; it does not affect availability or recovery in an approved failure scenario.
+      credible_failure_scenario_refs: []
+  - finding_id: F-022
+    change_id: CHANGE-AA-022
+    priority: P2
+    finding_classification:
+      type: non_resiliency
+      qualification_status: not_qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains: []
+      failure_scenario: not_applicable
+      target_architecture_element: not_applicable
+      causal_mechanism: not_applicable
+      material_impact: not_applicable
+      non_resiliency_category: security
+      classification_rationale: Committed and shared credentials are a security defect without an approved resiliency failure scenario.
+      credible_failure_scenario_refs: []
+  - finding_id: F-023
+    change_id: CHANGE-AA-023
+    priority: P2
+    finding_classification:
+      type: non_resiliency
+      qualification_status: not_qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains: []
+      failure_scenario: not_applicable
+      target_architecture_element: not_applicable
+      causal_mechanism: not_applicable
+      material_impact: not_applicable
+      non_resiliency_category: correctness
+      classification_rationale: Unbound and unvalidated configuration leaves framework defaults in place; the resiliency-relevant effects are evaluated in F-005, so this configuration-contract defect does
+        not meet the gate by itself.
+      credible_failure_scenario_refs: []
+  - finding_id: F-024
+    change_id: CHANGE-AA-024
+    priority: P2
+    finding_classification:
+      type: non_resiliency
+      qualification_status: not_qualified
+      policy_id: RESILIENCY-FINDING-QUALIFICATION
+      policy_version: 1.1.0
+      resiliency_domains: []
+      failure_scenario: not_applicable
+      target_architecture_element: not_applicable
+      causal_mechanism: not_applicable
+      material_impact: not_applicable
+      non_resiliency_category: compatibility
+      classification_rationale: Version governance is a compatibility concern with no specific approved failure scenario.
+      credible_failure_scenario_refs: []
+scenario_summary:
+  kafka_operating_scenario:
+    value: independent_regional_active_active
+    policy_validation:
+      policy_id: KAFKA-OPERATING-SCENARIO
+      policy_version: 3.4.0
+      rule_id: KAFKA-SCENARIO-006
+      status: consistent
+      basis: Rule 006 context predicates satisfied; tools/validate_atlas_kafka_scenario.py exit 0 with resolution_status consistent (topic A)
+    processing_model: stateless_producer
+    regional_processing_model:
+      value: multi_active
+      evidence_status: approved_context
+      repository_observation: no region awareness or active-role gating observed
+    external_side_effects: unknown
+    kafka_backed_state: none
+    architecture_confirmation_required: false
+    source_state:
+      scenario: active_standby
+      regional_processing_model: single_active
+      reporting_label: current
+    unresolved_infrastructure_facts:
+    - deployed regional Kafka cluster topology
+    - Cluster Linking or approved topic mirroring state
+    - consumer offset translation and checkpoint state
+    - regional bootstrap server values (BOOTSTRAP_SERVER per deployment)
+    - deployed Atlas zones, shards, electable nodes and quorum
+  atlas_kafka_scenario:
+    policy_id: MONGODB-ATLAS-KAFKA-OPERATING-SCENARIO
+    policy_version: 1.0.0
+    source_deployment_model: replica_set
+    target_deployment_model: global_cluster
+    kafka_scenario: independent_regional_active_active
+    kafka_rule_id: KAFKA-SCENARIO-006
+    resolution_status: consistent
+    deployed_topology_verified: false
+  approved_target_designs:
+  - decision_id: ADR-ATLAS-001
+    path: application-context/designs/Atlas-design.md
+    version: 2.1.0
+    status: approved
+    approved_by: Architecture, database, and application owners
+    approved_at: '2026-11-04'
+  - decision_id: ADR-KAFKA-001
+    path: application-context/designs/Kafka-design.md
+    version: 2.1.0
+    status: approved
+    approved_by: Kafka platform and application owners
+    approved_at: '2026-11-04'
+  - decision_id: ADR-PROCESSING-001
+    path: application-context/designs/Processing-design.md
+    version: 2.1.0
+    status: approved
+    approved_by: Product, application, and database owners
+    approved_at: '2026-11-04'
+  dse_cassandra: not_applicable
+  redesigned_in_step_3a: false
+health_probe_coverage_summary:
+  source: plan Section 2 health_probe_plan_coverage
+  controls_total: 54
+  controls_by_step2_status:
+    non_compliant: 20
+    compliant: 7
+    not_applicable: 21
+    not_assessed: 6
+  health_findings_planned:
+    F-004:
+      change_id: CHANGE-AA-004
+      priority: P1
+      rule_id: P1-RCV-009
+      implementation_wave: 2
+      implementation_allowed_targets: 16/20
+    F-005:
+      change_id: CHANGE-AA-005
+      priority: P0
+      rule_id: P0-AA-004
+      implementation_wave: 1
+      implementation_allowed_targets: 4/4
+    F-006:
+      change_id: CHANGE-AA-006
+      priority: P1
+      rule_id: P1-RCV-007
+      implementation_wave: 2
+      implementation_allowed_targets: 12/15
+    F-015:
+      change_id: CHANGE-AA-015
+      priority: P1
+      rule_id: P1-RCV-008
+      implementation_wave: 1
+      implementation_allowed_targets: 8/8
+    F-016:
+      change_id: CHANGE-AA-016
+      priority: P2
+      rule_id: P2-OBS-001
+      implementation_wave: 2
+      implementation_allowed_targets: 8/11
+    F-017:
+      change_id: CHANGE-AA-017
+      priority: P2
+      rule_id: P2-ASSURE-001
+      implementation_wave: 4
+      implementation_allowed_targets: 9/10
+    F-021:
+      change_id: CHANGE-AA-021
+      priority: P2
+      rule_id: P2-NR-001
+      implementation_wave: 4
+      implementation_allowed_targets: 0/18
+  related_health_configuration_change: CHANGE-AA-023
+  health_probe_change_map:
+  - change_id: CHANGE-AA-004
+    priority: P1
+    wave: 2
+    health_target_ids:
+    - TGT-004-01
+    - TGT-004-02
+    - TGT-004-03
+    - TGT-004-04
+    - TGT-004-05
+    - TGT-004-06
+    - TGT-004-07
+    - TGT-004-08
+    - TGT-004-15
+    - TGT-004-16
+    - TGT-004-17
+    - TGT-004-18
+    allowed_health_target_ids:
+    - TGT-004-01
+    - TGT-004-02
+    - TGT-004-03
+    - TGT-004-04
+    - TGT-004-05
+    - TGT-004-06
+    - TGT-004-07
+    - TGT-004-08
+    - TGT-004-15
+    - TGT-004-16
+    - TGT-004-17
+    - TGT-004-18
+  - change_id: CHANGE-AA-005
+    priority: P0
+    wave: 1
+    health_target_ids:
+    - TGT-005-01
+    - TGT-005-02
+    - TGT-005-03
+    - TGT-005-04
+    allowed_health_target_ids:
+    - TGT-005-01
+    - TGT-005-02
+    - TGT-005-03
+    - TGT-005-04
+  - change_id: CHANGE-AA-006
+    priority: P1
+    wave: 2
+    health_target_ids:
+    - TGT-006-01
+    - TGT-006-02
+    - TGT-006-03
+    - TGT-006-04
+    - TGT-006-05
+    - TGT-006-06
+    - TGT-006-07
+    - TGT-006-08
+    - TGT-006-09
+    - TGT-006-10
+    - TGT-006-11
+    - TGT-006-12
+    - TGT-006-13
+    - TGT-006-14
+    - TGT-006-15
+    allowed_health_target_ids:
+    - TGT-006-01
+    - TGT-006-02
+    - TGT-006-03
+    - TGT-006-04
+    - TGT-006-05
+    - TGT-006-06
+    - TGT-006-07
+    - TGT-006-10
+    - TGT-006-11
+    - TGT-006-12
+    - TGT-006-13
+    - TGT-006-14
+  - change_id: CHANGE-AA-015
+    priority: P1
+    wave: 1
+    health_target_ids:
+    - TGT-015-01
+    - TGT-015-02
+    - TGT-015-03
+    - TGT-015-04
+    - TGT-015-05
+    - TGT-015-06
+    - TGT-015-07
+    - TGT-015-08
+    allowed_health_target_ids:
+    - TGT-015-01
+    - TGT-015-02
+    - TGT-015-03
+    - TGT-015-04
+    - TGT-015-05
+    - TGT-015-06
+    - TGT-015-07
+    - TGT-015-08
+  - change_id: CHANGE-AA-016
+    priority: P2
+    wave: 2
+    health_target_ids:
+    - TGT-016-01
+    - TGT-016-02
+    - TGT-016-03
+    - TGT-016-04
+    - TGT-016-05
+    - TGT-016-08
+    - TGT-016-09
+    - TGT-016-10
+    allowed_health_target_ids:
+    - TGT-016-01
+    - TGT-016-02
+    - TGT-016-03
+    - TGT-016-04
+    - TGT-016-05
+    - TGT-016-08
+    - TGT-016-09
+    - TGT-016-10
+  - change_id: CHANGE-AA-017
+    priority: P2
+    wave: 4
+    health_target_ids:
+    - TGT-017-04
+    - TGT-017-05
+    - TGT-017-07
+    - TGT-017-08
+    - TGT-017-10
+    allowed_health_target_ids:
+    - TGT-017-04
+    - TGT-017-05
+    - TGT-017-07
+    - TGT-017-08
+    - TGT-017-10
+  - change_id: CHANGE-AA-021
+    priority: P2
+    wave: 4
+    health_target_ids:
+    - TGT-021-01
+    - TGT-021-02
+    - TGT-021-04
+    - TGT-021-05
+    - TGT-021-06
+    - TGT-021-08
+    - TGT-021-09
+    - TGT-021-11
+    - TGT-021-13
+    - TGT-021-14
+    - TGT-021-15
+    - TGT-021-17
+    - TGT-021-18
+    allowed_health_target_ids: []
+  not_planned_health_items:
+  - item: startup_probe_group
+    control_ids:
+    - APP-AA-013
+    - AKS-ISTIO-002
+    - JVM-014
+    external_gaps:
+    - EG-G-001
+  - item: deployed_probes_and_termination_grace
+    control_ids:
+    - APP-AA-007
+    - APP-AA-017
+    - JVM-016
+    external_gaps:
+    - EG-G-001
+  - item: probe_paths_vs_jwt_filter_exclusion
+    control_ids:
+    - APP-ACT-002
+    - APP-HTTP-001
+    external_gaps:
+    - EG-G-002
+  - item: management_exposure_and_authentication
+    control_ids:
+    - APP-ACT-001
+    - APP-ACT-002
+    external_gaps:
+    - EG-G-004
+    - EG-G-005
+  external_health_evidence_preserved:
+  - EG-G-001 deployed liveness, readiness and startup probes, terminationGracePeriodSeconds and preStop per region
+  - EG-G-002 VALIDATION_EXCLUSION_URLS value (JwtTokenFilter and Togglz lookup on probe paths)
+  - EG-G-004 gateway and APIM health probe targets
+  - EG-G-005 SECURITY_ENABLED per environment
+  - EG-G-007 MongoDB driver timeouts bounding the mongo contributor
+  - EG-G-008 Db2 pool timeout bounding /health/jdbc
+atlas_kafka_joint_coverage_summary:
+  source: plan Section 2 atlas_kafka_joint_coverage
+  kafka_scenario: independent_regional_active_active KAFKA-SCENARIO-006 consistent
+  atlas_target: global_cluster consistent
+  joint_controls_step2:
+    KAFKA-ATLAS-001: not_assessed
+    KAFKA-ATLAS-002: non_compliant
+    KAFKA-ATLAS-003: non_compliant
+  joint_findings_required:
+  - F-013
+  - F-017
+  cases:
+  - case_id: JC-01
+    finding_ids:
+    - F-005
+    - F-009
+    - F-017
+    change_ids:
+    - CHANGE-AA-005
+    - CHANGE-AA-009
+    - CHANGE-AA-017
+    credible_failure_scenario_refs:
+    - CFS-A-002
+    target_ids:
+    - TGT-005-01
+    - TGT-005-02
+    - TGT-009-01
+    - TGT-009-04
+    - TGT-009-05
+    - TGT-009-06
+    - TGT-017-07
+    implementation_allowed_target_ids:
+    - TGT-005-01
+    - TGT-005-02
+    - TGT-009-01
+    - TGT-009-04
+    - TGT-009-05
+    - TGT-009-06
+    - TGT-017-07
+  - case_id: JC-02
+    finding_ids:
+    - F-008
+    change_ids:
+    - CHANGE-AA-008
+    credible_failure_scenario_refs:
+    - CFS-A-002
+    - CFS-A-003
+    target_ids:
+    - TGT-008-01
+    - TGT-008-02
+    - TGT-008-03
+    - TGT-008-04
+    - TGT-008-05
+    - TGT-008-06
+    - TGT-008-07
+    - TGT-008-08
+    - TGT-008-09
+    implementation_allowed_target_ids:
+    - TGT-008-01
+    - TGT-008-02
+    - TGT-008-03
+    - TGT-008-04
+    - TGT-008-08
+    - TGT-008-09
+  - case_id: JC-03
+    finding_ids:
+    - F-012
+    - F-017
+    change_ids:
+    - CHANGE-AA-012
+    - CHANGE-AA-017
+    credible_failure_scenario_refs:
+    - CFS-A-009
+    target_ids:
+    - TGT-012-01
+    - TGT-012-02
+    - TGT-012-03
+    - TGT-012-04
+    - TGT-012-05
+    - TGT-012-06
+    - TGT-012-08
+    - TGT-012-09
+    - TGT-012-10
+    - TGT-017-06
+    implementation_allowed_target_ids:
+    - TGT-012-01
+    - TGT-012-02
+    - TGT-012-03
+    - TGT-012-08
+    - TGT-012-09
+    - TGT-012-10
+    - TGT-017-06
+  - case_id: JC-04
+    finding_ids:
+    - F-006
+    - F-012
+    - F-017
+    change_ids:
+    - CHANGE-AA-006
+    - CHANGE-AA-012
+    - CHANGE-AA-017
+    credible_failure_scenario_refs:
+    - CFS-A-010
+    target_ids:
+    - TGT-006-01
+    - TGT-006-02
+    - TGT-006-03
+    - TGT-006-04
+    - TGT-006-11
+    - TGT-012-03
+    - TGT-017-05
+    implementation_allowed_target_ids:
+    - TGT-006-01
+    - TGT-006-02
+    - TGT-006-03
+    - TGT-006-04
+    - TGT-006-11
+    - TGT-012-03
+    - TGT-017-05
+  - case_id: JC-05
+    finding_ids:
+    - F-013
+    - F-017
+    change_ids:
+    - CHANGE-AA-013
+    - CHANGE-AA-017
+    credible_failure_scenario_refs:
+    - CFS-A-005
+    - CFS-A-006
+    target_ids:
+    - TGT-013-01
+    - TGT-013-02
+    - TGT-013-05
+    - TGT-013-06
+    - TGT-017-08
+    implementation_allowed_target_ids:
+    - TGT-013-01
+    - TGT-013-02
+    - TGT-013-05
+    - TGT-013-06
+    - TGT-017-08
+  - case_id: JC-06
+    finding_ids:
+    - F-008
+    - F-013
+    - F-016
+    change_ids:
+    - CHANGE-AA-008
+    - CHANGE-AA-013
+    - CHANGE-AA-016
+    credible_failure_scenario_refs:
+    - CFS-A-001
+    target_ids:
+    - TGT-008-01
+    - TGT-013-01
+    - TGT-016-01
+    - TGT-016-02
+    - TGT-016-08
+    implementation_allowed_target_ids:
+    - TGT-008-01
+    - TGT-013-01
+    - TGT-016-01
+    - TGT-016-02
+    - TGT-016-08
+  redesigned_in_step_3a: false
+architecture_conflict_handling:
+  id: ARCH-CONFLICT-001
+  resolution_status: unresolved
+  route_to: architecture_governance_review
+  affected_scope: scenario-specific evaluation of item-create / CIC / SIMS paths that write IBM Db2; Mongo-only and Kafka-only scenario predicates are not affected
+  scenario_specific_sub_evaluations_not_assessed:
+  - 'APP-AA-004: Db2 query timeouts'
+  - 'APP-AA-011: CIC allocation and SIMS writes on retry'
+  - 'APP-DB-003: Db2 and MongoDB item-create writes'
+  - 'MONGO-008: CIC identity'
+  - 'MONGO-009: Db2 plus MongoDB create flows'
+  - 'MONGO-011: cross-region uniqueness of CIC'
+  db2_remediation_planned: false
+  preserved: true
+external_configuration_resolution_handoff:
+  policy_id: EXTERNAL-CONFIG-RESOLUTION
+  policy_version: 1.1.0
+  config_client_detected: false
+  sources: []
+  key_counts_by_provenance:
+    repo_owned: 88
+    config_server_local_equivalent: 0
+    unresolved: 74
+  conflicts: []
+  external_config_owned_change_ids: not_available
+  per_source_fields: not_applicable (no external configuration source is declared or detected; sources is empty)
+  recalculated: false
+shared_service_assessment_scope_handoff:
+  records:
+  - service_key: aks-istio
+    assessment_scope: in_scope
+    scope_source: approved_application_architecture_context
+    rationale: AKS is the production runtime (Helm deployment via central AKS workflow). Istio use is not evidenced in the repository.
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+  - service_key: apim
+    assessment_scope: in_scope
+    scope_source: approved_application_architecture_context
+    rationale: Calls DCAT APIs through APIM using Ocp-Apim-Subscription-Key (APIMConfig, DCATUtil); repository also owns APIM API definitions under apim/.
+    scope_owner: application_architecture
+    production_use_status: confirmed_dcat_update_path_only
+    conflicts: []
+  - service_key: appgateway-glb
+    assessment_scope: in_scope
+    scope_source: approved_application_architecture_context
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+  - service_key: azure-functions
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: azure-managed-redis
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: azure-sql
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: cosmosdb
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: dse-cassandra
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: eventhubs
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: keyvault
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no Key Vault SDK integration found. Secrets are supplied through environment variables.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: postgresql
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Not used by meitem-service; no production integration found in repository evidence. Route to architecture review if Step 1 detects production use.
+    scope_owner: application_architecture
+    production_use_status: not_observed
+    conflicts: []
+  - service_key: storage-blob
+    assessment_scope: in_scope
+    scope_source: approved_application_architecture_context
+    rationale: Repository-owned Azure Blob Storage integration for item images and documents (azure-storage-blob).
+    scope_owner: application_architecture
+    production_use_status: confirmed
+    conflicts: []
+  - service_key: databricks
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Databricks is used by the solution but assessed separately by the data platform team.
+    scope_owner: data_platform_team
+    production_use_status: not_observed
+    conflicts:
+    - rule_id: SCOPE-006
+      description: '''databricks'' is not a dependency-standard registry identifier; default_behavior.invalid_entry applies to this entry only'
+      evidence:
+      - EV-A-137
+      - EV-A-138
+  - service_key: elasticsearch
+    assessment_scope: out_of_scope
+    scope_source: approved_application_architecture_context
+    rationale: Elasticsearch usage is retained for dependency context, but controls are not evaluated.
+    scope_owner: search_platform_team
+    production_use_status: not_observed
+    conflicts:
+    - rule_id: SCOPE-006
+      description: '''elasticsearch'' is not a dependency-standard registry identifier; default_behavior.invalid_entry applies to this entry only'
+      evidence:
+      - EV-A-137
+      - EV-A-138
+  - service_key: mongodb
+    assessment_scope: in_scope
+    scope_source: approved_application_architecture_context
+    rationale: Repository-owned Atlas integration and joint Atlas Global Cluster/Kafka behavior are included after target approval.
+    scope_owner: application_architecture
+    production_use_status: confirmed
+    conflicts: []
+  - service_key: confluent-kafka
+    assessment_scope: in_scope
+    scope_source: approved_application_architecture_context
+    rationale: Repository-owned Kafka integration and joint Atlas Global Cluster/Kafka behavior are included after target approval.
+    scope_owner: application_architecture
+    production_use_status: confirmed_producer_only
+    conflicts: []
+  step2_scope:
+    in_scope_evaluated:
+    - mongodb
+    - confluent-kafka
+    - storage-blob
+    - apim
+    - aks-istio
+    in_scope_not_activated:
+    - appgateway-glb
+    blocked_noncanonical_keys:
+    - databricks
+    - elasticsearch
+    recalculated: false
+  remediation_scope_validated_per_change: true
+  recalculated: false
+mongodb_provider_and_atlas_handoff:
+  mongodb_scope_bindings:
+  - integration_id: MDB-INT-001
+    standard_id: SPRINGBOOT-MONGODB
+    client_bean: mongoClient / mongoTemplate (@Primary)
+    database_name_key: mongodb.primary.name (${MONGODB_NAME})
+    api_variant: native_mongodb
+    api_variant_source: approved_context dependency_variants.mongodb.target.provider=atlas
+    observed_variant: unknown
+    observed_provider_evidence: no URI scheme or host in repository; Atlas Search $search stages used (EV-C-077)
+    service_key: mongodb
+    assessment_scope: in_scope
+    scope_source: approved_context shared_service_assessment_scope.services.mongodb
+    role_observed: authoritative item draft (transient*), live item (itemoverview, corporate, itemdistribution, sellingattributes, compliance, hierarchy), workflow, audit, reference/master data and coordination
+      state
+    evidence_refs:
+    - EV-C-001
+    - EV-C-003
+    - EV-C-004
+    - EV-C-011
+    - EV-C-077
+  - integration_id: MDB-INT-002
+    standard_id: SPRINGBOOT-MONGODB
+    client_bean: mongoClientSecondary / mongoTemplateSecondary; togglz MongoStateRepository
+    database_name_key: mongodb.secondary.name (${MONGODB_NAME_SECONDARY})
+    api_variant: native_mongodb
+    api_variant_source: approved_context (same MONGODB_HOST as MDB-INT-001)
+    observed_variant: unknown
+    observed_provider_evidence: same host and URL prefix placeholders as MDB-INT-001
+    service_key: mongodb
+    assessment_scope: in_scope
+    scope_source: approved_context shared_service_assessment_scope.services.mongodb
+    role_observed: 'configuration and audit state: schema validation documents (read per request), togglz feature state, togglz audit log'
+    evidence_refs:
+    - EV-C-007
+    - EV-C-009
+    - EV-C-010
+    - EV-C-012
+    - EV-C-081
+    - EV-C-082
+    - EV-C-083
+  - integration_id: MDB-INT-003
+    standard_id: SPRINGBOOT-MONGODB
+    client_bean: LiquibaseConfig.database (MongoLiquibaseDatabase)
+    database_name_key: mongodb.name (no YAML key; environment lookup)
+    api_variant: native_mongodb
+    api_variant_source: approved_context (urlPrefix shared with MDB-INT-001)
+    observed_variant: unknown
+    observed_provider_evidence: connection string built from mongodb.primary.urlPrefix and mongodb.host
+    service_key: mongodb
+    assessment_scope: in_scope
+    scope_source: approved_context shared_service_assessment_scope.services.mongodb
+    role_observed: schema-migration connection opened at startup; changelog has no active changeSets and the update trigger is commented out
+    evidence_refs:
+    - EV-C-014
+    - EV-C-015
+    - EV-C-016
+    - EV-C-017
+  atlas_kafka_scenario:
+    policy_id: MONGODB-ATLAS-KAFKA-OPERATING-SCENARIO
+    policy_version: 1.0.0
+    context_version: 1.0.0
+    source_provider: atlas
+    source_deployment_model: replica_set
+    target_provider: atlas
+    target_deployment_model: global_cluster
+    target_contract:
+      contract_status: approved
+      approval_reference: application-context/designs/Atlas-design.md#contract
+      zones:
+      - zone_id: westus2-zone
+        highest_priority_region: westus2
+        electable_regions:
+        - westus
+        - eastus
+      - zone_id: westus-zone
+        highest_priority_region: westus
+        electable_regions:
+        - westus2
+        - eastus
+      single_primary_per_shard: true
+      unrestricted_multi_primary_per_record: false
+      evidence: EV-A-025
+    source_contract:
+      contract_status: current_baseline
+      note: description is template instruction text; source contract remains unresolved and is not filled from the target
+      evidence: EV-A-024
+    contract_references:
+      atlas_design:
+        approval_reference: application-context/designs/Atlas-design.md#contract
+        zones_and_ownership:
+        - EV-A-058
+        - EV-A-059
+        - EV-A-060
+        shard_keys_and_uniqueness:
+        - EV-A-061
+        - EV-A-062
+        - EV-A-063
+        consistency:
+        - EV-A-065
+        - EV-A-066
+        - EV-A-067
+        election_partition_readiness_recovery:
+        - EV-A-068
+        - EV-A-069
+        - EV-A-070
+      processing_design:
+        approval_reference: application-context/designs/Processing-design.md#contract
+        identity:
+        - EV-A-088
+        - EV-A-089
+        deduplication:
+        - EV-A-090
+        completion_and_recovery:
+        - EV-A-091
+        - EV-A-093
+        - EV-A-095
+        - EV-A-097
+      kafka_design:
+        approval_reference: application-context/designs/Kafka-design.md#contract
+        topic_ownership:
+        - EV-A-075
+        mirroring_and_replication:
+        - EV-A-076
+        - EV-A-079
+        offset_recovery:
+        - EV-A-082
+        producer_completion:
+        - EV-A-081
+      context_mirroring_contract: EV-A-029
+    kafka_scenario: independent_regional_active_active
+    kafka_rule_id: KAFKA-SCENARIO-006
+    scope_bindings:
+      mongodb: in_scope
+      confluent-kafka: in_scope
+    provider_scope_binding_refs:
+    - MDB-INT-001
+    - MDB-INT-002
+    - MDB-INT-003
+    joint_scope_gate: both mongodb and confluent-kafka in_scope (gate satisfied for scope only)
+    resolution_status: consistent
+    validator_result: tools/validate_atlas_kafka_scenario.py exit 0, resolution_status consistent, unresolved_inputs []
+    unresolved_inputs: []
+    architecture_confirmation_required: false
+    deployed_topology_verified: false
+    approval_authenticity_verified: false
+    production_integration_verified: false
+    joint_repository_facts:
+    - contract_item: operation_identity
+      repository_status: not_observed
+      evidence:
+      - EV-D-021
+      - EV-D-036
+    - contract_item: event_identity
+      repository_status: not_observed
+      evidence:
+      - EV-D-019
+    - contract_item: deduplication
+      repository_status: not_observed
+      evidence:
+      - EV-D-036
+      - EV-D-037
+    - contract_item: database_kafka_completion
+      repository_status: observed_for_producer; not_applicable_to_active_consumers
+      evidence:
+      - EV-D-019
+      - EV-D-020
+      - EV-D-022
+      - EV-D-035
+    - contract_item: additional_effects_scope
+      repository_status: observed
+      evidence:
+      - EV-D-019
+      - EV-D-048
+      - EV-D-059
+    - contract_item: topic_ownership
+      repository_status: configuration_binding_only
+      evidence:
+      - EV-D-007
+      - EV-D-018
+    - contract_item: replication_direction
+      repository_status: not_applicable_to_repository
+      evidence: []
+    - contract_item: loop_prevention
+      repository_status: not_applicable_to_active_code
+      evidence:
+      - EV-D-038
+      - EV-D-022
+    - contract_item: offset_recovery
+      repository_status: not_applicable_to_active_code
+      evidence:
+      - EV-D-030
+      - EV-D-031
+    - contract_item: ordering_and_key
+      repository_status: observed
+      evidence:
+      - EV-D-019
+      - EV-D-027
+    - contract_item: producer_completion
+      repository_status: observed
+      evidence:
+      - EV-D-015
+      - EV-D-019
+    - contract_item: consumer_topic_binding
+      repository_status: not_applicable_to_active_code
+      evidence:
+      - EV-D-034
+    joint_repository_facts_summary: No event identifier or operation identifier, null record key on the Optiva publish, fire-and-forget @Async publish after item create, no outbox, no deduplication receipt
+      (topic D; factual only)
+    side_effects_ref: external_side_effects_catalog (SE-D-01..SE-D-12)
+    conflicts:
+    - ARCH-CONFLICT-001 (IBM Db2 dependency relationship; does not change the Atlas/Kafka pairing)
+    evidence_refs:
+    - EV-A-195
+    - EV-A-025
+    - EV-A-029
+  downstream_recalculation: false
+report_generation_exceptions:
+- id: S3B-EXC-001
+  type: stale_repository_validator
+  detail: tools/validate_assessment_report.py and tools/validate_assessment_report_template.py fail the canonical template and expect retired sections 7-8 and unsanitized markers; the schema-current validator
+    in the generator plus an independent re-parse were used as the gate.
+unresolved_items:
+  preserved_from_step_3a:
+    step1_unresolved_items:
+    - ARCH-CONFLICT-001
+    - EG-G-001
+    - EG-G-002
+    - ibm-db2
+    - togglz-mongodb-feature-flags
+    - liquibase-mongodb
+    - graphql
+    - databricks
+    - elasticsearch
+    - kafka-infrastructure
+    step1_evidence_gap_count: 52
+    step1_uncertainty_count: 60
+    step2_follow_up_ids:
+    - S2-FU-001
+    - S2-FU-002
+    - S2-FU-003
+    - S2-FU-004
+    - S2-FU-005
+    - S2-FU-006
+    - S2-FU-007
+    - S2-FU-008
+    - S2-FU-009
+    - S2-FU-010
+    architecture_conflicts:
+    - ARCH-CONFLICT-001
+    step3a_open_question_ids:
+    - OQ-3A-001
+    - OQ-3A-002
+    - OQ-3A-003
+    - OQ-3A-004
+    - OQ-3A-005
+    - OQ-3A-006
+    - OQ-3A-007
+    - OQ-3A-008
+    - OQ-3A-009
+    - OQ-3A-010
+    - OQ-3A-011
+    - OQ-3A-012
+    - OQ-3A-013
+    - OQ-3A-014
+    - OQ-3A-015
+    - OQ-3A-016
+    - OQ-3A-017
+    - OQ-3A-018
+    - OQ-3A-019
+    - OQ-3A-020
+    - OQ-3A-021
+    - OQ-3A-022
+    - OQ-3A-023
+    - OQ-3A-024
+    - OQ-3A-025
+    - OQ-3A-026
+    - OQ-3A-027
+    - OQ-3A-028
+    - OQ-3A-029
+    - OQ-3A-030
+    - OQ-3A-031
+    - OQ-3A-032
+    - OQ-3A-033
+    - OQ-3A-034
+    - OQ-3A-035
+    - OQ-3A-036
+    - OQ-3A-037
+    - OQ-3A-038
+    - OQ-3A-039
+    - OQ-3A-040
+    - OQ-3A-041
+    - OQ-3A-042
+    - OQ-3A-043
+    - OQ-3A-044
+    - OQ-3A-045
+    - OQ-3A-046
+    - OQ-3A-047
+    - OQ-3A-048
+    - OQ-3A-049
+    - OQ-3A-050
+    - OQ-3A-051
+    - OQ-3A-052
+    - OQ-3A-053
+    - OQ-3A-054
+    - OQ-3A-055
+    - OQ-3A-056
+    - OQ-3A-057
+    - OQ-3A-058
+    - OQ-3A-059
+    - OQ-3A-060
+    - OQ-3A-061
+    - OQ-3A-062
+    - OQ-3A-063
+    - OQ-3A-064
+    - OQ-3A-065
+    - OQ-3A-066
+    - OQ-3A-067
+    - OQ-3A-068
+    - OQ-3A-069
+    - OQ-3A-070
+    - OQ-3A-071
+    - OQ-3A-072
+    - OQ-3A-073
+    - OQ-3A-074
+    - OQ-3A-075
+    - OQ-3A-076
+    - OQ-3A-077
+    - OQ-3A-078
+    - OQ-3A-079
+    - OQ-3A-080
+    - OQ-3A-081
+    step3a_targeted_discovery_target_ids:
+    - TGT-006-09
+    - TGT-007-14
+    - TGT-008-05
+    - TGT-008-06
+    - TGT-008-07
+    - TGT-010-12
+    - TGT-011-05
+    - TGT-011-06
+    - TGT-011-07
+    - TGT-012-06
+    - TGT-014-18
+    - TGT-017-09
+    - TGT-018-04
+    - TGT-018-09
+    - TGT-024-04
+    step3a_approval_pending_target_ids:
+    - TGT-001-05
+    - TGT-001-07
+    - TGT-002-01
+    - TGT-002-02
+    - TGT-002-03
+    - TGT-002-04
+    - TGT-002-05
+    - TGT-002-06
+    - TGT-003-04
+    - TGT-003-05
+    - TGT-003-06
+    - TGT-003-07
+    - TGT-003-08
+    - TGT-003-09
+    - TGT-003-10
+    - TGT-003-11
+    - TGT-004-12
+    - TGT-004-13
+    - TGT-004-14
+    - TGT-006-08
+    - TGT-006-09
+    - TGT-007-11
+    - TGT-007-12
+    - TGT-007-13
+    - TGT-007-14
+    - TGT-008-05
+    - TGT-008-06
+    - TGT-008-07
+    - TGT-010-04
+    - TGT-010-07
+    - TGT-010-10
+    - TGT-010-11
+    - TGT-010-12
+    - TGT-011-03
+    - TGT-011-04
+    - TGT-011-05
+    - TGT-011-06
+    - TGT-011-07
+    - TGT-012-04
+    - TGT-012-05
+    - TGT-012-06
+    - TGT-012-07
+    - TGT-013-03
+    - TGT-013-04
+    - TGT-014-09
+    - TGT-014-10
+    - TGT-014-11
+    - TGT-014-12
+    - TGT-014-13
+    - TGT-014-14
+    - TGT-014-15
+    - TGT-014-16
+    - TGT-014-17
+    - TGT-014-18
+    - TGT-014-22
+    - TGT-016-06
+    - TGT-016-07
+    - TGT-018-02
+    - TGT-018-03
+    - TGT-018-07
+    - TGT-018-08
+    - TGT-018-12
+    - TGT-019-01
+    - TGT-019-02
+    - TGT-019-03
+    - TGT-019-04
+    - TGT-019-05
+    - TGT-019-06
+    - TGT-020-09
+    - TGT-021-02
+    - TGT-021-03
+    - TGT-021-04
+    - TGT-021-05
+    - TGT-021-06
+    - TGT-021-07
+    - TGT-021-08
+    - TGT-021-09
+    - TGT-022-04
+    - TGT-022-05
+    - TGT-022-08
+    - TGT-022-09
+    - TGT-022-10
+    - TGT-023-03
+    - TGT-023-04
+    - TGT-023-08
+    - TGT-024-04
+    follow_on_work: planning log WI-01, WI-02, WI-03, WI-04, WI-05, WI-06, WI-07, WI-08
+  open_questions_preserved_from_step_3a:
+  - id: OQ-3A-001
+    change_id: CHANGE-AA-001
+    question: 'Application owner with the APIM and gateway owners: connect and response timeout values per dependency and the Blob per-try bound (EG-E-002, EG-E-007). No value is proposed.'
+  - id: OQ-3A-002
+    change_id: CHANGE-AA-001
+    question: 'Product owner: what outcome must a cut wait produce for the workflow mutations, the vendor and IMT lookups, the partner email, the spreadsheet-info update, the APIM token request and the
+      bulk create-item self-call? Until decided, those calls get only connect timeouts.'
+  - id: OQ-3A-003
+    change_id: CHANGE-AA-001
+    question: 'Architecture governance: the legacy CIC creation client stays without a deadline while ARCH-CONFLICT-001 is open; confirm after the conflict is resolved.'
+  - id: OQ-3A-004
+    change_id: CHANGE-AA-002
+    question: 'Security owner: approve or reject issuer key set caching; if approved, set the time to live, stale window, minimum refresh interval and issuer cap against the issuer key rotation contract
+      (EG-E-007).'
+  - id: OQ-3A-005
+    change_id: CHANGE-AA-002
+    question: 'Security and APIM platform owners: approve APIM token reuse and the refresh margin; confirm the expires_in unit (EG-E-007).'
+  - id: OQ-3A-006
+    change_id: CHANGE-AA-002
+    question: 'Platform owner: does the deployed VALIDATION_EXCLUSION_URLS include the management health paths used by the liveness and readiness probes (EG-G-002)? If not, probes depend on the issuer key
+      set download.'
+  - id: OQ-3A-007
+    change_id: CHANGE-AA-003
+    question: 'Application owner: per-dependency connection pool sizes, pending-acquire queue sizes and concurrent-call limits from capacity data (no values proposed).'
+  - id: OQ-3A-008
+    change_id: CHANGE-AA-003
+    question: 'Product owner: which requests may be rejected by a full limit or an open breaker, and which HTTP status and message the caller gets.'
+  - id: OQ-3A-009
+    change_id: CHANGE-AA-003
+    question: 'Platform governance: version source for resilience4j (the approved library record says not_specified).'
+  - id: OQ-3A-010
+    change_id: CHANGE-AA-004
+    question: Should the email in sendEmailForSingleItem become really asynchronous (response returned before the email call)? That changes the request outcome timing and needs a product decision; this
+      change keeps it synchronous.
+  - id: OQ-3A-011
+    change_id: CHANGE-AA-004
+    question: Which other fan-out joins (item list, warehouse consumer units, to-do lookups) should get a wait limit once the search result for a slow lookup is accepted?
+  - id: OQ-3A-012
+    change_id: CHANGE-AA-005
+    question: 'OQ: Which MEITEM_HEALTH_MONGO_SERVER_SELECTION_TIMEOUT, CONNECT_TIMEOUT and READ_TIMEOUT values does the platform approve, and do the deployed readiness probe timeoutSeconds/periodSeconds/failureThreshold
+      (EG-G-001) accommodate them? Default: unset (check off).'
+  - id: OQ-3A-013
+    change_id: CHANGE-AA-005
+    question: 'OQ: Does VALIDATION_EXCLUSION_URLS (EG-G-002) exclude /item/management/health/liveness and /item/management/health/readiness in every environment? Default assumption: not verified; release
+      gate.'
+  - id: OQ-3A-014
+    change_id: CHANGE-AA-005
+    question: 'OQ: Should the secondary configuration database (MDB-INT-002) participate in readiness? Plan decision: no (same host, server-selection loss already visible; secondary-only credential failure
+      would withdraw both regions).'
+  - id: OQ-3A-015
+    change_id: CHANGE-AA-006
+    question: 'Deployed terminationGracePeriodSeconds and preStop per region (EG-G-001): what request-drain and @Async-drain budgets fit inside them?'
+  - id: OQ-3A-016
+    change_id: CHANGE-AA-006
+    question: Should the bulk loop stop cooperatively between items when shutdown starts (leaving more items pending for resubmission) instead of running until the pod is killed? This changes when items
+      are processed and needs a product decision.
+  - id: OQ-3A-017
+    change_id: CHANGE-AA-006
+    question: Who creates and reads the bulkuploadProcess document, and may this service add a processingRun sub-document to it?
+  - id: OQ-3A-018
+    change_id: CHANGE-AA-006
+    question: 'How should an interrupted bulk run be resumed: automatically (needs a credential and ownership decision) or by the user resubmitting the upload id?'
+  - id: OQ-3A-019
+    change_id: CHANGE-AA-006
+    question: Should a resubmission be refused while another pod still runs the same upload (needs an approved claim mechanism and threshold)?
+  - id: OQ-3A-020
+    change_id: CHANGE-AA-007
+    question: 'Which lease or lock product is approved for scheduler coordination, and should any job be pinned to one region instead of any lease winner (Atlas design: scheduler locks are coordination
+      data; Step 2 implementation boundary)?'
+  - id: OQ-3A-021
+    change_id: CHANGE-AA-007
+    question: Lease duration per job family relative to item.lock.cron-expression (ITEM_LOCK_SCHDLR_CRON is external, EG-F-006) and the eight-minute status cron.
+  - id: OQ-3A-022
+    change_id: CHANGE-AA-007
+    question: Should the attribute change stream run in every instance, one per region, or one overall, and which durable store keeps its resume token?
+  - id: OQ-3A-023
+    change_id: CHANGE-AA-007
+    question: Do the external meitem-core ItemTransientModel / ItemOverviewModel carry @Version (UNC-F-004)? If so, today's whole-document save would already fail on conflict and the conditional release
+      still applies unchanged.
+  - id: OQ-3A-024
+    change_id: CHANGE-AA-008
+    question: Which collections are record-scoped (transientitem, transientsellingattributes, the item overview collection and others) and which need architecture governance routing because evidence is
+      unclear?
+  - id: OQ-3A-025
+    change_id: CHANGE-AA-008
+    question: Which meitem-core release adds a persisted owningRegion property to the record models, and how is the backfill of existing documents run?
+  - id: OQ-3A-026
+    change_id: CHANGE-AA-008
+    question: Which creation paths that bypass the insert listener (replace upserts with an application-assigned id, update upserts such as MongoTemplate.upsert and bulkWrite UpdateOneModel upserts, raw-driver
+      writes) write record-scoped collections and therefore need assignOnUpsert or the backfill?
+  - id: OQ-3A-027
+    change_id: CHANGE-AA-009
+    question: 'UNC-C-001: should mongoTemplate later be rebuilt on the mongoDatabaseFactory bean so existing @Transactional methods use native transactions? Not planned here because it changes the commit
+      path of every @Transactional flow, including the Db2 plus MongoDB create flows held under ARCH-CONFLICT-001. Owner: application and architecture owners.'
+  - id: OQ-3A-028
+    change_id: CHANGE-AA-009
+    question: 'Should the uncited duplicates CommonItemServiceV3Impl.deleteTransientData/deleteCorporateData receive the same grouping? Owner: application owner (needs Step 2 evidence first).'
+  - id: OQ-3A-029
+    change_id: CHANGE-AA-009
+    question: 'Approved value for meitem.mongo.transactions.max-attempts. Owner: application owner. Default if unanswered: 1 (no retry).'
+  - id: OQ-3A-030
+    change_id: CHANGE-AA-010
+    question: 'Is image and document content a critical business transaction for P0-DUR-003, or should the product owner override to P1 (P1-RCV-004)? Owner: product owner.'
+  - id: OQ-3A-031
+    change_id: CHANGE-AA-010
+    question: 'Naming scheme for legacy image uploads and DSD archives, and whether existing URLs must keep resolving. Owners: product owner, API consumers, DCAT integration owner.'
+  - id: OQ-3A-032
+    change_id: CHANGE-AA-010
+    question: 'Reconciliation design: durable register, job versus lifecycle policy, grace age, job region ownership. Owners: product, application and storage platform owners.'
+  - id: OQ-3A-033
+    change_id: CHANGE-AA-010
+    question: 'Should a repeated image upload with the same request be de-duplicated (operation identity)? Not decided; today every request creates a new blob. Owner: product owner.'
+  - id: OQ-3A-034
+    change_id: CHANGE-AA-010
+    question: 'Should tab clear return a partial result when some image files could not be deleted? Today it reports success; unchanged here. Owner: product owner.'
+  - id: OQ-3A-035
+    change_id: CHANGE-AA-011
+    question: 'Which path stops duplicate creates: deduplication by operation identity in the create path (needs a receipt store and repeat-response contract) or no retry of ambiguous create failures (more
+      manual resubmission)?'
+  - id: OQ-3A-036
+    change_id: CHANGE-AA-011
+    question: Should the workflow progress POST carry an operation identity, and does the workflow service honor one (EG-D-007)?
+  - id: OQ-3A-037
+    change_id: CHANGE-AA-011
+    question: Should attribute and duplicate-distribution creates accept a client-supplied identity, and which clients would send it?
+  - id: OQ-3A-038
+    change_id: CHANGE-AA-011
+    question: Are the saveDraft MongoDB writes retried by Spring Retry idempotent?
+  - id: OQ-3A-039
+    change_id: CHANGE-AA-012
+    question: 'Product owner: is the Optiva ingredient event part of a critical business transaction? If yes, priority must be re-evaluated under P0-DUR-003.'
+  - id: OQ-3A-040
+    change_id: CHANGE-AA-012
+    question: 'Product, application and database owners: approve a completion and reconciliation design for the outbound Optiva event (ADR-PROCESSING-001 contract row Additional effects): failure store,
+      owningRegion and shard key of the record, retention, uniqueness, replay trigger and the region that runs it.'
+  - id: OQ-3A-041
+    change_id: CHANGE-AA-012
+    question: 'Application owner: should delivery.timeout.ms (default 120 s) be tuned against the pod termination grace once that value is known (EG-G-001)? No value is proposed.'
+  - id: OQ-3A-042
+    change_id: CHANGE-AA-013
+    question: 'Optiva topic consumer owners: confirm that keyed records and the eventId and originRegion headers are accepted (EG-D-006).'
+  - id: OQ-3A-043
+    change_id: CHANGE-AA-013
+    question: 'Kafka platform team: confirm that each region''s MEITEM_OPTIVA_TOPIC_NAME names that region''s origin topic and that the mirror preserves headers (EG-A-002, EG-D-003).'
+  - id: OQ-3A-044
+    change_id: CHANGE-AA-014
+    question: 'Product owner: for each call site (GTIN presence, next item, vendor name, vendor emails, IMT desk users), should a dependency failure fail the request, and with which HTTP status? Default
+      until decided: today''s empty or false result plus the failure signal.'
+  - id: OQ-3A-045
+    change_id: CHANGE-AA-014
+    question: 'Product owner: may the duplicate-distribution request wait for the spreadsheet-info update (bounded by a deadline)?'
+  - id: OQ-3A-046
+    change_id: CHANGE-AA-014
+    question: 'Product, application and workflow service owners: completion or repair design for failed workflow mutations (ADR-PROCESSING-001 contract row Additional effects) and the workflow service''s
+      idempotency (EG-D-007).'
+  - id: OQ-3A-047
+    change_id: CHANGE-AA-014
+    question: 'Product owner: should the DCAT push be skipped and recorded as a failed delivery when the APIM token request fails, instead of sending an empty bearer token?'
+  - id: OQ-3A-048
+    change_id: CHANGE-AA-014
+    question: 'Vendor service and enrichment gateway owners: confirm that 404 means ''no record'' (EG-D-007).'
+  - id: OQ-3A-049
+    change_id: CHANGE-AA-015
+    question: 'OQ: When the scheduling ownership change (CHANGE-AA-007) skips a job on an instance that does not own it, which operationOutcome value should it report so alerting can tell ''skipped by design''
+      from ''did work''? Default: the job owner reports operationOutcome(job, "skipped") and alerting uses the last-success gauge across instances.'
+  - id: OQ-3A-050
+    change_id: CHANGE-AA-015
+    question: 'OQ: Which alert thresholds (staleness of meitem_job_last_success_seconds per job, failure rates) do operations approve? External.'
+  - id: OQ-3A-051
+    change_id: CHANGE-AA-016
+    question: 'OQ: Which outbound correlation header (name and semantics) do DCAT/APIM, workflow, vendor, partner pod, enrichment gateway and batch service owners accept, or does W3C traceparent from the
+      tracing agent suffice? Default: header blank (off).'
+  - id: OQ-3A-052
+    change_id: CHANGE-AA-016
+    question: 'OQ: Is the tracing agent attached in every environment (EG-B-005, UNC-B-004), so that trace_id is in the MDC?'
+  - id: OQ-3A-053
+    change_id: CHANGE-AA-017
+    question: Which MongoDB and Kafka container images (and versions) represent the production MongoDB cluster and the regional Kafka clusters for containerTest?
+  - id: OQ-3A-054
+    change_id: CHANGE-AA-017
+    question: Do the build agents that run the release pipeline provide Docker for containerTest, or does the container suite run on a separate scheduled job?
+  - id: OQ-3A-055
+    change_id: CHANGE-AA-017
+    question: Which approved environment runs the zone-sharded Global Cluster failover case (Atlas test project with zones, or a local sharded cluster)?
+  - id: OQ-3A-056
+    change_id: CHANGE-AA-017
+    question: Is containerTest a mandatory per-release gate or a scheduled verification with recorded results?
+  - id: OQ-3A-057
+    change_id: CHANGE-AA-018
+    question: 'Approved multipart limits per environment and endpoint (EG-B-001). Owner: product owner.'
+  - id: OQ-3A-058
+    change_id: CHANGE-AA-018
+    question: 'Approved inline digital-asset limit and the outcome for larger assets (error or a binary download endpoint). Owner: product owner.'
+  - id: OQ-3A-059
+    change_id: CHANGE-AA-018
+    question: 'Streaming spreadsheet reader: rewrite the Workbook consumers on the POI event API or approve a library. Owners: application owner and library governance.'
+  - id: OQ-3A-060
+    change_id: CHANGE-AA-018
+    question: 'What the audit log records for file-download responses, so the report copy can be removed. Owners: application and security owners.'
+  - id: OQ-3A-061
+    change_id: CHANGE-AA-018
+    question: 'Approve streaming the invalid-GTIN download, accepting an aborted 200 transfer instead of an error status for storage failures after the first bytes and no Range support? Owners: product
+      owner and application owner. Default if unanswered: the byte-array download stays.'
+  - id: OQ-3A-062
+    change_id: CHANGE-AA-018
+    question: 'Should the uncited FileServiceImplV4.downloadInvalidGtinDataAsExcel receive the same streaming change? Owner: application owner.'
+  - id: OQ-3A-063
+    change_id: CHANGE-AA-019
+    question: What should the losing caller of a concurrent attribute or brand update receive (today's null result or a dedicated conflict response)?
+  - id: OQ-3A-064
+    change_id: CHANGE-AA-019
+    question: Should updateLockDetails and deleteLockDetails also stop saving whole documents (same lost-update mechanism, not cited by this finding)?
+  - id: OQ-3A-065
+    change_id: CHANGE-AA-019
+    question: Do the external meitem-core lock models carry @Version (UNC-F-004, EG-C-001)?
+  - id: OQ-3A-066
+    change_id: CHANGE-AA-020
+    question: Does the item-action email content owner approve that values from an earlier request no longer appear in later emails (CIC and hierarchy fields become empty for draft items)?
+  - id: OQ-3A-067
+    change_id: CHANGE-AA-020
+    question: IngredientAttributesFilesService keeps its upload results in a shared listFilesResponse field in the same way; should it be assessed and fixed in a follow-up (it is outside the cited evidence)?
+  - id: OQ-3A-068
+    change_id: CHANGE-AA-021
+    question: Which header names carry credentials in each environment (in particular the value of NEW_AUTH_TOKEN_HEADER and any gateway-added headers), so the security owner can confirm or extend the rule?
+  - id: OQ-3A-069
+    change_id: CHANGE-AA-021
+    question: Do any operational searches, dashboards or alerts depend on request headers, bodies, argument values or Optiva message bodies in the logs?
+  - id: OQ-3A-070
+    change_id: CHANGE-AA-021
+    question: Should /item/health/jdbc stay reachable without authentication at all? Restricting it is an access-control decision outside this change.
+  - id: OQ-3A-071
+    change_id: CHANGE-AA-021
+    question: Should exception root-cause messages in log lines also be redacted (a further logging-sanitization decision)?
+  - id: OQ-3A-072
+    change_id: CHANGE-AA-022
+    question: Have the committed storage account key and SAS been revoked or rotated, and has their exposure in version history been assessed?
+  - id: OQ-3A-073
+    change_id: CHANGE-AA-022
+    question: 'Which credential should sign image URLs: the image account''s shared key or a user delegation key through a managed identity?'
+  - id: OQ-3A-074
+    change_id: CHANGE-AA-022
+    question: What link lifetime do the API clients and the DCAT partner accept, and do they store links for later use?
+  - id: OQ-3A-075
+    change_id: CHANGE-AA-022
+    question: Do images written in both regions live in one storage account, or does each region need its own signing account?
+  - id: OQ-3A-076
+    change_id: CHANGE-AA-023
+    question: 'OQ: Which declared intent is wanted for health detail (never, when-authorized, always) and status mapping (default 503 or the declared 500/400)? Default: today''s effective behavior (never,
+      default mapping).'
+  - id: OQ-3A-077
+    change_id: CHANGE-AA-023
+    question: 'OQ: Which other configuration values are truly mandatory (WorkflowConfig, PartnerPodConfig, DsdDivisionConfig, ImageDQConfig, GtinSearchProperties, and the @Value base URLs with empty defaults
+      such as meitem.api.baseUrl and meitem.enrichmentgateway.baseurl)? Default: no new validation beyond the approval-gated APIMConfig target.'
+  - id: OQ-3A-078
+    change_id: CHANGE-AA-024
+    question: Which Spring Boot 3.3 patch release (>= 3.3.11) should the plugin move to so the actuator-autoconfigure pin can be dropped?
+  - id: OQ-3A-079
+    change_id: CHANGE-AA-024
+    question: Which single Spring Security release line should core, web, config, crypto and oauth2-resource-server use (security owner)?
+  - id: OQ-3A-080
+    change_id: CHANGE-AA-024
+    question: Should kafka-clients 3.9.1 become the kafka.version dependency-management property? That moves the embedded test-broker artifacts of spring-kafka-test 3.2.4 to 3.9.1, which is untested.
+  - id: OQ-3A-081
+    change_id: CHANGE-AA-024
+    question: When should the service move from the simpleclient Prometheus registry to the Prometheus 1.x client registry (an exposition-format change for dashboards)?
+  step_3b_added:
+  - S3B-EXC-001 stale repository report validators (framework maintenance)
+next_phase:
+  phase: implementation
+  phase_order: '4'
+  agent: Task Implementor
+  required_authoritative_inputs:
+  - .copilot-tracking/plans/2026-11-12/meitem-service-remediation-plan.instructions.md
+  - .copilot-tracking/reviews/2026-11-12/meitem-service-research-review.md
+  - .copilot-tracking/research/2026-11-12/meitem-service-research.md
+  handoff_summary_path: .copilot-tracking/changes/handoffs/04-implementation-summary.yml
+  implementation_requires: Explicit user selection of priorities, waves, or change IDs plus recorded approvals for approval-required targets; this report does not authorize implementation.
+handoff_exceptions: []
+validation:
+  status: passed
+  checks:
+    handoff_file_exists: true
+    required_sections_present: true
+    schema_identity_matches: true
+    source_artifacts_identified: true
+    report_sha_matches: true
+    sidecar_sha_matches: true
+    counts_reconcile: true
+    targets_reconcile: true
+    stable_ids_preserved: true
+    priorities_match_plan: true
+    unresolved_items_preserved: true
+    no_new_findings_or_decisions: true
+    next_phase_inputs_identified: true

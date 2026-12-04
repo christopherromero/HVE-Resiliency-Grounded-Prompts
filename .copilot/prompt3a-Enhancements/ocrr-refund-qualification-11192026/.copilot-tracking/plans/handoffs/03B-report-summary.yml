@@ -1,0 +1,744 @@
+# Step 3B report handoff summary (non-authoritative phase index).
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: assessment_report
+  phase_order: 3B
+  assessment_run_id: ocrr-refund-qualification-2026-11-19-001
+  generated_at: '2026-11-20T07:38:27-08:00'
+  generation_status: complete
+  generator: task-planner
+  model_used: Claude Opus 5.5 (copilot)
+  schema_path: grounding/governance/phase-handoff-schema.yml
+  invocation: /03b-report runDate=2026-11-19 taskSlug=ocrr-refund-qualification planSlug=ocrr-refund-qualification-remediation-plan
+  derived_values:
+    RUN_DATE: '2026-11-19'
+    TASK_SLUG: ocrr-refund-qualification
+    PLAN_SLUG: ocrr-refund-qualification-remediation-plan
+    MICROSERVICE_SLUG: ocrr-refund-qualification
+    REPORT_DATE: 11-19-2026
+  subagents_invoked: false
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/plans/reports/11-19-2026-ocrr-refund-qualification-code-level-resiliency-assessment.md
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  source_of_truth: Step 2 review for findings and evidence; Step 3A plan for priorities, changes, and illustrative code; the report is presentation only
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  authorizes_implementation: false
+input_artifacts:
+- path: .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  role: authoritative_inventory
+  sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+- path: .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  role: authoritative_assessment_review
+  sha256: 2a96f71ad0d96e1e1d3f05bd867830c3ef2e1085053d419a4e1dce29311c3a71
+- path: .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  role: authoritative_remediation_plan
+  sha256: d65080cf7bb981017f0c0179062b5382a2d1f466eee06ad6cd97d7e6a928cff1
+- path: grounding/governance/assessment-report-schema.md
+  role: report_schema
+  sha256: f0bc95b8fbc5886f3d5d5c4bef214a115d9291c1ef8f63fbca4f6a3a54bc2f8c
+- path: grounding/governance/templates/code-level-resiliency-assessment-template.md
+  role: report_template
+  sha256: 7098a71e583d5a9e19dc1cc403cfa2806e91ed98b561788467572d40880466ad
+- path: application-context/application-architecture-context.yml
+  role: application_architecture_context
+  sha256: c9e606692f3bf4357a47504a6b30b28ae760c004313e2d50044dd6771dd718d6
+- path: application-context/assessment-context.md
+  role: application_context
+  sha256: 46ae5cd16b3aeb9fa4d03b1c32813c33eba00c477482ea4925cd5853854de7e5
+- path: application-context/assessment-scope-context.yml
+  role: assessment_scope_context
+  sha256: db4c9eaa6f4165aa22435d8967ee0b8ed96d873d18a9281277d2f68865df2252
+- path: grounding/governance/assessment-scope-schema.yml
+  role: assessment_scope_schema
+  sha256: 9dce01ff03ea76aa633de9a9d301f5cc926686e3fc491acba02d3607f12cd275
+- path: application-context/reference-architecture-registry.yml
+  role: reference_architecture_registry
+  sha256: abf1950649e75b386bcf509743ad26a07bf30b1871dbfae16d0961c02581068e
+- path: grounding/registry/microsoft-pattern-registry.yml
+  role: microsoft_pattern_registry
+  sha256: f72447160428726174a6fbe8bc39742ee00de89041db38dec05289bbc0dc8e4f
+- path: grounding/governance/remediation-prioritization.md
+  role: prioritization_policy
+  sha256: 8805b3c17f2cdbc83e3a766c584980074ec3391c289389667040ba385a0ab4e1
+- path: grounding/governance/resiliency-finding-qualification-policy.yml
+  role: qualification_policy
+  sha256: 86605bbd8185acf1f7f2f8c0c3b3bc8de9631697b47ca7f07f5e55e7dabdf798
+- path: grounding/exclusions/pcf-code-assessment-exclusion.md
+  role: pcf_exclusion
+  sha256: 475b9380c4a2397cf07362d7f02bc282c49f9e7aaef44651176243c15e816a5e
+- path: grounding/master/springboot-aks-active-active-master.md
+  role: master_standard
+  version: 4.0.0
+  sha256: 95af24d103115b45b37e80ea3af07ff4aa8c460db272dff62c9f4087566c0e63
+- path: grounding/dependencies/springboot-azure-sql.md
+  role: dependency_standard
+  version: 2.3.0
+  sha256: e8d11749209588ca97a389829575743cbe826ddd61166026010ee05351cfa9b3
+- path: grounding/dependencies/jvm-runtime-resiliency.md
+  role: dependency_standard
+  version: 1.1.0
+  sha256: c3a26ad19ed86b98e2484800dae53f0bedc395b25e923f7ad3123200ee79a00b
+- path: grounding/dependencies/springboot-aks-istio.md
+  role: dependency_standard
+  version: 2.2.0
+  sha256: a5d45ed3214984f9d4173708d5551a3568f39f577f1a28b466c16a653749acf0
+- path: grounding/governance/phase-handoff-schema.yml
+  role: handoff_schema
+  sha256: 5cf2c9aee5a1d2f483cf8762df24bbde91c94fa86585507da8de6a08260d76ae
+- path: prompts/03B-create-code-level-resiliency-assessment-report-schema-governed.prompt.md
+  role: governing_prompt
+  sha256: 1bb005aea8cf5221d5cd1180d2ad68cedc59b7b74aff41b20d1c10a62c198053
+- path: .github/prompts/03b-report.prompt.md
+  role: wrapper_prompt
+  sha256: aa949b71ca94bdf2eb33f52d13e3ab0887c84e3cca329eb2d0844ed3c7cb6ed3
+- path: .github/copilot-instructions.md
+  role: repository_governance
+  sha256: 61e2ef62aafd3412fc7202002839c964cc559c56d6232bbfe862033fc9882dcd
+- path: .copilot-tracking/research/handoffs/01-inventory-summary.yml
+  role: inventory_handoff_non_authoritative
+  sha256: fd3a8bb073ace53c28867b0772c6919531e7fa4cc38ab5b4308a2ab70125eeee
+- path: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+  role: assessment_handoff_non_authoritative
+  sha256: 30fb03ab8e68bd4b8266c6087d7970ddcf91020f635d649b7ffa3077209d74b2
+- path: .copilot-tracking/plans/handoffs/03A-planning-summary.yml
+  role: planning_handoff_non_authoritative
+  sha256: 4348c55f9d010726e6002a96f764d008027136347529cc8d7e8b4a0ad9740ca6
+- path: application-context/solution-architecture-context.yml
+  role: solution_architecture_context
+  status: not_supplied
+output_artifacts:
+- path: .copilot-tracking/plans/reports/11-19-2026-ocrr-refund-qualification-code-level-resiliency-assessment.md
+  role: assessment_report
+  sha256: 6eea57ca434a13e376ccbae4a8a7fd20fa4d9f7a58bb6bd22e580b59a19dfbab
+  bytes: 142845
+  line_count: 2501
+  encoding: utf-8 without BOM, LF (original-source excerpts keep their CRLF bytes)
+  preferred_path_used: true
+- path: .copilot-tracking/plans/reports/11-19-2026-ocrr-refund-qualification-code-level-resiliency-assessment.assembly.yml
+  role: report_assembly_sidecar
+  sha256: e917e767f95ae0f759b6b5f9026b733a912b743e3604f691591d0447cffb88b3
+- path: .copilot-tracking/plans/handoffs/03B-report-summary.yml
+  role: report_handoff_summary
+key_decisions:
+- id: S3B-KD-001
+  decision: 'All governed priorities rendered (finding_selection mode all_priorities, include_conditional_findings true, include_evidence_gaps true, include_verified_controls false); no Report Scope subsection.
+    No finding was excluded: every change resolves a governed priority rule (no governance-blocked change, no override). Step 2 has 0 conditional findings, so no Issue opens with ''Conditional:''.'
+- id: S3B-KD-002
+  decision: 'Display IDs sequential within priority, resiliency findings first: P1-001=F-001, P1-002=F-002, P1-003=F-004, P1-004=F-005, P1-005=F-006, P1-006=F-007, P2-001=F-008, P2-002=F-003, P2-003=F-009,
+    P2-004=F-010, P2-005=F-011, P3-001=F-012.'
+- id: S3B-KD-003
+  decision: Each finding maps to exactly one change (mapping consolidated_findings empty), so every Full Finding Matrix 'Remediated with' cell is '—'. Waves, cross-change composition, release gates, and
+    approval records remain in the plan.
+- id: S3B-KD-004
+  decision: 'testing_output mode hidden with show_test_code false: all 27 test targets (25 test and 2 test_configuration: TGT-007-04 test bootstrap.yml, TGT-008-02 container license acceptance file) are
+    not rendered. TGT-008-01 (pom.xml Testcontainers test-scope dependencies, target_kind build, approval-pending) is rendered as the Fix of the testing finding P2-001 because it is build configuration,
+    not test code. Original evidence excerpts from test files (F-002 EV-F-002-04, F-008 EV-F-008-01..04) are rendered as evidence (show_test_findings true).'
+- id: S3B-KD-005
+  decision: 'Reference-architecture rows per registry selection: ARCH-SQL-001 (azure-sql confirmed dependency) and ARCH-AKS-001 (approved capability ''runtime_platform: aks'', aks-istio activated). No other
+    registry entry matches a confirmed dependency or capability. document_status ''document_library'' is rendered as ''document library'' inside the Approval Status cell.'
+- id: S3B-KD-006
+  decision: 'Microsoft pattern per finding resolved by score (control or control-family matches), then precedence, then pattern_id: F-001=MSFT-HEALTH-001, F-002=MSFT-MONALERT-001, F-004=MSFT-RETRY-001,
+    F-005=MSFT-RETRY-001, F-006=MSFT-HANDLETRANS-001, F-007=MSFT-TRANSIENT-001, F-008=MSFT-FMA-001, F-003=MSFT-APIDESIGN-001, F-009=MSFT-CACHEASIDE-001, F-010=MSFT-CACHEASIDE-001, F-011=MSFT-KVBEST-001,
+    F-012=MSFT-MONALERT-001. Ties broken by precedence: F-004 and F-005 RETRY over TRANSIENT; F-006 HANDLETRANS over TRANSIENT; F-002 and F-012 MONALERT over OBSERVE and OTEL; F-003 APIDESIGN over ASYNCREQ;
+    F-011 KVBEST over APPSECRETS, CSISECRET and FEDID. F-007 resolves to TRANSIENT by score (2 vs 1).'
+- id: S3B-KD-007
+  decision: 'The ''Resolved via local configuration equivalent'' subsection is rendered because Step 1 recorded CFG-SRC-001 (detected_config_client, local_equivalent none, authority unresolved). One row
+    states in plain words that no mirror was supplied, the Config Server was not queried, no fingerprint was computed, and no key was resolved (user decision: no mirror). No server-delivered value is presented.'
+- id: S3B-KD-008
+  decision: 'Categories: schema vocabulary where it fits (Health Probes / GLB Readiness, Resilience Patterns / Connection Management, Config Server / Startup Configuration, Caching / State Consistency,
+    Security / Configuration Hygiene, Observability); repository-specific categories in Domain / Concern form where none fits: Failure Handling / Fallback Visibility (F-002), Testing / Failure Verification
+    (F-008), Failure Handling / Error Responses (F-003).'
+- id: S3B-KD-009
+  decision: 'Operating model rendered without changing scope: header Current Deployment from deployment_evolution.source (active-standby single-active, westus primary active, eastus disaster recovery standby)
+    and Target Deployment from deployment_evolution.target (active-standby single-active, westus2 primary active, westus disaster recovery standby), never merged. The Azure SQL failover-group listener target
+    appears in the overview narrative as the target only. Kafka is not used (scenario not_applicable), so no Operating scenario bullet is rendered and the overview has 3 bullets. No architecture conflict
+    exists. CSF-001 (customer-stated production hosts) appears only as context in the external gap row for the production connection string, without host names, never as repository evidence or a finding
+    basis.'
+- id: S3B-KD-010
+  decision: Vocabulary-only rewording with unchanged technical meaning in the narratives of TGT-001-05, TGT-002-01, TGT-003-03, TGT-004-06 (removed 'the architecture review must approve it first' and 'this
+    target waits for that decision', which the appended agreement sentence replaces; 'meter-registry field' -> '`MeterRegistry` field'; 'the logging handlers of the allowed target' -> 'the cause-logging
+    handlers shown above'). No proposal code comment needed rewording; code statements are byte-identical to the plan after removing the leading illustrative label line, and original-source excerpts are
+    byte-identical to the review.
+- id: S3B-KD-011
+  decision: 'Approval boundary made visible without new fields: each of the 4 approval-pending generated non-test targets rendered (TGT-001-05, TGT-003-03, TGT-004-06, TGT-008-01) carries one appended narrative
+    sentence naming its required approvers in plain words (architecture owners, application owner, API owner, platform owner and legal team); the Recommended Fix text states which part waits for owner agreement.
+    Approval status and approvers are unchanged and remain authoritative in the plan. The 2 targeted-discovery targets (DISC-3A-001) render only the single italic Fix line.'
+- id: S3B-KD-012
+  decision: 'User emphasis (health checks and probes), presentation only: the overview narrative states the Step 2 health-control outcomes (38 evaluated: 9 non-compliant, 1 compliant, 18 not assessed, 10
+    not applicable; plus 14 traceability-only controls from standards not loaded), the framework-default probe composition (liveness and readiness hold availability state only, no Azure SQL), graceful shutdown
+    default, the blocking database health check, and the planned remediation (bounded reactive indicator, explicit liveness and readiness groups, readiness gating on the database left to the architecture
+    owners). The CHANGE-AA-001 finding (P1-001, category Health Probes / GLB Readiness) renders both excerpts and all 5 non-test targets, including the approval-pending readiness edit; Notes carry the probe-timeout
+    budget, Config Server precedence, and probe-path release conditions. Health findings F-001=P1-001, F-006=P1-005, F-007=P1-006, F-008=P2-001, F-012=P3-001 are rendered with all excerpts and non-test
+    proposals. Evidence-gap rows cover health, probe, and shutdown settings, the health endpoint location, the database health check, tests, and disabled-domain files without probe definitions (available),
+    plus probe definitions, termination grace and preStop, server-delivered management and shutdown keys, runtime port, base path and Kubernetes detection, ocrr-common-core contributors, pool close, and
+    the container entrypoint (external). No new section, finding, priority, or scope change.'
+- id: S3B-KD-013
+  decision: 'Shared-service scope table: azure-sql (in scope, used), aks-istio (in scope, capability only), 12 in-scope services not used (all scope owner application architecture per the approved context),
+    and the Spring Cloud Config Server registry gap rendered as ''Not declared'' with owner Not provided. No scope record became a finding.'
+- id: S3B-KD-014
+  decision: 'Recorded user decisions applied without re-asking: AF-003 / UD-3A-001 (keep today''s silent default cohort, make it observable only) is rendered in P1-002 as ''Keep returning the default cohort,
+    as the application owner decided''; no Config Server mirror (server-delivered keys stay evidence gaps). EG-014 (data classification of logged identifiers) is an owner decision rather than a deployed-system
+    fact, so it is not rendered as an evidence-gap row; it stays in the Step 2 review and Step 3A plan.'
+report_summary:
+  report_path: .copilot-tracking/plans/reports/11-19-2026-ocrr-refund-qualification-code-level-resiliency-assessment.md
+  sidecar_path: .copilot-tracking/plans/reports/11-19-2026-ocrr-refund-qualification-code-level-resiliency-assessment.assembly.yml
+  report_schema:
+    schema_id: CODE-LEVEL-RESILIENCY-ASSESSMENT-REPORT
+    schema_version: 1.17.0
+    schema_path: grounding/governance/assessment-report-schema.md
+    lifecycle_status: active
+    schema_validation: passed
+  template_path: grounding/governance/templates/code-level-resiliency-assessment-template.md
+  title: Code-Level Resiliency Assessment
+  filtered_view: false
+  sections_rendered:
+  - 1. Assessment Overview
+  - 2. Resiliency-Focused Recommendations
+  - 3. Non-Resiliency-Focused Recommendations
+  - 4. Repository and IaC Evidence Gap Analysis
+  - 5. Full Finding Matrix
+  - 6. Standards Alignment
+  retired_sections_rendered: false
+  testing_output_mode_applied: hidden
+  assembly:
+    incremental: true
+    recovery_count: 0
+    final_validation_complete: true
+report_finding_selection_summary:
+  mode: all_priorities
+  requested_priorities:
+  - P0
+  - P1
+  - P2
+  - P3
+  included_priorities:
+  - P0
+  - P1
+  - P2
+  - P3
+  omitted_priorities: []
+  included_finding_ids:
+  - F-001
+  - F-002
+  - F-004
+  - F-005
+  - F-006
+  - F-007
+  - F-008
+  - F-003
+  - F-009
+  - F-010
+  - F-011
+  - F-012
+  omitted_finding_ids: []
+  included_change_ids:
+  - CHANGE-AA-001
+  - CHANGE-AA-002
+  - CHANGE-AA-004
+  - CHANGE-AA-005
+  - CHANGE-AA-006
+  - CHANGE-AA-007
+  - CHANGE-AA-008
+  - CHANGE-AA-003
+  - CHANGE-AA-009
+  - CHANGE-AA-010
+  - CHANGE-AA-011
+  - CHANGE-AA-012
+  omitted_change_ids: []
+  selection_frozen: true
+  authoritative_findings_changed: false
+  priorities_recalculated: false
+  selection_mode: all_priorities
+finding_rendering_summary:
+  findings_rendered: 12
+  verified: 12
+  conditional: 0
+  by_priority:
+    P0: 0
+    P1: 6
+    P2: 5
+    P3: 1
+  by_class_and_priority:
+    resiliency:
+      P1: 6
+      P2: 1
+    non_resiliency:
+      P2: 4
+      P3: 1
+  display_id_map:
+  - display_id: P1-001
+    finding_id: F-001
+    change_ids:
+    - CHANGE-AA-001
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-002
+    change_priorities:
+    - P1
+    category: Health Probes / GLB Readiness
+    microsoft_pattern_id: MSFT-HEALTH-001
+  - display_id: P1-002
+    finding_id: F-002
+    change_ids:
+    - CHANGE-AA-002
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-008
+    change_priorities:
+    - P1
+    category: Failure Handling / Fallback Visibility
+    microsoft_pattern_id: MSFT-MONALERT-001
+  - display_id: P1-003
+    finding_id: F-004
+    change_ids:
+    - CHANGE-AA-004
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-002
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-004
+    finding_id: F-005
+    change_ids:
+    - CHANGE-AA-005
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-001
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-RETRY-001
+  - display_id: P1-005
+    finding_id: F-006
+    change_ids:
+    - CHANGE-AA-006
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-005
+    change_priorities:
+    - P1
+    category: Resilience Patterns / Connection Management
+    microsoft_pattern_id: MSFT-HANDLETRANS-001
+  - display_id: P1-006
+    finding_id: F-007
+    change_ids:
+    - CHANGE-AA-007
+    classification: resiliency
+    priority: P1
+    priority_rule_ids:
+    - P1-RCV-006
+    change_priorities:
+    - P1
+    category: Config Server / Startup Configuration
+    microsoft_pattern_id: MSFT-TRANSIENT-001
+  - display_id: P2-001
+    finding_id: F-008
+    change_ids:
+    - CHANGE-AA-008
+    classification: resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-ASSURE-001
+    change_priorities:
+    - P2
+    category: Testing / Failure Verification
+    microsoft_pattern_id: MSFT-FMA-001
+  - display_id: P2-002
+    finding_id: F-003
+    change_ids:
+    - CHANGE-AA-003
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Failure Handling / Error Responses
+    microsoft_pattern_id: MSFT-APIDESIGN-001
+  - display_id: P2-003
+    finding_id: F-009
+    change_ids:
+    - CHANGE-AA-009
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Caching / State Consistency
+    microsoft_pattern_id: MSFT-CACHEASIDE-001
+  - display_id: P2-004
+    finding_id: F-010
+    change_ids:
+    - CHANGE-AA-010
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Caching / State Consistency
+    microsoft_pattern_id: MSFT-CACHEASIDE-001
+  - display_id: P2-005
+    finding_id: F-011
+    change_ids:
+    - CHANGE-AA-011
+    classification: non_resiliency
+    priority: P2
+    priority_rule_ids:
+    - P2-NR-001
+    change_priorities:
+    - P2
+    category: Security / Configuration Hygiene
+    microsoft_pattern_id: MSFT-KVBEST-001
+  - display_id: P3-001
+    finding_id: F-012
+    change_ids:
+    - CHANGE-AA-012
+    classification: non_resiliency
+    priority: P3
+    priority_rule_ids:
+    - P3-NR-001
+    change_priorities:
+    - P3
+    category: Observability
+    microsoft_pattern_id: MSFT-MONALERT-001
+  source_excerpts_rendered: 36
+  source_excerpts_matching_step2: 36
+  redacted_excerpts_rendered_as_recorded:
+  - EV-F-011-01
+  excluded_unprioritized_finding_ids: []
+  verified_controls_count_step2: 12
+  verified_controls_rendered: false
+  not_assessed_controls_step2: 39
+  not_assessed_presented_as_findings: 0
+  external_evidence_rows_rendered: 12
+  repository_visible_rows_rendered: 11
+  local_equivalent_rows_rendered: 1
+  observations_rendered_as_findings: 0
+  infrastructure_findings: 0
+  pcf_findings: 0
+  health_and_probe_findings_rendered:
+    F-001: P1-001
+    F-006: P1-005
+    F-007: P1-006
+    F-008: P2-001
+    F-012: P3-001
+  health_probe_control_outcomes_rendered:
+    evaluated: 38
+    compliant: 1
+    non_compliant: 9
+    not_assessed: 18
+    not_applicable: 10
+    accepted_risk: 0
+    traceability_only_not_loaded: 14
+illustrative_code_summary:
+  total_plan_targets: 64
+  rendered_applicable_targets: 37
+  generated_code_blocks_rendered: 35
+  targeted_discovery_targets_rendered: 2
+  targeted_discovery_target_ids_rendered:
+  - TGT-007-02
+  - TGT-007-03
+  hidden_test_targets: 27
+  hidden_test_target_ids:
+  - TGT-001-06
+  - TGT-001-07
+  - TGT-001-08
+  - TGT-002-02
+  - TGT-003-04
+  - TGT-003-05
+  - TGT-003-06
+  - TGT-004-12
+  - TGT-004-13
+  - TGT-004-14
+  - TGT-004-15
+  - TGT-004-16
+  - TGT-004-17
+  - TGT-004-18
+  - TGT-005-02
+  - TGT-006-04
+  - TGT-007-04
+  - TGT-007-05
+  - TGT-008-02
+  - TGT-008-03
+  - TGT-008-04
+  - TGT-008-05
+  - TGT-009-04
+  - TGT-010-04
+  - TGT-010-05
+  - TGT-011-02
+  - TGT-012-03
+  approval_pending_targets_rendered:
+  - TGT-001-05
+  - TGT-003-03
+  - TGT-004-06
+  - TGT-008-01
+  test_only_findings: []
+  not_applicable_targets: 0
+  invalid_generated_proposals: 0
+  narrative_only_code_blocks_rendered: 0
+  status: passed
+schema_conformance_summary:
+  schema_id: CODE-LEVEL-RESILIENCY-ASSESSMENT-REPORT
+  schema_version: 1.17.0
+  status: passed
+  failed_checks: []
+  final_report_sanitized: true
+  html_comments_in_final_report: 0
+  internal_identifiers_in_final_report: 0
+  repository_validator:
+    tool: tools/validate_assessment_report.py
+    result: failed
+    stale_against_schema: true
+    basis: Both tools require retired sections 7 and 8 and their markers, '## ' section headings, and unsanitized assembly markers in the report. Schema 1.17.0 retires sections 7-8, uses H1 numbered sections,
+      moves governance, metadata, and conformance to the sidecar, and requires final sanitization of all markers. Both tools fail the canonical template itself, so they are stale against the schema.
+resiliency_qualification_handoff:
+  qualification_policy_id: RESILIENCY-FINDING-QUALIFICATION
+  qualification_policy_version: 1.1.0
+  counts_by_class:
+    resiliency: 7
+    non_resiliency: 5
+  counts_by_class_and_priority:
+    resiliency:
+      P0: 0
+      P1: 6
+      P2: 1
+      P3: 0
+    non_resiliency:
+      P0: 0
+      P1: 0
+      P2: 4
+      P3: 1
+  reclassified: false
+scenario_summary:
+  kafka_scenario: not_applicable
+  azure_sql_operating_model: active_standby -> active_standby
+  azure_sql_connectivity_target: failover_group_listener
+  architecture_conflicts: 0
+  recalculated: false
+health_probe_emphasis_summary:
+  step2_health_findings:
+  - F-001
+  - F-006
+  - F-007
+  - F-008
+  - F-012
+  rendered_as:
+    F-001: P1-001
+    F-006: P1-005
+    F-007: P1-006
+    F-008: P2-001
+    F-012: P3-001
+  change_aa_001_rendering:
+    bounded_reactive_indicator: TGT-001-01/02/03 DatabaseHealthIndicator, same bean name r2dbcHealthIndicator, DOWN when ocrr.health.database.timeout expires (unset = today's unbounded wait)
+    explicit_probe_groups: TGT-001-04 liveness = livenessState, readiness = readinessState (today's framework composition)
+    readiness_gating_on_database: TGT-001-05 gated on architecture_governance_review (APR-3A-001 / AF-001); rendered with agreement sentence
+    hidden_tests:
+    - TGT-001-06
+    - TGT-001-07
+    - TGT-001-08
+    notes: probe timeout budget (RISK-3A-003), Config Server precedence over repository group settings (RISK-3A-001), probe paths vs aggregate endpoint (ASM-3A-004)
+  external_evidence_gaps:
+  - EG-002
+  - EG-003
+  - EG-004
+  - EG-007
+  - EG-008
+  - EG-009
+  - EG-010
+  - EG-012
+  - EG-013
+  architecture_follow_ups:
+  - AF-001
+  - AF-004
+external_configuration_resolution_handoff:
+  source_id: CFG-SRC-001
+  local_equivalent_status: none
+  authority: unresolved
+  external_config_owned_change_ids: []
+  recalculated: false
+  note: Repository-local management.* and logging.* declarations cite Config Server precedence (PLAN-INTERP-003); no mirror edits.
+shared_service_assessment_scope_handoff:
+  rows_rendered:
+  - azure-sql
+  - aks-istio
+  - spring-cloud-config-server (registry gap)
+  - apim
+  - appgateway-glb
+  - storage-blob
+  - cosmosdb
+  - postgresql
+  - eventhubs
+  - azure-functions
+  - keyvault
+  - azure-managed-redis
+  - confluent-kafka
+  - dse-cassandra
+  - mongodb
+  findings_from_scope_records: 0
+approval_register_preserved_from_step_3a:
+- id: APR-3A-001
+  kind: approval
+  subject: Readiness gating on Azure SQL under the shared failover-group read-write listener
+  required_approvers:
+  - architecture_governance_review
+  status: not_available
+  target_ids:
+  - TGT-001-05
+  - TGT-001-08
+- id: APR-3A-002
+  kind: approval
+  subject: HTTP status contract for database failures, deadline expiry and invalid input
+  required_approvers:
+  - api_owner_partner_contract
+  status: not_available
+  target_ids:
+  - TGT-003-03
+  - TGT-003-05
+- id: APR-3A-003
+  kind: approval
+  subject: SQL Server container image license acceptance and Docker in the build environment
+  required_approvers:
+  - platform_owner_and_legal
+  status: not_available
+  target_ids:
+  - TGT-008-01
+  - TGT-008-02
+  - TGT-008-03
+  - TGT-008-04
+- id: APR-3A-004
+  kind: approval
+  subject: 'Deadline on GET /cohort/{uuid}: error or counted default cohort when the deadline expires'
+  required_approvers:
+  - application_owner
+  status: not_available
+  target_ids:
+  - TGT-004-06
+  - TGT-004-18
+- id: DISC-3A-001
+  kind: discovery
+  subject: Spring Retry for Spring Cloud Config client bootstrap retry
+  required_approvers:
+  - platform_governance
+  status: not_available
+  target_ids:
+  - TGT-007-02
+  - TGT-007-03
+report_generation_exceptions:
+- id: S3B-EXC-001
+  type: stale_repository_validator
+  detail: tools/validate_assessment_report.py and tools/validate_assessment_report_template.py fail the canonical template and expect retired sections 7-8 and unsanitized markers; the schema-current validator
+    in the generator plus an independent re-parse were used as the gate.
+unresolved_items:
+  preserved_from_step_3a:
+  - id: OQ-3A-001
+    owner: architecture_governance_review
+    subject: 'AF-001 architecture decision: should the active region''s readiness withdraw on sustained Azure SQL loss under the shared failover-group listener (enables TGT-001-05 and TGT-001-08)?'
+  - id: OQ-3A-002
+    owner: platform_owner
+    subject: Value of OCRR_HEALTH_DATABASE_TIMEOUT per environment, below the external probe timeouts.
+  - id: OQ-3A-003
+    owner: application_owner
+    subject: Should the AF-003 decision to keep the success-shaped default be recorded as an accepted risk for APP-REACT-003, APP-CORRECT-002 and AKS-ISTIO-015 (owner and review date)?
+  - id: OQ-3A-004
+    owner: api_owner
+    subject: Which status codes does the API owner approve for database unavailability and deadline expiry (503 is proposed for both) and for invalid input (400 proposed)?
+  - id: OQ-3A-005
+    owner: application_owner
+    subject: Per-environment values for the eligibility deadline, the operation deadline and the retry schedule, aligned with caller and gateway budgets (EG-009).
+  - id: OQ-3A-012
+    owner: application_owner
+    subject: Does decision UD-3A-001 extend to a stalled GET /cohort/{uuid} lookup, and should an expired cohort-endpoint deadline answer with an error (shown in TGT-004-06) or with the counted default
+      cohort (APR-3A-004)?
+  - id: OQ-3A-006
+    owner: application_owner
+    subject: Value of OCRR_DATABASE_POOL_MAX_VALIDATION_TIME per environment.
+  - id: OQ-3A-007
+    owner: platform_governance
+    subject: Approve Spring Retry (with spring-boot-starter-aop) for Spring Cloud Config client bootstrap retry, and the retry attempts and intervals (targets TGT-007-02 and TGT-007-03)?
+  - id: OQ-3A-008
+    owner: platform_owner
+    subject: Values of CONFIG_SERVER_REQUEST_CONNECT_TIMEOUT and CONFIG_SERVER_REQUEST_READ_TIMEOUT per environment (unset keeps the client defaults).
+  - id: OQ-3A-009
+    owner: platform_owner_and_legal
+    subject: Approve use of the Microsoft SQL Server container image (license acceptance) and Docker in the build environment for the container suite (APR-3A-003), and confirm the image and tag?
+  - id: OQ-3A-010
+    owner: application_owner
+    subject: Which staleness bound (expire-after-write) is acceptable for policy and channel rules, given that expired entries are not available during a database outage?
+  - id: OQ-3A-011
+    owner: database_owner
+    subject: Who rotates the exposed dev database credentials, and by when?
+  - id: EG-001
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-002
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-003
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-004
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-005
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-006
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-007
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-009
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-011
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-013
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: EG-014
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: AF-001
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: AF-002
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: AF-004
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  - id: AF-005
+    subject: Step 2 evidence gap or follow-up carried unchanged
+  plan_validation_remaining_items_from_step_3a:
+  - 'PV3-01 (minor): SingleFlight publish().refCount(1) join/cancel race (raw CancellationException for a joining caller, orphaned read); carried as WI-08 for the CHANGE-AA-010 implementation'
+  step_3b_added:
+  - S3B-EXC-001 stale repository report validators (framework maintenance)
+next_phase:
+  phase: implementation
+  phase_order: '4'
+  agent: Task Implementor
+  required_authoritative_inputs:
+  - .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  handoff_summary_path: .copilot-tracking/changes/handoffs/04-implementation-summary.yml
+  implementation_requires: Explicit user selection of priorities, waves, or change IDs plus recorded approvals for approval-required targets; this report does not authorize implementation.
+handoff_exceptions: []
+validation:
+  status: passed
+  checks:
+    handoff_file_exists: true
+    required_sections_present: true
+    schema_identity_matches: true
+    source_artifacts_identified: true
+    report_sha_matches: true
+    sidecar_sha_matches: true
+    counts_reconcile: true
+    targets_reconcile: true
+    stable_ids_preserved: true
+    priorities_match_plan: true
+    unresolved_items_preserved: true
+    no_new_findings_or_decisions: true
+    next_phase_inputs_identified: true
