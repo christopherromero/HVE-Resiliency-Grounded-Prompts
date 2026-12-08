@@ -1,0 +1,606 @@
+# Step 3A compact handoff (non-authoritative index). The plan artifact is the source of truth.
+# Regenerated for plan version 1.1 (Human SME amendments AMEND-2026-12-01-001 to -004).
+# The version 1.0 handoff is preserved at .copilot-tracking/plans/2026-11-19/superseded/03A-planning-summary-v1.0.yml.
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: remediation_planning
+  phase_order: 03A
+  assessment_run_id: ocrr-refund-qualification-2026-11-19-001
+  generated_at: '2026-11-19T18:30:00-08:00'
+  regenerated_at: '2026-12-07'
+  regeneration_reason: human_sme_plan_amendment
+  generation_status: complete
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  source_of_truth: authoritative_step_3a_plan
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  authoritative_plan_version: '1.1'
+  authoritative_artifact_sha256: d50eaa3fd1b5fdb31cb9825518962708b5c871f271cec679de2104a89aeb6dd1
+  superseded_plan_sha256: d65080cf7bb981017f0c0179062b5382a2d1f466eee06ad6cd97d7e6a928cff1
+  review_sha256: 2a96f71ad0d96e1e1d3f05bd867830c3ef2e1085053d419a4e1dce29311c3a71
+  inventory_sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+input_artifacts:
+- path: .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  role: authoritative_inventory
+  sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+- path: .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  role: authoritative_review
+  sha256: 2a96f71ad0d96e1e1d3f05bd867830c3ef2e1085053d419a4e1dce29311c3a71
+  amended: false
+- path: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+  role: step2_handoff_non_authoritative
+  sha256: 30fb03ab8e68bd4b8266c6087d7970ddcf91020f635d649b7ffa3077209d74b2
+- path: .copilot-tracking/plans/reports/12-01-2026-ocrr-refund-qualification-code-level-resiliency-assessment-final.md
+  role: human_sme_decision_source
+  sha256: 6980a7e4a1f0228c4937d047c42e51b777678aa4bb2f9a18ab63aa64856d3755
+- path: step3a-human-sme-amendment-instructions.md
+  role: amendment_procedure
+- path: grounding/governance/remediation-prioritization.md
+  role: prioritization_policy
+  policy_version: 1.3.0
+- path: grounding/governance/approved-libraries.yml
+  role: approved_libraries
+  lifecycle_status: approved
+- path: grounding/governance/phase-handoff-schema.yml
+  role: phase_handoff_schema
+  schema_version: 1.4.0
+- path: prompts/03A-create-authoritative-remediation-plan.prompt.md
+  role: governing_prompt
+output_artifacts:
+  plan_artifact: .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  plan_version: '1.1'
+  plan_sha256: d50eaa3fd1b5fdb31cb9825518962708b5c871f271cec679de2104a89aeb6dd1
+  planning_log: .copilot-tracking/plans/logs/2026-11-19/ocrr-refund-qualification-remediation-plan-log.md
+  planning_log_sha256: 39ca94c91ebfb93b86d5955b2a668909094b2b50f4d998fea6574d2de8556d92
+  handoff_summary: .copilot-tracking/plans/handoffs/03A-planning-summary.yml
+  superseded_copies:
+  - .copilot-tracking/plans/2026-11-19/superseded/ocrr-refund-qualification-remediation-plan-v1.0.md
+  - .copilot-tracking/plans/2026-11-19/superseded/03A-planning-summary-v1.0.yml
+plan_amendments:
+  applied: true
+  authoritative_plan_version: '1.1'
+  superseded_plan_versions: ['1.0']
+  approved_by: Human SME reviewer
+  approved_at: '2026-12-01'
+  amendments:
+  - amendment_id: AMEND-2026-12-01-001
+    amendment_type: priority
+    finding_id: F-007
+    change_id: CHANGE-AA-007
+    original_priority: P1
+    original_rule_id: P1-RCV-006
+    revised_priority: P0
+  - amendment_id: AMEND-2026-12-01-002
+    amendment_type: priority
+    finding_id: F-006
+    change_id: CHANGE-AA-006
+    original_priority: P1
+    original_rule_id: P1-RCV-005
+    revised_priority: P2
+  - amendment_id: AMEND-2026-12-01-003
+    amendment_type: disposition
+    finding_ids: [F-008, F-009, F-010, F-012]
+    change_ids: [CHANGE-AA-008, CHANGE-AA-009, CHANGE-AA-010, CHANGE-AA-012]
+    original_disposition: planned
+    revised_disposition: rejected
+  - amendment_id: AMEND-2026-12-01-004
+    amendment_type: implementation_content
+    change_ids: [CHANGE-AA-001, CHANGE-AA-002, CHANGE-AA-003, CHANGE-AA-004, CHANGE-AA-005, CHANGE-AA-006, CHANGE-AA-007, CHANGE-AA-011]
+    withdrawn_target_ids: [TGT-001-01, TGT-001-02, TGT-004-07, TGT-004-08, TGT-004-09, TGT-004-10, TGT-011-02]
+    added_target_ids: [TGT-002-03, TGT-003-07, TGT-003-08]
+    discovery_resolved: [DISC-3A-001]
+    discovery_added: [TGT-006-04]
+  classification_amendments: []
+change_summary:
+  change_count: 12
+  planned_change_count: 8
+  rejected_change_count: 4
+  change_ids:
+  - CHANGE-AA-001
+  - CHANGE-AA-002
+  - CHANGE-AA-003
+  - CHANGE-AA-004
+  - CHANGE-AA-005
+  - CHANGE-AA-006
+  - CHANGE-AA-007
+  - CHANGE-AA-008
+  - CHANGE-AA-009
+  - CHANGE-AA-010
+  - CHANGE-AA-011
+  - CHANGE-AA-012
+  changes:
+  - change_id: CHANGE-AA-007
+    finding_id: F-007
+    classification: resiliency
+    disposition: planned
+    priority: P0
+    rule_id: human_sme_override
+    calculated_priority: P1
+    calculated_rule_id: P1-RCV-006
+    amendment_ids: [AMEND-2026-12-01-001, AMEND-2026-12-01-004]
+    wave: 1
+    targets: 5
+    allowed_targets: [TGT-007-01, TGT-007-02, TGT-007-03, TGT-007-04, TGT-007-05]
+    approval_pending_targets: []
+    discovery_targets: []
+    withdrawn_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-001
+    finding_id: F-001
+    classification: resiliency
+    disposition: planned
+    priority: P1
+    rule_id: P1-RCV-002
+    amendment_ids: [AMEND-2026-12-01-004]
+    wave: 1
+    targets: 8
+    allowed_targets: [TGT-001-03, TGT-001-04, TGT-001-06, TGT-001-07]
+    approval_pending_targets: [TGT-001-05, TGT-001-08]
+    discovery_targets: []
+    withdrawn_targets: [TGT-001-01, TGT-001-02]
+    depends_on: []
+  - change_id: CHANGE-AA-002
+    finding_id: F-002
+    classification: resiliency
+    disposition: planned
+    priority: P1
+    rule_id: P1-RCV-008
+    amendment_ids: [AMEND-2026-12-01-004]
+    wave: 1
+    targets: 3
+    allowed_targets: [TGT-002-01, TGT-002-02, TGT-002-03]
+    approval_pending_targets: []
+    discovery_targets: []
+    withdrawn_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-004
+    finding_id: F-004
+    classification: resiliency
+    disposition: planned
+    priority: P1
+    rule_id: P1-RCV-002
+    amendment_ids: [AMEND-2026-12-01-004]
+    wave: 1
+    targets: 18
+    allowed_targets: [TGT-004-01, TGT-004-02, TGT-004-03, TGT-004-04, TGT-004-05, TGT-004-11, TGT-004-12, TGT-004-13, TGT-004-14, TGT-004-15, TGT-004-16, TGT-004-17]
+    approval_pending_targets: [TGT-004-06, TGT-004-18]
+    discovery_targets: []
+    withdrawn_targets: [TGT-004-07, TGT-004-08, TGT-004-09, TGT-004-10]
+    depends_on: []
+  - change_id: CHANGE-AA-005
+    finding_id: F-005
+    classification: resiliency
+    disposition: planned
+    priority: P1
+    rule_id: P1-RCV-001
+    amendment_ids: [AMEND-2026-12-01-004]
+    wave: 1
+    targets: 2
+    allowed_targets: [TGT-005-01, TGT-005-02]
+    approval_pending_targets: []
+    discovery_targets: []
+    withdrawn_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-006
+    finding_id: F-006
+    classification: resiliency
+    disposition: planned
+    priority: P2
+    rule_id: human_sme_override
+    calculated_priority: P1
+    calculated_rule_id: P1-RCV-005
+    amendment_ids: [AMEND-2026-12-01-002, AMEND-2026-12-01-004]
+    wave: 1
+    targets: 4
+    allowed_targets: [TGT-006-01, TGT-006-02, TGT-006-03]
+    approval_pending_targets: []
+    discovery_targets: [TGT-006-04]
+    withdrawn_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-003
+    finding_id: F-003
+    classification: non_resiliency
+    disposition: planned
+    priority: P2
+    rule_id: P2-NR-001
+    amendment_ids: [AMEND-2026-12-01-004]
+    wave: 2
+    targets: 8
+    allowed_targets: [TGT-003-01, TGT-003-02, TGT-003-04, TGT-003-06]
+    approval_pending_targets: [TGT-003-03, TGT-003-05, TGT-003-07, TGT-003-08]
+    discovery_targets: []
+    withdrawn_targets: []
+    depends_on: [CHANGE-AA-004]
+  - change_id: CHANGE-AA-011
+    finding_id: F-011
+    classification: non_resiliency
+    disposition: planned
+    priority: P2
+    rule_id: P2-NR-001
+    amendment_ids: [AMEND-2026-12-01-004]
+    wave: 2
+    targets: 2
+    allowed_targets: [TGT-011-01]
+    approval_pending_targets: []
+    discovery_targets: []
+    withdrawn_targets: [TGT-011-02]
+    depends_on: []
+  - change_id: CHANGE-AA-008
+    finding_id: F-008
+    classification: resiliency
+    disposition: rejected
+    original_priority: P2
+    amendment_ids: [AMEND-2026-12-01-003]
+    targets: 5
+    allowed_targets: []
+  - change_id: CHANGE-AA-009
+    finding_id: F-009
+    classification: non_resiliency
+    disposition: rejected
+    original_priority: P2
+    amendment_ids: [AMEND-2026-12-01-003]
+    targets: 4
+    allowed_targets: []
+  - change_id: CHANGE-AA-010
+    finding_id: F-010
+    classification: non_resiliency
+    disposition: rejected
+    original_priority: P2
+    amendment_ids: [AMEND-2026-12-01-003]
+    targets: 5
+    allowed_targets: []
+  - change_id: CHANGE-AA-012
+    finding_id: F-012
+    classification: non_resiliency
+    disposition: rejected
+    original_priority: P3
+    amendment_ids: [AMEND-2026-12-01-003]
+    targets: 3
+    allowed_targets: []
+  finding_to_change_mapping:
+    findings: 12
+    mapped_one_to_one: 12
+    consolidated: 0
+    unmapped: 0
+    planned: 8
+    rejected: 4
+  target_counts:
+    total: 67
+    implementation_allowed: 34
+    approval_gated: 8
+    targeted_discovery: 1
+    withdrawn: 7
+    in_rejected_changes: 17
+priority_distribution:
+  policy_id: AA-REMEDIATION-PRIORITY
+  policy_version: 1.3.0
+  by_priority:
+    P0:
+    - CHANGE-AA-007
+    P1:
+    - CHANGE-AA-001
+    - CHANGE-AA-002
+    - CHANGE-AA-004
+    - CHANGE-AA-005
+    P2:
+    - CHANGE-AA-003
+    - CHANGE-AA-006
+    - CHANGE-AA-011
+    P3: []
+  counts:
+    P0: 1
+    P1: 4
+    P2: 3
+    P3: 0
+  overrides:
+  - {change_id: CHANGE-AA-007, calculated: P1, override: P0, decision_id: AMEND-2026-12-01-001}
+  - {change_id: CHANGE-AA-006, calculated: P1, override: P2, decision_id: AMEND-2026-12-01-002}
+  rejected_not_indexed: [CHANGE-AA-008, CHANGE-AA-009, CHANGE-AA-010, CHANGE-AA-012]
+  recalculated: false
+wave_distribution:
+  by_wave:
+    '1':
+    - CHANGE-AA-001
+    - CHANGE-AA-002
+    - CHANGE-AA-004
+    - CHANGE-AA-005
+    - CHANGE-AA-006
+    - CHANGE-AA-007
+    '2':
+    - CHANGE-AA-003
+    - CHANGE-AA-011
+  wave_count: 2
+  waves_changed_by_priority_override: false
+illustrative_code_summary:
+  targets_requiring_illustrative_code: 43
+  targets_with_generated_code: 42
+  targets_with_targeted_discovery_required: 1
+  targets_not_applicable: 0
+  narrative_only_generated_proposals: 0
+  coverage_complete: true
+  amended_code_compiled: false
+  authoritative_code_location: sme_amendment.target_amendments of each change in plan section 4
+targeted_discovery_summary:
+- target_id: TGT-006-04
+  change_id: CHANGE-AA-006
+  decision_register_id: OQ-3A-014
+  reason: The SME-approved inline pool configuration has no package-private poolConfiguration seam for the planned mocked-pool test.
+  unresolved_inputs:
+  - Reintroduce the seam (a) or accept the change without a unit test (b)
+resolved_discovery:
+- register_id: DISC-3A-001
+  target_ids: [TGT-007-02, TGT-007-03]
+  status: resolved_by_human_sme_amendment
+  decision: Spring Retry with spring-boot-starter-aop approved for Config client bootstrap retry only
+approval_register:
+- id: APR-3A-001
+  kind: approval
+  subject: Readiness gating on Azure SQL under the shared failover-group read-write listener
+  required_approvers:
+  - architecture_governance_review
+  status: not_available
+  target_ids:
+  - TGT-001-05
+  - TGT-001-08
+- id: APR-3A-002
+  kind: approval
+  subject: HTTP status contract for database failures, deadline expiry and invalid input (InvalidRequestException)
+  required_approvers:
+  - api_owner_partner_contract
+  status: not_available
+  target_ids:
+  - TGT-003-03
+  - TGT-003-05
+  - TGT-003-07
+  - TGT-003-08
+- id: APR-3A-003
+  kind: approval
+  subject: SQL Server container image license acceptance and Docker in the build environment
+  status: withdrawn_change_rejected
+  target_ids: []
+- id: APR-3A-004
+  kind: approval
+  subject: 'Deadline on GET /cohort/{uuid}: error or counted default cohort when the deadline expires'
+  required_approvers:
+  - application_owner
+  status: not_available
+  target_ids:
+  - TGT-004-06
+  - TGT-004-18
+- id: DISC-3A-001
+  kind: discovery
+  subject: Spring Retry for Spring Cloud Config client bootstrap retry
+  status: resolved_by_human_sme_amendment
+  target_ids:
+  - TGT-007-02
+  - TGT-007-03
+resiliency_qualification:
+  qualification_policy_id: RESILIENCY-FINDING-QUALIFICATION
+  qualification_policy_version: 1.1.0
+  counts_by_class:
+    resiliency: 7
+    non_resiliency: 5
+  planned_counts_by_class:
+    resiliency: 6
+    non_resiliency: 2
+  rejected_counts_by_class:
+    resiliency: 1
+    non_resiliency: 3
+  planned_counts_by_class_and_priority:
+    resiliency:
+      P0: 1
+      P1: 4
+      P2: 1
+      P3: 0
+    non_resiliency:
+      P0: 0
+      P1: 0
+      P2: 2
+      P3: 0
+  reclassified: false
+  classification_preserved_without_reclassification: true
+scenario_summary:
+  kafka_scenario: not_applicable
+  azure_sql_operating_model: active_standby -> active_standby
+  azure_sql_connectivity_target: failover_group_listener
+  architecture_conflicts: 0
+  recalculated: false
+external_configuration_resolution:
+  source_id: CFG-SRC-001
+  local_equivalent_status: none
+  authority: unresolved
+  external_config_owned_change_ids: []
+  recalculated: false
+  note: Repository-local management.* declarations cite Config Server precedence (PLAN-INTERP-003); no mirror edits.
+key_decisions:
+- 'Human SME amendments (plan version 1.1): CHANGE-AA-007 P1 to P0, CHANGE-AA-006 P1 to P2, F-008/F-009/F-010/F-012 rejected, implementation content revised to the SME final-report code; waves unchanged by priority.'
+- Calculated priorities and the version 1.0 content are preserved in the plan; no classification changed and the Step 2 review was not amended.
+- 'User decision UD-3A-001 (AF-003): default cohort kept; CHANGE-AA-002 adds a counter only (no additional warning after the SME revision).'
+- CHANGE-AA-001 removes the custom blocking health bean in favor of Spring Boot's non-blocking R2DBC indicator; readiness on Azure SQL stays gated on APR-3A-001.
+- CHANGE-AA-004 uses required, validated ocrr.database.* settings with illustrative defaults (PLAN-INTERP-005 replaces PLAN-INTERP-002 for the SME-chosen defaults).
+- Spring Retry approved by the SME for Config client bootstrap retry only (DISC-3A-001 resolved); HTTP status remapping (APR-3A-002) and the cohort-endpoint deadline (APR-3A-004) remain gated.
+unresolved_items:
+- id: OQ-3A-001
+  owner: architecture_governance_review
+  subject: 'AF-001: should the active region''s readiness withdraw on sustained Azure SQL loss under the shared listener (TGT-001-05, TGT-001-08)?'
+- id: OQ-3A-003
+  owner: application_owner
+  subject: Record the AF-003 success-shaped default as an accepted risk (owner and review date).
+- id: OQ-3A-004
+  owner: api_owner
+  subject: Approve 503 for database unavailability and deadline expiry and 400 for InvalidRequestException.
+- id: OQ-3A-005
+  owner: application_owner
+  subject: Per-environment ocrr.database.* values or acceptance of the illustrative defaults (EG-009).
+- id: OQ-3A-006
+  owner: application_owner
+  subject: Per-environment OCRR_DATABASE_POOL_MAX_VALIDATION_TIME or acceptance of the 2s default.
+- id: OQ-3A-011
+  owner: database_owner
+  subject: Rotate the exposed dev database credentials.
+- id: OQ-3A-012
+  owner: application_owner
+  subject: Cohort-endpoint deadline outcome (error or counted default cohort, APR-3A-004).
+- id: OQ-3A-013
+  owner: platform_owner
+  subject: Confirm per region that liveness and readiness probes call the group paths.
+- id: OQ-3A-014
+  owner: application_owner_or_sme
+  subject: TGT-006-04 seam decision.
+- id: OQ-3A-015
+  owner: platform_governance
+  subject: Record the spring-retry exception (Config client bootstrap retry) in approved-libraries governance (non-blocking).
+- id: EG-001
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-002
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-003
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-004
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-005
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-006
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-007
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-009
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-011
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-013
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-014
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-001
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-002
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-004
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-005
+  subject: Step 2 evidence gap or follow-up carried unchanged
+withdrawn_items: [OQ-3A-002, OQ-3A-007, OQ-3A-008, OQ-3A-009, OQ-3A-010]
+step4_selectors:
+  available:
+    priorities: [P0, P1, P2]
+    waves: ['1', '2']
+    change_ids: [CHANGE-AA-001, CHANGE-AA-002, CHANGE-AA-003, CHANGE-AA-004, CHANGE-AA-005, CHANGE-AA-006, CHANGE-AA-007, CHANGE-AA-011]
+  never_selectable: [CHANGE-AA-008, CHANGE-AA-009, CHANGE-AA-010, CHANGE-AA-012]
+  recommended_selection:
+    priorities: [P0, P1]
+    resolved_change_ids: [CHANGE-AA-007, CHANGE-AA-001, CHANGE-AA-002, CHANGE-AA-004, CHANGE-AA-005]
+    implementation_order: [CHANGE-AA-007, CHANGE-AA-001, CHANGE-AA-002, CHANGE-AA-004, CHANGE-AA-005]
+    wave: '1'
+    implementation_allowed_target_ids:
+    - TGT-007-01
+    - TGT-007-02
+    - TGT-007-03
+    - TGT-007-04
+    - TGT-007-05
+    - TGT-001-03
+    - TGT-001-04
+    - TGT-001-06
+    - TGT-001-07
+    - TGT-002-01
+    - TGT-002-02
+    - TGT-002-03
+    - TGT-004-01
+    - TGT-004-02
+    - TGT-004-03
+    - TGT-004-04
+    - TGT-004-05
+    - TGT-004-11
+    - TGT-004-12
+    - TGT-004-13
+    - TGT-004-14
+    - TGT-004-15
+    - TGT-004-16
+    - TGT-004-17
+    - TGT-005-01
+    - TGT-005-02
+    implementation_allowed_target_count: 26
+    approval_gated_excluded: [TGT-001-05, TGT-001-08, TGT-004-06, TGT-004-18]
+    withdrawn_never_implemented: [TGT-001-01, TGT-001-02, TGT-004-07, TGT-004-08, TGT-004-09, TGT-004-10]
+    prerequisites_outside_selection: []
+    shared_files:
+    - source/src/main/resources/application.yml (TGT-001-04 management block, TGT-004-11 ocrr.database block)
+    - source/src/main/java/com/safeway/ocrr/utils/QualificationUtils.java (TGT-004-02 retry methods, TGT-005-01 isTransientError)
+    validation_command: mvn -f source/pom.xml -Dtest=BootstrapConfigurationTest,R2dbcHealthContributorTest,ProbeGroupsConfigurationTest,CustomerCohortServiceFallbackMetricsTest,CustomerCohortServiceTest,DatabaseResiliencePropertiesTest,RefundQualificationServiceTest,QualificationUtilsTest,DatabaseOperationTimeoutTest,ConfigServicesRetrySettingsTest,WarmUpReadDeadlineTest test
+    full_suite_command: mvn -f source/pom.xml test
+    release_gates:
+    - CONFIG_SERVER_ENDPOINT set and reachable in every region, and Config Server available during a regional failover (CHANGE-AA-007).
+    - Retry time plus 10 s connect timeout per attempt fits the startup probe budget (CHANGE-AA-007).
+    - Liveness and readiness probes call /actuator/health/liveness and /actuator/health/readiness in every region (CHANGE-AA-001).
+    - No conflicting server-delivered management.* keys; management.health.r2dbc.enabled=true if health defaults are disabled (CHANGE-AA-001).
+    - ocrr.database.* values agreed with caller and gateway budgets or the illustrative defaults accepted; eligibility deadline at or above the pool acquisition bound (CHANGE-AA-004).
+    - Dashboards or alerts on ocrr.cohort.default.responses lookup_error (CHANGE-AA-002).
+implementation_authority:
+  step_4_must_use:
+    plan_path: .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+    plan_version: '1.1'
+  step_4_must_not_use:
+  - superseded plan copies
+  - Step 3B report priorities or code (including the 12-01-2026 final report)
+  - pre-amendment handoff summaries (03A v1.0, 03B-report-summary.yml)
+  - SME review comments not incorporated into the plan
+  authoritative_code_rule: For revised and added targets use sme_amendment.target_amendments[].illustrative_code; the version 1.0 code beside it is history.
+plan_validation:
+  validator: Plan Validator (version 1.0, 3 runs, passed_with_minor) and amendment consistency validation (version 1.1)
+  status: amendment_consistency_passed
+  validated_plan_sha256: d50eaa3fd1b5fdb31cb9825518962708b5c871f271cec679de2104a89aeb6dd1
+  validated_plan_is_this_plan: true
+  checks:
+  - All 44 fenced YAML blocks parse with duplicate-key detection; no unexpected null fields.
+  - Each change's SME amendment allowed and pending target lists equal its implementation_allowed_scope.
+  - Each target-level sme_amendment pointer equals the amendment disposition.
+  - Counts reconcile (12 findings = 7 + 5; 8 planned = P0 1 + P1 4 + P2 3 = wave 1 6 + wave 2 2; 67 targets = 34 + 8 + 1 + 7 + 17).
+  - No non-resiliency change in P0 or P1; priority overrides moved no wave.
+  remaining_items:
+  - The amended illustrative code was not compiled; Step 4 compiles and runs it.
+  - PV3-01 (SingleFlight race) no longer applies (CHANGE-AA-010 rejected).
+  findings_log: .copilot-tracking/plans/logs/2026-11-19/ocrr-refund-qualification-remediation-plan-log.md (Human SME Amendment Log)
+handoff_exceptions: []
+next_phase:
+  phase: implementation
+  agent: Task Implementor
+  selection: priorities P0 and P1 (CHANGE-AA-007, CHANGE-AA-001, CHANGE-AA-002, CHANGE-AA-004, CHANGE-AA-005)
+  required_authoritative_inputs:
+  - .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  handoff_summary_path: .copilot-tracking/plans/handoffs/03A-planning-summary.yml
+  step3b_note: The amendment procedure calls for rerunning Step 3B from plan version 1.1; the human final report already reconciles with it and is presentation only.
+  implementation_phase_note: Step 4 implements only the 26 implementation-allowed targets of the P0 and P1 changes; approval-gated targets need their approval records; withdrawn and rejected targets are never implemented.
+handoff_validation:
+  status: passed
+  checks:
+  - id: handoff_file_exists
+    passed: true
+  - id: schema_identity_matches
+    passed: true
+  - id: required_sections
+    passed: true
+  - id: source_artifacts_identified
+    passed: true
+  - id: counts_reconcile
+    passed: true
+  - id: indexes_match_amended_plan
+    passed: true
+  - id: stable_ids_preserved
+    passed: true
+  - id: amendment_ids_included
+    passed: true
+  - id: amended_plan_version_named
+    passed: true
+  - id: superseded_versions_prohibited
+    passed: true
+  - id: unresolved_items_preserved
+    passed: true
+  - id: next_phase_inputs_identified
+    passed: true

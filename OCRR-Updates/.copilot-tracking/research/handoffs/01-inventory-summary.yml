@@ -1,0 +1,614 @@
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: inventory
+  phase_order: '01'
+  assessment_run_id: ocrr-refund-qualification-2026-11-19-001
+  generated_at: '2026-11-19T13:05:06-08:00'
+  generation_status: complete
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  source_of_truth: authoritative_inventory
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  authoritative_artifact_sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+input_artifacts:
+- path: application-context/application-architecture-context.yml
+  role: approved_application_architecture_context
+  status: provided
+- path: application-context/assessment-scope-context.yml
+  role: assessment_scope_context
+  status: provided
+- path: application-context/solution-architecture-context.yml
+  role: optional_solution_architecture_context
+  status: not_provided
+- path: grounding/governance/assessment-scope-schema.yml
+  role: assessment_scope_schema
+  status: valid
+- path: grounding/governance/shared-service-assessment-scope-schema.yml
+  role: shared_service_scope_schema
+  status: valid
+- path: grounding/registry/dependency-standard-registry.yml
+  role: dependency_standard_registry
+  status: valid
+- path: grounding/governance/phase-handoff-schema.yml
+  role: phase_handoff_schema
+  status: valid
+- path: grounding/governance/kafka-operating-scenario-policy.yml
+  role: kafka_scenario_policy
+  status: read
+- path: grounding/governance/external-configuration-resolution-policy.yml
+  role: external_configuration_policy
+  status: read
+- path: grounding/governance/resiliency-finding-qualification-policy.yml
+  role: finding_qualification_policy
+  status: read
+- path: source/
+  role: source_root
+  status: provided
+output_artifacts:
+  inventory_artifact: .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  handoff_summary: .copilot-tracking/research/handoffs/01-inventory-summary.yml
+application_profile:
+  application_name: ocrr-refund-qualification
+  language: java
+  framework: spring-boot
+  framework_version: 3.5.3
+  runtime_platform: aks
+  runtime_platform_provenance: approved application architecture context
+  repository_root: source
+  workloads:
+  - id: backend
+    kind: service
+    language: java
+    framework: spring-boot
+    root: source
+  frontend:
+    detection_status: skipped_by_scope
+    framework: none
+    framework_version: unknown
+    version_basis: unknown
+    data_layers: []
+    ssr_detected: unknown
+    ssr_mode: none
+assessment_snapshot:
+  type: workspace_snapshot
+  identifier: sha256:42fd5b672ecf2e7eff4608905ada68c3451facbed8bdfd0d09c01e8022b8c496
+  provenance: workspace_generated
+  git_commit_sha: not_applicable
+  captured_at: '2026-11-19T13:02:19-08:00'
+  file_count: 72
+assessment_scope:
+  enabled_domains:
+  - application_code
+  - application_configuration
+  disabled_domains:
+  - container_build
+  - cicd_pipeline
+  - deployment_configuration
+  - frontend_application
+  - infrastructure_as_code
+  - deployed_infrastructure
+  inventory_only_domains: []
+  context_status: valid
+  schema_status: valid
+  defaults_used: false
+  report_preferences:
+    finding_selection_mode: all_priorities
+    included_priorities:
+    - P0
+    - P1
+    - P2
+    - P3
+    testing_output_mode: hidden
+dependency_summary:
+  confirmed_dependencies:
+  - azure-sql
+  - spring-cloud-config-server
+  - caffeine
+  - spring-boot-actuator
+  - ocrr-common-core
+  declared_only_dependencies:
+  - http-client
+  - micrometer-registry-prometheus
+  - micrometer-tracing-bridge-otel
+  - spring-cloud-azure-dependencies
+  - javax-validation-api
+  architecture_activated_standards:
+  - aks-istio
+  dependency_standards_to_load:
+  - id: azure-sql
+    grounding_file: grounding/dependencies/springboot-azure-sql.md
+    activation_route: production_dependency
+    activation_signal: production_code_evidence
+    evaluation_mode: full
+  - id: jvm-runtime
+    grounding_file: grounding/dependencies/jvm-runtime-resiliency.md
+    activation_route: production_dependency
+    activation_signal: repository_pattern_evidence
+    evaluation_mode: full
+  - id: aks-istio
+    grounding_file: grounding/dependencies/springboot-aks-istio.md
+    activation_route: approved_target_platform_capability
+    activation_signal: architecture_declared_capability
+    evaluation_mode: repository_verifiable_controls_only
+  assessment_domain_standards_to_load: []
+  always_loaded_by_step2:
+  - grounding/master/springboot-aks-active-active-master.md
+  - grounding/exclusions/pcf-code-assessment-exclusion.md
+  standard_resolution_summary:
+    candidates: 24
+    activated_production_dependency:
+    - azure-sql
+    - jvm-runtime
+    activated_approved_capability:
+    - aks-istio
+    not_activated:
+    - keyvault
+    - cosmosdb
+    - mongodb
+    - eventhubs
+    - storage-blob
+    - postgresql
+    - apim
+    - appgateway-glb
+    - http-client
+    - confluent-kafka
+    - dse-cassandra
+    - azure-managed-redis
+    - azure-functions
+    not_applicable:
+    - frontend-web-client
+    - angular-rxjs
+    - react-ui
+    - frontend-ssr-server
+    - cicd-pipeline-resiliency
+    - container-build-resiliency
+    - kubernetes-deployment-resiliency
+    - helm-kustomize-resiliency
+  dependency_standard_gaps:
+  - id: spring-cloud-config-server
+    gap_reason: entry_missing
+    downstream_action: not_assessed_until_governance_resolved
+shared_service_assessment_scope_summary:
+  in_scope_used:
+  - azure-sql
+  in_scope_architecture_declared_capability:
+  - aks-istio
+  in_scope_not_observed:
+  - apim
+  - appgateway-glb
+  - azure-functions
+  - azure-managed-redis
+  - confluent-kafka
+  - cosmosdb
+  - dse-cassandra
+  - eventhubs
+  - keyvault
+  - mongodb
+  - postgresql
+  - storage-blob
+  out_of_scope: []
+  informational_only: []
+  architecture_only: []
+  mongodb_scope_bindings: []
+  records:
+  - service_key: aks-istio
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: architecture_declared_capability_integration_unconfirmed
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: apim
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: appgateway-glb
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: azure-functions
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: azure-managed-redis
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: azure-sql
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: confirmed_production_use
+    conflicts: []
+    rationale: Repository-owned R2DBC Azure SQL integration is the authoritative state for refund qualification decisions and is assessed against the active-standby target.
+  - service_key: confluent-kafka
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: cosmosdb
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: dse-cassandra
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: eventhubs
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: keyvault
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: mongodb
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: postgresql
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  - service_key: storage-blob
+    effective_scope: in_scope
+    scope_source: approved_application_context_service_entry
+    scope_owner: application_architecture
+    production_use_status: not_observed_in_repository
+    conflicts: []
+    rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+repository_observed_interactions:
+  inbound_contract_count: 9
+  direct_outbound_dependency_count: 2
+  produced_event_count: 0
+  consumed_event_count: 0
+  scheduled_workload_count: 0
+  direct_outbound_dependencies:
+  - azure-sql
+  - spring-cloud-config-server
+  direct_state_stores:
+  - azure-sql
+  - caffeine-in-process
+scenario_summary:
+  kafka:
+    applicable: false
+    value: not_applicable
+    source: not_applicable
+    validation_status: not_applicable
+    policy_id: not_applicable
+    policy_version: not_applicable
+    rule_id: not_applicable
+    architecture_confirmation_required: false
+    conditional_assumptions: []
+    unresolved_infrastructure_facts: []
+    note: No Kafka in production code; KAFKA-SCENARIO-001 would apply if Kafka is added (policy 3.4.0, authoritative_state azure-sql).
+  application_deployment:
+    source: active_standby (westus primary, eastus disaster recovery; customer-stated roles)
+    target: active_standby single_active (westus2 primary, westus disaster recovery)
+    assess_code_against: target
+  azure_sql:
+    authoritative_state: true
+    operating_model_target: active_standby
+    connectivity_target: failover_group_listener
+    deployed_failover_group_verified: false
+    customer_stated_facts:
+    - CSF-001
+  cosmos_mongodb_variant_resolution: not_applicable
+  atlas_kafka_scenario: not_applicable
+  dse_kafka_scenario: not_applicable
+external_configuration_resolution:
+  policy_id: EXTERNAL-CONFIG-RESOLUTION
+  policy_version: 1.1.0
+  source_id: CFG-SRC-001
+  activation_mode: detected_config_client
+  authority_basis: unresolved
+  declaration_owner: not_applicable
+  declaration_reference: not_applicable
+  config_client_detected: true
+  client_match_status: client_unconfirmed
+  application_name: ocrr-refund-qualification
+  profiles:
+  - prod
+  label: not_provided
+  local_equivalent_status: none
+  authority: unresolved
+  root_path: not_applicable
+  files_in_precedence_order: []
+  provenance_origin: not_available
+  provenance_source_revision: not_available
+  declared_fingerprint: not_available
+  computed_fingerprint: not_available
+  fingerprint_handling: not_available
+  fingerprint_validation: not_assessed
+  file_fingerprints: []
+  binding_observation_refs:
+  - EV-A-025
+  - EV-A-026
+  - EV-A-035
+  validation_errors:
+  - code: none
+    field: local_equivalent.status
+  key_counts_by_provenance:
+    repo_owned: 10
+    config_server_local_equivalent: 0
+    unresolved: 10
+  conflicts: []
+  external_config_owned_change_ids: []
+  server_delivered_keys_not_assessed:
+  - db.url
+  - db.username
+  - db.password
+health_and_probe_summary:
+  section: '## Health and Traffic Eligibility / ### Health and Probe Inventory'
+  repository_management_keys: none
+  custom_health_indicators:
+  - r2dbcHealthIndicator (component r2dbc; SELECT 1 with unbounded block(); aggregate only)
+  probe_groups: 'framework default on Kubernetes detection: liveness=livenessState, readiness=readinessState'
+  azure_sql_in_readiness: false
+  config_server_component: clientConfigServer (UP or UNKNOWN; no remote call)
+  kubernetes_probe_definitions: external to repository
+  health_probe_control_counts:
+    total_listed: 52
+    primary: 38
+    adjacent: 14
+    in_loaded_standards: 38
+    in_not_loaded_standards: 14
+  controls_to_evaluate:
+  - APP-AA-007
+  - APP-AA-008
+  - APP-AA-009
+  - APP-AA-013
+  - APP-AA-017
+  - APP-DISC-002
+  - APP-HTTP-005
+  - APP-ACT-001
+  - APP-ACT-002
+  - APP-ACT-003
+  - APP-HEALTH-001
+  - APP-HEALTH-002
+  - APP-PROC-001
+  - APP-AA-018
+  - APP-HTTP-001
+  - APP-CACHE-005
+  - APP-CONF-011
+  - APP-OBS-002
+  - SQL-006
+  - SQL-015
+  - SQL-010
+  - JVM-014
+  - JVM-015
+  - JVM-016
+  - JVM-017
+  - JVM-018
+  - JVM-019
+  - JVM-021
+  - JVM-022
+  - AKS-ISTIO-001
+  - AKS-ISTIO-002
+  - AKS-ISTIO-003
+  - AKS-ISTIO-004
+  - AKS-ISTIO-011
+  - AKS-ISTIO-012
+  - AKS-ISTIO-013
+  - AKS-ISTIO-014
+  - AKS-ISTIO-018
+  controls_listed_not_loaded:
+  - GLB-001
+  - GLB-002
+  - GLB-003
+  - GLB-004
+  - GLB-007
+  - GLB-008
+  - GLB-009
+  - GLB-012
+  - GLB-017
+  - GLB-018
+  - GLB-011
+  - HTTP-009
+  - HTTP-002
+  - APIM-007
+  evidence_ids:
+  - EV-H-016
+  - EV-H-010
+  - EV-H-011
+  - EV-H-018
+  - EV-H-019
+  framework_default_ids:
+  - FD-H-005
+  - FD-H-007
+  - FD-H-009
+  - FD-H-018
+  - FD-H-020
+  - FD-H-022
+evidence_summary:
+  repository_evidence_records: 145
+  framework_default_records: 30
+  evidence_id_prefixes:
+  - EV-A
+  - EV-B
+  - EV-H
+  customer_stated_facts:
+  - CSF-001
+  - CSF-002
+architecture_conflicts:
+  detected: false
+  records: []
+inventory_exceptions: []
+key_decisions:
+- Single workload (Spring Boot 3.5.3 WebFlux service, Java 17); frontend detection skipped by scope.
+- 'azure-sql activated (production_dependency, full): r2dbc-mssql + ConnectionPool bean + read-only repositories; literal registry pattern r2dbc:mssql did not match (repository scheme r2dbc:sqlserver).'
+- jvm-runtime activated (production_dependency via repository_pattern_evidence pom.xml, full).
+- aks-istio activated (approved_target_platform_capability, repository_verifiable_controls_only); Istio use unconfirmed.
+- appgateway-glb and apim not activated (context values unknown are not capability declarations; repository patterns 0).
+- 'http-client not activated (declared_only_dependency: spring-webflux used for inbound serving only).'
+- Kafka, Cosmos DB, MongoDB/Atlas, DSE scenario policies not applicable (no production use).
+- 'CFG-SRC-001: client detected, local_equivalent none, authority unresolved; prod db.url/db.username/db.password remain not_assessed evidence gaps (user decision).'
+- Customer-stated production db.url facts (CSF-001) recorded as context only, not repository evidence; application-local.yml (profile local) dev host with trustServerCertificate=true is repository evidence (EV-A-039).
+- Registry gap recorded for spring-cloud-config-server (entry_missing); master configuration controls stay evaluable.
+- Disabled-domain research records (EV-A-052..055, EV-H-027..029) excluded from the evidence register; presence only.
+- No architecture conflict detected.
+unresolved_items:
+- ref: UNC-001
+  description: ocrr-common-core rc-1.1-20261012-12 contents (auto-configuration, health contributors, WebFilters, entity mappings, transitive dependencies) cannot be inspected; not in repository or local Maven cache.
+- ref: UNC-002
+  description: Server-delivered configuration for CFG-SRC-001 is unavailable (no local equivalent; user accepted). db.url, db.username, db.password for production are not_assessed evidence gaps; any server-delivered management.*, server.*, spring.lifecycle.*, or pool keys are unknown. The customer-stated production db.url facts (CSF-001) are context only.
+- ref: UNC-003
+  description: Active production profile and Config Server label are not set in the repository; the declared profile [prod] is unconfirmed.
+- ref: UNC-004
+  description: Effective server.port (7878 vs ${SERVER_PORT:8080}) and APP_CONTEXT_PATH are unresolved; they determine the health and probe URL.
+- ref: UNC-005
+  description: Kubernetes liveness, readiness, and startup probe definitions, termination grace period, and environment variables are external to the repository (central Helm workflow values); whether probes target /actuator/health/liveness and /readiness or the aggregate /actuator/health is unknown.
+- ref: UNC-006
+  description: Spring Boot 3.5.3 and spring-cloud-config-client 4.1.1 jars are not cached; framework defaults were verified on 3.5.4 and 4.3.0/4.2.1. The resolved transitive Spring Cloud versions (explicit 4.1.1 starters with BOM 2025.0.1) were not verified with a dependency tree.
+- ref: UNC-007
+  description: Inbound ingress path (APIM, Application Gateway, Global Load Balancer) is unknown in approved context and absent from the repository; appgateway-glb and apim are not activated. A context declaration of the ingress capability would require a new Step 1 resolution.
+- ref: UNC-008
+  description: Istio service mesh use is not confirmed (context comment line 116; Istio patterns count 0); aks-istio is activated by the AKS capability only.
+- ref: UNC-009
+  description: The writer of the authoritative Azure SQL state and the upstream callers of this API are not declared in approved context (no upstream_dependencies or downstream_dependencies).
+- ref: UNC-010
+  description: ConnectionPool close at context shutdown relies on Spring's inferred destroy method for the connectionFactory bean (declared type ConnectionFactory, no explicit destroyMethod); not verified at runtime.
+- ref: UNC-011
+  description: Whether the two JUnit 4 test classes run under the JUnit Platform is unverified (junit:junit declared, no vintage engine; no build was run).
+- ref: UNC-012
+  description: Azure SQL failover group deployment, listener DNS name, database membership, and failover policy require external evidence (approved context external_evidence_required).
+- ref: UNC-013
+  description: Production db.url options (connectTimeout, lockWaitTimeout, applicationIntent, failover-related options) are unknown.
+- ref: UNC-014
+  description: Runtime creation of Spring Cloud discovery health contributors and the exact bootstrap property-source names in config-client 4.1.x (which drive clientConfigServer UP/UNKNOWN) were not verified.
+- ref: UNC-015
+  description: Approved context runtime_expectations grounding.version for jvm-runtime is 1.0.0 while the registry entry is 1.1.0; the registry is the single standard authority.
+next_phase:
+  phase: assessment
+  required_authoritative_inputs:
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  handoff_summary_path: .copilot-tracking/research/handoffs/01-inventory-summary.yml
+  next_agent: task-reviewer
+  next_command: /02-findings runDate=2026-11-19 taskSlug=ocrr-refund-qualification
+handoff_validation:
+  status: passed
+  checks:
+  - check: section phase_metadata
+    result: passed
+  - check: section authority
+    result: passed
+  - check: section input_artifacts
+    result: passed
+  - check: section output_artifacts
+    result: passed
+  - check: section key_decisions
+    result: passed
+  - check: section unresolved_items
+    result: passed
+  - check: section next_phase
+    result: passed
+  - check: section application_profile
+    result: passed
+  - check: section dependency_summary
+    result: passed
+  - check: section repository_observed_interactions
+    result: passed
+  - check: section scenario_summary
+    result: passed
+  - check: section inventory_exceptions
+    result: passed
+  - check: phase_metadata.schema_id
+    result: passed
+  - check: phase_metadata.schema_version
+    result: passed
+  - check: phase_metadata.phase
+    result: passed
+  - check: phase_metadata.phase_order
+    result: passed
+  - check: phase_metadata.assessment_run_id
+    result: passed
+  - check: phase_metadata.generated_at
+    result: passed
+  - check: phase_metadata.generation_status
+    result: passed
+  - check: authority.summary_role
+    result: passed
+  - check: authority.authoritative_source_artifacts
+    result: passed
+  - check: authority.source_of_truth
+    result: passed
+  - check: authority.conflict_behavior
+    result: passed
+  - check: next_phase.phase
+    result: passed
+  - check: next_phase.required_authoritative_inputs
+    result: passed
+  - check: next_phase.handoff_summary_path
+    result: passed
+  - check: schema_version from schema file
+    result: passed
+  - check: file name
+    result: passed
+  - check: candidates reconcile
+    result: passed
+  - check: load list reconciles
+    result: passed
+  - check: ev count reconciles
+    result: passed
+  - check: fd count reconciles
+    result: passed
+  - check: unresolved reconcile
+    result: passed
+  - check: interactions reconcile
+    result: passed
+  - check: health counts reconcile
+    result: passed
+  - check: stable ids exist
+    result: passed
+  - check: no finding ids
+    result: passed
+  - check: no credential username
+    result: passed
+  - check: no credential password
+    result: passed
+  - check: no pipe placeholders
+    result: passed
+  schema_required_checks:
+  - handoff_file_exists
+  - schema_identity_matches
+  - source_artifacts_identified
+  - counts_reconcile
+  - stable_ids_preserved
+  - unresolved_items_preserved
+  - no_new_findings_or_decisions
+  - next_phase_inputs_identified
