@@ -1,0 +1,561 @@
+# Step 3A compact handoff (non-authoritative index). The plan artifact is the source of truth.
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: remediation_planning
+  phase_order: 03A
+  assessment_run_id: ocrr-refund-qualification-2026-11-19-001
+  generated_at: '2026-11-19T18:30:00-08:00'
+  generation_status: complete
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  source_of_truth: authoritative_step_3a_plan
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  authoritative_artifact_sha256: d65080cf7bb981017f0c0179062b5382a2d1f466eee06ad6cd97d7e6a928cff1
+  review_sha256: 2a96f71ad0d96e1e1d3f05bd867830c3ef2e1085053d419a4e1dce29311c3a71
+  inventory_sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+input_artifacts:
+- path: .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  role: authoritative_inventory
+  sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+- path: .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  role: authoritative_review
+  sha256: 2a96f71ad0d96e1e1d3f05bd867830c3ef2e1085053d419a4e1dce29311c3a71
+- path: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+  role: step2_handoff_non_authoritative
+  sha256: 30fb03ab8e68bd4b8266c6087d7970ddcf91020f635d649b7ffa3077209d74b2
+- path: grounding/governance/remediation-prioritization.md
+  role: prioritization_policy
+  policy_version: 1.3.0
+- path: grounding/governance/approved-libraries.yml
+  role: approved_libraries
+  lifecycle_status: approved
+- path: grounding/governance/phase-handoff-schema.yml
+  role: phase_handoff_schema
+  schema_version: 1.4.0
+- path: prompts/03A-create-authoritative-remediation-plan.prompt.md
+  role: governing_prompt
+- path: .github/prompts/03a-plan.prompt.md
+  role: wrapper_prompt
+output_artifacts:
+  plan_artifact: .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  plan_sha256: d65080cf7bb981017f0c0179062b5382a2d1f466eee06ad6cd97d7e6a928cff1
+  planning_log: .copilot-tracking/plans/logs/2026-11-19/ocrr-refund-qualification-remediation-plan-log.md
+  planning_log_sha256: edf3bf0bfeed97e30cae11f6adbd8b161cf5fc9000c3e9f5e3511011b391d77f
+  handoff_summary: .copilot-tracking/plans/handoffs/03A-planning-summary.yml
+change_summary:
+  change_count: 12
+  change_ids:
+  - CHANGE-AA-001
+  - CHANGE-AA-002
+  - CHANGE-AA-003
+  - CHANGE-AA-004
+  - CHANGE-AA-005
+  - CHANGE-AA-006
+  - CHANGE-AA-007
+  - CHANGE-AA-008
+  - CHANGE-AA-009
+  - CHANGE-AA-010
+  - CHANGE-AA-011
+  - CHANGE-AA-012
+  changes:
+  - change_id: CHANGE-AA-001
+    finding_id: F-001
+    classification: resiliency
+    priority: P1
+    rule_id: P1-RCV-002
+    wave: 1
+    targets: 8
+    allowed_targets:
+    - TGT-001-01
+    - TGT-001-02
+    - TGT-001-03
+    - TGT-001-04
+    - TGT-001-06
+    - TGT-001-07
+    approval_pending_targets:
+    - TGT-001-05
+    - TGT-001-08
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-002
+    finding_id: F-002
+    classification: resiliency
+    priority: P1
+    rule_id: P1-RCV-008
+    wave: 1
+    targets: 2
+    allowed_targets:
+    - TGT-002-01
+    - TGT-002-02
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-003
+    finding_id: F-003
+    classification: non_resiliency
+    priority: P2
+    rule_id: P2-NR-001
+    wave: 2
+    targets: 6
+    allowed_targets:
+    - TGT-003-01
+    - TGT-003-02
+    - TGT-003-04
+    - TGT-003-06
+    approval_pending_targets:
+    - TGT-003-03
+    - TGT-003-05
+    discovery_targets: []
+    depends_on:
+    - CHANGE-AA-004
+  - change_id: CHANGE-AA-004
+    finding_id: F-004
+    classification: resiliency
+    priority: P1
+    rule_id: P1-RCV-002
+    wave: 1
+    targets: 18
+    allowed_targets:
+    - TGT-004-01
+    - TGT-004-02
+    - TGT-004-03
+    - TGT-004-04
+    - TGT-004-05
+    - TGT-004-07
+    - TGT-004-08
+    - TGT-004-09
+    - TGT-004-10
+    - TGT-004-11
+    - TGT-004-12
+    - TGT-004-13
+    - TGT-004-14
+    - TGT-004-15
+    - TGT-004-16
+    - TGT-004-17
+    approval_pending_targets:
+    - TGT-004-06
+    - TGT-004-18
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-005
+    finding_id: F-005
+    classification: resiliency
+    priority: P1
+    rule_id: P1-RCV-001
+    wave: 1
+    targets: 2
+    allowed_targets:
+    - TGT-005-01
+    - TGT-005-02
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-006
+    finding_id: F-006
+    classification: resiliency
+    priority: P1
+    rule_id: P1-RCV-005
+    wave: 1
+    targets: 4
+    allowed_targets:
+    - TGT-006-01
+    - TGT-006-02
+    - TGT-006-03
+    - TGT-006-04
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-007
+    finding_id: F-007
+    classification: resiliency
+    priority: P1
+    rule_id: P1-RCV-006
+    wave: 1
+    targets: 5
+    allowed_targets:
+    - TGT-007-01
+    - TGT-007-04
+    - TGT-007-05
+    approval_pending_targets: []
+    discovery_targets:
+    - TGT-007-02
+    - TGT-007-03
+    depends_on: []
+  - change_id: CHANGE-AA-008
+    finding_id: F-008
+    classification: resiliency
+    priority: P2
+    rule_id: P2-ASSURE-001
+    wave: 2
+    targets: 5
+    allowed_targets:
+    - TGT-008-05
+    approval_pending_targets:
+    - TGT-008-01
+    - TGT-008-02
+    - TGT-008-03
+    - TGT-008-04
+    discovery_targets: []
+    depends_on:
+    - CHANGE-AA-001
+    - CHANGE-AA-006
+    - CHANGE-AA-007
+  - change_id: CHANGE-AA-009
+    finding_id: F-009
+    classification: non_resiliency
+    priority: P2
+    rule_id: P2-NR-001
+    wave: 2
+    targets: 4
+    allowed_targets:
+    - TGT-009-01
+    - TGT-009-02
+    - TGT-009-03
+    - TGT-009-04
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-010
+    finding_id: F-010
+    classification: non_resiliency
+    priority: P2
+    rule_id: P2-NR-001
+    wave: 3
+    targets: 5
+    allowed_targets:
+    - TGT-010-01
+    - TGT-010-02
+    - TGT-010-03
+    - TGT-010-04
+    - TGT-010-05
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on:
+    - CHANGE-AA-003
+    - CHANGE-AA-004
+  - change_id: CHANGE-AA-011
+    finding_id: F-011
+    classification: non_resiliency
+    priority: P2
+    rule_id: P2-NR-001
+    wave: 2
+    targets: 2
+    allowed_targets:
+    - TGT-011-01
+    - TGT-011-02
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on: []
+  - change_id: CHANGE-AA-012
+    finding_id: F-012
+    classification: non_resiliency
+    priority: P3
+    rule_id: P3-NR-001
+    wave: 2
+    targets: 3
+    allowed_targets:
+    - TGT-012-01
+    - TGT-012-02
+    - TGT-012-03
+    approval_pending_targets: []
+    discovery_targets: []
+    depends_on: []
+  finding_to_change_mapping:
+    findings: 12
+    mapped_one_to_one: 12
+    consolidated: 0
+    unmapped: 0
+  target_counts:
+    total: 64
+    implementation_allowed: 52
+    approval_gated: 10
+    targeted_discovery: 2
+priority_distribution:
+  policy_id: AA-REMEDIATION-PRIORITY
+  policy_version: 1.3.0
+  by_priority:
+    P0: []
+    P1:
+    - CHANGE-AA-001
+    - CHANGE-AA-002
+    - CHANGE-AA-004
+    - CHANGE-AA-005
+    - CHANGE-AA-006
+    - CHANGE-AA-007
+    P2:
+    - CHANGE-AA-003
+    - CHANGE-AA-008
+    - CHANGE-AA-009
+    - CHANGE-AA-010
+    - CHANGE-AA-011
+    P3:
+    - CHANGE-AA-012
+  counts:
+    P0: 0
+    P1: 6
+    P2: 5
+    P3: 1
+  overrides: []
+  recalculated: false
+wave_distribution:
+  by_wave:
+    '1':
+    - CHANGE-AA-001
+    - CHANGE-AA-002
+    - CHANGE-AA-004
+    - CHANGE-AA-005
+    - CHANGE-AA-006
+    - CHANGE-AA-007
+    '2':
+    - CHANGE-AA-003
+    - CHANGE-AA-008
+    - CHANGE-AA-009
+    - CHANGE-AA-011
+    - CHANGE-AA-012
+    '3':
+    - CHANGE-AA-010
+  wave_count: 3
+illustrative_code_summary:
+  targets_requiring_illustrative_code: 64
+  targets_with_generated_code: 62
+  targets_with_targeted_discovery_required: 2
+  targets_not_applicable: 0
+  narrative_only_generated_proposals: 0
+  coverage_complete: true
+targeted_discovery_summary:
+- target_id: TGT-007-02
+  change_id: CHANGE-AA-007
+  decision_register_id: DISC-3A-001
+  reason: grounding/governance/approved-libraries.yml (lifecycle_status approved) lists resilience4j as the approved retry library and prohibits unapproved substitution, while the Spring Cloud Config client supports bootstrap retry only through Spring Retry. Adding Spring Retry is a platform-governance library decision that this plan must not make.
+  unresolved_inputs:
+  - Platform-governance decision to approve Spring Retry (and spring-boot-starter-aop) for Config client bootstrap retry
+- target_id: TGT-007-03
+  change_id: CHANGE-AA-007
+  decision_register_id: DISC-3A-001
+  reason: The retry keys have no effect without the Spring Retry dependency (TGT-007-02), whose approval is a pending platform-governance decision; the retry attempts and intervals also have no approved values.
+  unresolved_inputs:
+  - Spring Retry approval (DISC-3A-001)
+  - Approved retry attempts and intervals for Config client bootstrap
+approval_register:
+- id: APR-3A-001
+  kind: approval
+  subject: Readiness gating on Azure SQL under the shared failover-group read-write listener
+  required_approvers:
+  - architecture_governance_review
+  status: not_available
+  target_ids:
+  - TGT-001-05
+  - TGT-001-08
+- id: APR-3A-002
+  kind: approval
+  subject: HTTP status contract for database failures, deadline expiry and invalid input
+  required_approvers:
+  - api_owner_partner_contract
+  status: not_available
+  target_ids:
+  - TGT-003-03
+  - TGT-003-05
+- id: APR-3A-003
+  kind: approval
+  subject: SQL Server container image license acceptance and Docker in the build environment
+  required_approvers:
+  - platform_owner_and_legal
+  status: not_available
+  target_ids:
+  - TGT-008-01
+  - TGT-008-02
+  - TGT-008-03
+  - TGT-008-04
+- id: APR-3A-004
+  kind: approval
+  subject: 'Deadline on GET /cohort/{uuid}: error or counted default cohort when the deadline expires'
+  required_approvers:
+  - application_owner
+  status: not_available
+  target_ids:
+  - TGT-004-06
+  - TGT-004-18
+- id: DISC-3A-001
+  kind: discovery
+  subject: Spring Retry for Spring Cloud Config client bootstrap retry
+  required_approvers:
+  - platform_governance
+  status: not_available
+  target_ids:
+  - TGT-007-02
+  - TGT-007-03
+resiliency_qualification:
+  qualification_policy_id: RESILIENCY-FINDING-QUALIFICATION
+  qualification_policy_version: 1.1.0
+  counts_by_class:
+    resiliency: 7
+    non_resiliency: 5
+  counts_by_class_and_priority:
+    resiliency:
+      P0: 0
+      P1: 6
+      P2: 1
+      P3: 0
+    non_resiliency:
+      P0: 0
+      P1: 0
+      P2: 4
+      P3: 1
+  reclassified: false
+scenario_summary:
+  kafka_scenario: not_applicable
+  azure_sql_operating_model: active_standby -> active_standby
+  azure_sql_connectivity_target: failover_group_listener
+  architecture_conflicts: 0
+  recalculated: false
+external_configuration_resolution:
+  source_id: CFG-SRC-001
+  local_equivalent_status: none
+  authority: unresolved
+  external_config_owned_change_ids: []
+  recalculated: false
+  note: Repository-local management.* and logging.* declarations cite Config Server precedence (PLAN-INTERP-003); no mirror edits.
+key_decisions:
+- Priority assigned only through AA-REMEDIATION-PRIORITY 1.3.0; no P0 rule is established; no override.
+- 'User decision UD-3A-001 (AF-003, 2026-11-19): default cohort kept; CHANGE-AA-002 adds a counter and a structured warning only.'
+- Readiness gating on Azure SQL is generated but gated on architecture approval APR-3A-001 (AF-001); liveness and readiness groups are declared explicitly with today's members.
+- HTTP status remapping is gated on API-owner approval APR-3A-002; container tests on license/Docker approval APR-3A-003; the cohort-endpoint deadline on application-owner approval APR-3A-004 (UD-3A-001 scope); Config client retry is targeted discovery DISC-3A-001.
+- No numeric production value is invented; unset settings keep today's behavior (PLAN-INTERP-002).
+- Illustrative code compiled and its tests run at planning time (allowed and final scopes) with mutation checks; see plan section 5.
+unresolved_items:
+- id: OQ-3A-001
+  owner: architecture_governance_review
+  subject: 'AF-001 architecture decision: should the active region''s readiness withdraw on sustained Azure SQL loss under the shared failover-group listener (enables TGT-001-05 and TGT-001-08)?'
+- id: OQ-3A-002
+  owner: platform_owner
+  subject: Value of OCRR_HEALTH_DATABASE_TIMEOUT per environment, below the external probe timeouts.
+- id: OQ-3A-003
+  owner: application_owner
+  subject: Should the AF-003 decision to keep the success-shaped default be recorded as an accepted risk for APP-REACT-003, APP-CORRECT-002 and AKS-ISTIO-015 (owner and review date)?
+- id: OQ-3A-004
+  owner: api_owner
+  subject: Which status codes does the API owner approve for database unavailability and deadline expiry (503 is proposed for both) and for invalid input (400 proposed)?
+- id: OQ-3A-005
+  owner: application_owner
+  subject: Per-environment values for the eligibility deadline, the operation deadline and the retry schedule, aligned with caller and gateway budgets (EG-009).
+- id: OQ-3A-012
+  owner: application_owner
+  subject: Does decision UD-3A-001 extend to a stalled GET /cohort/{uuid} lookup, and should an expired cohort-endpoint deadline answer with an error (shown in TGT-004-06) or with the counted default cohort (APR-3A-004)?
+- id: OQ-3A-006
+  owner: application_owner
+  subject: Value of OCRR_DATABASE_POOL_MAX_VALIDATION_TIME per environment.
+- id: OQ-3A-007
+  owner: platform_governance
+  subject: Approve Spring Retry (with spring-boot-starter-aop) for Spring Cloud Config client bootstrap retry, and the retry attempts and intervals (targets TGT-007-02 and TGT-007-03)?
+- id: OQ-3A-008
+  owner: platform_owner
+  subject: Values of CONFIG_SERVER_REQUEST_CONNECT_TIMEOUT and CONFIG_SERVER_REQUEST_READ_TIMEOUT per environment (unset keeps the client defaults).
+- id: OQ-3A-009
+  owner: platform_owner_and_legal
+  subject: Approve use of the Microsoft SQL Server container image (license acceptance) and Docker in the build environment for the container suite (APR-3A-003), and confirm the image and tag?
+- id: OQ-3A-010
+  owner: application_owner
+  subject: Which staleness bound (expire-after-write) is acceptable for policy and channel rules, given that expired entries are not available during a database outage?
+- id: OQ-3A-011
+  owner: database_owner
+  subject: Who rotates the exposed dev database credentials, and by when?
+- id: EG-001
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-002
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-003
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-004
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-005
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-006
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-007
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-009
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-011
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-013
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: EG-014
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-001
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-002
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-004
+  subject: Step 2 evidence gap or follow-up carried unchanged
+- id: AF-005
+  subject: Step 2 evidence gap or follow-up carried unchanged
+step4_selectors:
+  priorities:
+  - P1
+  - P2
+  - P3
+  waves:
+  - '1'
+  - '2'
+  - '3'
+  change_ids:
+  - CHANGE-AA-001
+  - CHANGE-AA-002
+  - CHANGE-AA-003
+  - CHANGE-AA-004
+  - CHANGE-AA-005
+  - CHANGE-AA-006
+  - CHANGE-AA-007
+  - CHANGE-AA-008
+  - CHANGE-AA-009
+  - CHANGE-AA-010
+  - CHANGE-AA-011
+  - CHANGE-AA-012
+plan_validation:
+  validator: Plan Validator
+  runs: 3
+  status: passed_with_minor
+  validated_plan_sha256: d65080cf7bb981017f0c0179062b5382a2d1f466eee06ad6cd97d7e6a928cff1
+  validated_plan_is_this_plan: true
+  remaining_items:
+  - 'PV3-01 (minor): SingleFlight publish().refCount(1) join/cancel race (raw CancellationException for a joining caller, orphaned read); carried as WI-08 for the CHANGE-AA-010 implementation'
+  findings_log: .copilot-tracking/plans/logs/2026-11-19/ocrr-refund-qualification-remediation-plan-log.md (Plan Validation Findings)
+handoff_exceptions: []
+next_phase:
+  phase: assessment_report
+  agent: Task Planner
+  command: /03b-report runDate=2026-11-19 taskSlug=ocrr-refund-qualification planSlug=ocrr-refund-qualification-remediation-plan
+  required_authoritative_inputs:
+  - .copilot-tracking/plans/2026-11-19/ocrr-refund-qualification-remediation-plan.instructions.md
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  handoff_summary_path: .copilot-tracking/plans/handoffs/03A-planning-summary.yml
+  implementation_phase_note: Step 4 needs an explicit selection of priorities, waves or change IDs; approval-gated targets also need their approval records.
+handoff_validation:
+  status: passed
+  checks:
+  - id: handoff_file_exists
+    passed: true
+  - id: schema_identity_matches
+    passed: true
+  - id: required_sections
+    passed: true
+  - id: source_artifacts_identified
+    passed: true
+  - id: counts_reconcile
+    passed: true
+  - id: indexes_frozen_not_recalculated
+    passed: true
+  - id: stable_ids_preserved
+    passed: true
+  - id: unresolved_items_preserved
+    passed: true
+  - id: no_new_findings_or_decisions
+    passed: true
+  - id: next_phase_inputs_identified
+    passed: true
