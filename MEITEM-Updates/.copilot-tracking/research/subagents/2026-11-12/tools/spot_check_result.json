@@ -1,0 +1,162 @@
+{
+ "inv_size": 997503,
+ "inv_sha256": "45a8fc9dfee50ea441a34d7322e6563926a49d2f4ea4b7ea544d7e68ef6888fd",
+ "bom": false,
+ "crlf": 0,
+ "line1": "<!-- markdownlint-disable-file -->",
+ "line2": "# Spring Boot Active-Active Application Inventory",
+ "h2_ok": true,
+ "h2": [
+  "Inventory Metadata",
+  "Application Profile",
+  "Confirmed Dependencies",
+  "Declared-Only Dependencies",
+  "Architecture-Activated Standards",
+  "Resilience Mechanisms",
+  "Health and Traffic Eligibility",
+  "State and Consistency",
+  "Lifecycle and Recovery",
+  "Observability",
+  "Test Coverage",
+  "External Configuration Sources",
+  "Historical PCF References",
+  "Uncertainties",
+  "Dependency Standards to Load",
+  "Inventory Summary",
+  "Evaluation Handoff Contract"
+ ],
+ "yaml_blocks": 140,
+ "yaml_bad": [],
+ "health_h3": [
+  [
+   6184,
+   "Health and Probe Inventory"
+  ],
+  [
+   6977,
+   "Health Probe Control Catalog for Step 2"
+  ],
+  [
+   23430,
+   "Evidence Register: Topic G (Health and Probes)"
+  ]
+ ],
+ "standard_resolution_lists": [
+  24
+ ],
+ "standard_status": {
+  "not_activated": [
+   "keyvault",
+   "cosmosdb",
+   "eventhubs",
+   "azure-sql",
+   "postgresql",
+   "appgateway-glb",
+   "dse-cassandra",
+   "azure-managed-redis",
+   "azure-functions"
+  ],
+  "activated": [
+   "mongodb",
+   "storage-blob",
+   "apim",
+   "http-client",
+   "confluent-kafka",
+   "aks-istio",
+   "jvm-runtime"
+  ],
+  "not_applicable": [
+   "frontend-web-client",
+   "angular-rxjs",
+   "react-ui",
+   "frontend-ssr-server",
+   "cicd-pipeline-resiliency",
+   "container-build-resiliency",
+   "kubernetes-deployment-resiliency",
+   "helm-kustomize-resiliency"
+  ]
+ },
+ "health_controls": [
+  54
+ ],
+ "kafka": {
+  "value": "independent_regional_active_active",
+  "rule": "KAFKA-SCENARIO-006",
+  "status": "consistent"
+ },
+ "handoff_block": {
+  "artifact_role": "authoritative_inventory",
+  "next_phase": "evaluation",
+  "next_agent": "task-reviewer",
+  "re_inventory_allowed": false,
+  "source_validation_mode": "cited_evidence_only",
+  "missing_evidence_status": "not_assessed",
+  "infrastructure_assessment_allowed": false,
+  "pcf_findings_allowed": false
+ },
+ "ev_defined": 541,
+ "ev_per_topic": {
+  "A": 243,
+  "B": 0,
+  "C": 0,
+  "D": 80,
+  "E": 121,
+  "F": 97,
+  "G": 0
+ },
+ "prose_vocab_hits": [],
+ "pending_text": 0,
+ "ho_size": 28130,
+ "ho_bom": false,
+ "ho_keys": [
+  "phase_metadata",
+  "authority",
+  "input_artifacts",
+  "output_artifacts",
+  "application_profile",
+  "assessment_snapshot",
+  "assessment_scope",
+  "dependency_summary",
+  "repository_observed_interactions",
+  "scenario_summary",
+  "shared_service_assessment_scope_summary",
+  "shared_service_scope_records",
+  "mongodb_scope_bindings",
+  "architecture_conflicts",
+  "external_configuration_resolution",
+  "resiliency_qualification_inputs",
+  "health_emphasis_summary",
+  "evidence_summary",
+  "inventory_exceptions",
+  "handoff_exceptions",
+  "key_decisions",
+  "unresolved_items",
+  "next_phase"
+ ],
+ "ho_meta": {
+  "schema_id": "ASSESSMENT-PHASE-HANDOFF",
+  "schema_version": "1.4.0",
+  "phase": "inventory",
+  "phase_order": "01",
+  "assessment_run_id": "meitem-service-2026-11-12-001",
+  "generated_at": "2026-11-12T23:30:00Z",
+  "generation_status": "complete"
+ },
+ "ho_output_artifacts": {
+  "inventory_artifact": ".copilot-tracking/research/2026-11-12/meitem-service-research.md",
+  "inventory_sha256": "45a8fc9dfee50ea441a34d7322e6563926a49d2f4ea4b7ea544d7e68ef6888fd",
+  "inventory_size_bytes": 997503,
+  "handoff_summary": ".copilot-tracking/research/handoffs/01-inventory-summary.yml"
+ },
+ "ho_next_phase": {
+  "phase": "assessment",
+  "next_agent": "task-reviewer",
+  "required_authoritative_inputs": [
+   ".copilot-tracking/research/2026-11-12/meitem-service-research.md"
+  ],
+  "handoff_summary_path": ".copilot-tracking/research/handoffs/01-inventory-summary.yml"
+ },
+ "ho_sha_match": true,
+ "schema_version": "1.4.0",
+ "status": "ok"
+}

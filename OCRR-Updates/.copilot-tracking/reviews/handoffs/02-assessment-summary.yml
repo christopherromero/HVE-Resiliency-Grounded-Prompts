@@ -1,0 +1,921 @@
+# Step 2 compact handoff (non-authoritative index). The review artifact is the source of truth.
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: assessment
+  phase_order: '02'
+  assessment_run_id: ocrr-refund-qualification-2026-11-19-001
+  generated_at: '2026-11-19T15:30:00-08:00'
+  generation_status: complete
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  source_of_truth: authoritative_step_2_review
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  authoritative_artifact_sha256: 2a96f71ad0d96e1e1d3f05bd867830c3ef2e1085053d419a4e1dce29311c3a71
+  inventory_sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+input_artifacts:
+- path: .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  role: authoritative_inventory
+  sha256: b32dd3e08e68c354da95de54df6b1347e9b30951e70e56f767e2a841703952c3
+- path: .copilot-tracking/research/handoffs/01-inventory-summary.yml
+  role: inventory_handoff_non_authoritative
+- path: prompts/02-generate-findings-from-hve-research.prompt.md
+  role: governing_prompt
+- path: .github/prompts/02-findings.prompt.md
+  role: wrapper_prompt
+- path: grounding/governance/phase-handoff-schema.yml
+  role: phase_handoff_schema
+  schema_version: 1.4.0
+- path: grounding/governance/resiliency-finding-qualification-policy.yml
+  role: finding_qualification_policy
+  policy_version: 1.1.0
+- path: grounding/governance/external-configuration-resolution-policy.yml
+  role: external_configuration_policy
+  policy_version: 1.1.0
+- path: grounding/master/springboot-aks-active-active-master.md
+  role: standard_master
+  version: 4.0.0
+- path: grounding/dependencies/springboot-azure-sql.md
+  role: standard_dependency
+  version: 2.3.0
+- path: grounding/dependencies/jvm-runtime-resiliency.md
+  role: standard_dependency
+  version: 1.1.0
+- path: grounding/dependencies/springboot-aks-istio.md
+  role: standard_dependency
+  version: 2.2.0
+- path: grounding/exclusions/pcf-code-assessment-exclusion.md
+  role: standard_exclusion
+  version: 1.0.0
+output_artifacts:
+  review_artifact: .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  handoff_summary: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+standards_loaded:
+- id: springboot-aks-active-active-master
+  standard_class: master
+  grounding_file: grounding/master/springboot-aks-active-active-master.md
+  activation_route: always_loaded_master
+  activation_signal: not_applicable
+  evaluation_mode: full
+- id: azure-sql
+  standard_class: dependency
+  grounding_file: grounding/dependencies/springboot-azure-sql.md
+  activation_route: production_dependency
+  activation_signal: production_code_evidence
+  evaluation_mode: full
+- id: jvm-runtime
+  standard_class: dependency
+  grounding_file: grounding/dependencies/jvm-runtime-resiliency.md
+  activation_route: production_dependency
+  activation_signal: repository_pattern_evidence
+  evaluation_mode: full
+- id: aks-istio
+  standard_class: dependency
+  grounding_file: grounding/dependencies/springboot-aks-istio.md
+  activation_route: approved_target_platform_capability
+  activation_signal: architecture_declared_capability
+  evaluation_mode: repository_verifiable_controls_only
+- id: pcf-code-assessment-exclusion
+  standard_class: exclusion
+  grounding_file: grounding/exclusions/pcf-code-assessment-exclusion.md
+  activation_route: always_loaded_exclusion
+  activation_signal: not_applicable
+  evaluation_mode: suppress_all
+control_result_summary:
+  total: 146
+  by_status:
+    compliant: 12
+    non_compliant: 35
+    not_assessed: 39
+    not_applicable: 60
+    accepted_risk: 0
+  by_standard:
+    springboot-aks-active-active-master:
+      controls: 86
+      compliant: 9
+      non_compliant: 20
+      not_assessed: 16
+      not_applicable: 41
+      accepted_risk: 0
+    azure-sql:
+      controls: 20
+      compliant: 1
+      non_compliant: 11
+      not_assessed: 3
+      not_applicable: 5
+      accepted_risk: 0
+    jvm-runtime:
+      controls: 22
+      compliant: 2
+      non_compliant: 0
+      not_assessed: 13
+      not_applicable: 7
+      accepted_risk: 0
+    aks-istio:
+      controls: 18
+      compliant: 0
+      non_compliant: 4
+      not_assessed: 7
+      not_applicable: 7
+      accepted_risk: 0
+  not_assessed_count: 39
+  non_compliant_control_ids:
+  - APP-AA-002
+  - APP-AA-004
+  - APP-AA-005
+  - APP-AA-009
+  - APP-AA-013
+  - APP-AA-015
+  - APP-AA-016
+  - APP-AA-018
+  - APP-REACT-003
+  - APP-CACHE-001
+  - APP-CACHE-002
+  - APP-WEB-001
+  - APP-WEB-002
+  - APP-CONF-011
+  - APP-HTTP-001
+  - APP-CACHE-004
+  - APP-CACHE-006
+  - APP-SUPPLY-001
+  - APP-CORRECT-002
+  - APP-FALLBACK-001
+  - SQL-002
+  - SQL-003
+  - SQL-005
+  - SQL-008
+  - SQL-009
+  - SQL-010
+  - SQL-014
+  - SQL-015
+  - SQL-016
+  - SQL-019
+  - SQL-020
+  - AKS-ISTIO-013
+  - AKS-ISTIO-015
+  - AKS-ISTIO-016
+  - AKS-ISTIO-018
+finding_summary:
+  verified_findings: 12
+  conditional_findings: 0
+  finding_ids:
+  - F-001
+  - F-002
+  - F-003
+  - F-004
+  - F-005
+  - F-006
+  - F-007
+  - F-008
+  - F-009
+  - F-010
+  - F-011
+  - F-012
+  by_severity:
+    critical: 7
+    high: 4
+    medium: 1
+    low: 0
+  by_classification:
+    resiliency:
+    - F-001
+    - F-002
+    - F-004
+    - F-005
+    - F-006
+    - F-007
+    - F-008
+    non_resiliency:
+    - F-003
+    - F-009
+    - F-010
+    - F-011
+    - F-012
+  counts_by_class_and_severity:
+    resiliency:
+      critical: 6
+      high: 1
+      medium: 0
+      low: 0
+    non_resiliency:
+      critical: 1
+      high: 3
+      medium: 1
+      low: 0
+  priority_assigned: false
+  findings:
+  - finding_id: F-001
+    title: Custom Azure SQL health indicator blocks without a deadline on the shared scheduler
+    primary_control: SQL-015
+    related_controls:
+    - APP-AA-009
+    - APP-HTTP-001
+    standard: azure-sql
+    severity: critical
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - fault_tolerance
+    - availability
+    - traffic_eligibility
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-001-01
+    - EV-F-001-02
+    inventory_evidence_refs:
+    - EV-B-005
+    - EV-H-015
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/config/R2dbcConfig.java
+  - finding_id: F-002
+    title: Cohort lookup turns any database failure into a successful default cohort used for eligibility decisions
+    primary_control: APP-REACT-003
+    related_controls:
+    - APP-CORRECT-002
+    - APP-FALLBACK-001
+    - AKS-ISTIO-015
+    standard: springboot-aks-active-active-master
+    severity: high
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - fault_tolerance
+    - failure_observability
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-002-01
+    - EV-F-002-02
+    - EV-F-002-03
+    - EV-F-002-04
+    inventory_evidence_refs:
+    - EV-B-025
+    - EV-B-027
+    - EV-B-030
+    - EV-B-063
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/service/CustomerCohortService.java
+    - source/src/main/java/com/safeway/ocrr/service/RefundQualificationService.java
+    - source/src/test/java/com/safeway/ocrr/service/CustomerCohortServiceTest.java
+  - finding_id: F-003
+    title: Database outages and timeouts are reported as missing configuration or unmapped server errors
+    primary_control: APP-WEB-002
+    related_controls:
+    - APP-WEB-001
+    - APP-AA-016
+    standard: springboot-aks-active-active-master
+    severity: high
+    finding_status: verified
+    classification: non_resiliency
+    resiliency_domains: []
+    non_resiliency_category: contract
+    evidence_ids:
+    - EV-F-003-01
+    - EV-F-003-02
+    - EV-F-003-03
+    - EV-F-003-04
+    - EV-F-003-05
+    inventory_evidence_refs:
+    - EV-B-028
+    - EV-B-023
+    - EV-B-044
+    - EV-B-045
+    - EV-B-039
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/exception/GlobalExceptionHandler.java
+    - source/src/main/java/com/safeway/ocrr/service/ChannelConfigService.java
+    - source/src/main/java/com/safeway/ocrr/service/PolicyConfigService.java
+    - source/src/main/java/com/safeway/ocrr/utils/QualificationUtils.java
+  - finding_id: F-004
+    title: Database operation deadlines are partial, hard-coded and inconsistent with the retry schedule
+    primary_control: SQL-009
+    related_controls:
+    - SQL-002
+    - APP-AA-004
+    standard: azure-sql
+    severity: critical
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - fault_tolerance
+    - retry_management
+    - availability
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-004-01
+    - EV-F-004-02
+    - EV-F-004-03
+    - EV-F-004-04
+    - EV-F-004-05
+    inventory_evidence_refs:
+    - EV-B-030
+    - EV-B-006
+    - EV-B-025
+    - EV-B-023
+    - EV-B-004
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/config/R2dbcConfig.java
+    - source/src/main/java/com/safeway/ocrr/constants/QualificationConstants.java
+    - source/src/main/java/com/safeway/ocrr/service/ChannelConfigService.java
+    - source/src/main/java/com/safeway/ocrr/service/CustomerCohortService.java
+    - source/src/main/java/com/safeway/ocrr/service/RefundQualificationService.java
+  - finding_id: F-005
+    title: Transient SQL failures are classified by message text and ignore R2DBC transient and timeout types
+    primary_control: SQL-003
+    related_controls:
+    - APP-AA-005
+    standard: azure-sql
+    severity: critical
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - retry_management
+    - regional_failover
+    - fault_tolerance
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-005-01
+    - EV-F-005-02
+    - EV-F-005-03
+    inventory_evidence_refs:
+    - EV-B-038
+    - EV-B-023
+    - EV-B-028
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/service/ChannelConfigService.java
+    - source/src/main/java/com/safeway/ocrr/service/PolicyConfigService.java
+    - source/src/main/java/com/safeway/ocrr/utils/QualificationUtils.java
+  - finding_id: F-006
+    title: R2DBC pool keeps stale connections eligible after failover because it performs no remote validation
+    primary_control: SQL-010
+    related_controls:
+    - SQL-005
+    - SQL-019
+    standard: azure-sql
+    severity: critical
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - regional_failover
+    - recovery
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-006-01
+    - EV-F-006-02
+    inventory_evidence_refs:
+    - EV-H-014
+    - EV-H-015
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/config/R2dbcConfig.java
+  - finding_id: F-007
+    title: Config Server bootstrap defaults to a dev westus host and has no fail-fast or retry configuration
+    primary_control: APP-CONF-011
+    related_controls:
+    - APP-AA-002
+    - APP-AA-013
+    standard: springboot-aks-active-active-master
+    severity: critical
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - availability
+    - recovery
+    - regional_failover
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-007-01
+    - EV-F-007-02
+    - EV-F-007-03
+    inventory_evidence_refs:
+    - EV-A-035
+    - EV-A-042
+    - EV-A-025
+    repository_paths:
+    - source/pom.xml
+    - source/src/main/java/com/safeway/ocrr/config/R2dbcConfig.java
+    - source/src/main/resources/bootstrap.yml
+  - finding_id: F-008
+    title: Database failure, deadline, health and shutdown behavior is not tested
+    primary_control: APP-AA-018
+    related_controls:
+    - SQL-008
+    - SQL-014
+    - SQL-016
+    - SQL-020
+    - AKS-ISTIO-018
+    - APP-SUPPLY-001
+    standard: springboot-aks-active-active-master
+    severity: critical
+    finding_status: verified
+    classification: resiliency
+    resiliency_domains:
+    - fault_tolerance
+    - recovery
+    - regional_failover
+    - traffic_eligibility
+    non_resiliency_category: not_applicable
+    evidence_ids:
+    - EV-F-008-01
+    - EV-F-008-02
+    - EV-F-008-03
+    - EV-F-008-04
+    inventory_evidence_refs:
+    - EV-B-068
+    - EV-B-065
+    - EV-B-063
+    - EV-B-061
+    repository_paths:
+    - source/src/test/java/com/safeway/ocrr/controller/CustomerCohortControllerTest.java
+    - source/src/test/java/com/safeway/ocrr/service/CustomerCohortServiceTest.java
+    - source/src/test/java/com/safeway/ocrr/service/RefundQualificationServiceTest.java
+    - source/src/test/java/com/safeway/ocrr/utils/QualificationUtilsTest.java
+  - finding_id: F-009
+    title: Configuration caches never expire and their size is hard-coded
+    primary_control: APP-CACHE-006
+    related_controls:
+    - APP-CACHE-001
+    - APP-CACHE-002
+    standard: springboot-aks-active-active-master
+    severity: high
+    finding_status: verified
+    classification: non_resiliency
+    resiliency_domains: []
+    non_resiliency_category: correctness
+    evidence_ids:
+    - EV-F-009-01
+    - EV-F-009-02
+    - EV-F-009-03
+    inventory_evidence_refs:
+    - EV-B-009
+    - EV-B-014
+    - EV-B-023
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/config/CacheConfig.java
+    - source/src/main/java/com/safeway/ocrr/controller/CacheController.java
+    - source/src/main/java/com/safeway/ocrr/service/ChannelConfigService.java
+  - finding_id: F-010
+    title: Cache-aside loads do not coalesce concurrent misses
+    primary_control: APP-CACHE-004
+    related_controls: []
+    standard: springboot-aks-active-active-master
+    severity: high
+    finding_status: verified
+    classification: non_resiliency
+    resiliency_domains: []
+    non_resiliency_category: performance
+    evidence_ids:
+    - EV-F-010-01
+    - EV-F-010-02
+    inventory_evidence_refs:
+    - EV-B-023
+    - EV-B-028
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/service/ChannelConfigService.java
+    - source/src/main/java/com/safeway/ocrr/service/PolicyConfigService.java
+  - finding_id: F-011
+    title: Database credentials are committed in the local-profile configuration file
+    primary_control: AKS-ISTIO-016
+    related_controls: []
+    standard: aks-istio
+    severity: critical
+    finding_status: verified
+    classification: non_resiliency
+    resiliency_domains: []
+    non_resiliency_category: security
+    evidence_ids:
+    - EV-F-011-01
+    inventory_evidence_refs:
+    - EV-A-039
+    repository_paths:
+    - source/src/main/resources/application-local.yml
+  - finding_id: F-012
+    title: Logs and telemetry carry no region or instance identity
+    primary_control: APP-AA-015
+    related_controls:
+    - AKS-ISTIO-013
+    standard: springboot-aks-active-active-master
+    severity: medium
+    finding_status: verified
+    classification: non_resiliency
+    resiliency_domains: []
+    non_resiliency_category: other
+    evidence_ids:
+    - EV-F-012-01
+    - EV-F-012-02
+    inventory_evidence_refs:
+    - EV-H-010
+    - EV-B-025
+    repository_paths:
+    - source/src/main/java/com/safeway/ocrr/service/CustomerCohortService.java
+    - source/src/main/resources/application.yml
+resiliency_qualification:
+  qualification_policy_id: RESILIENCY-FINDING-QUALIFICATION
+  qualification_policy_version: 1.1.0
+  counts_by_class:
+    resiliency: 7
+    non_resiliency: 5
+  counts_by_class_and_priority: not_applicable_priority_assigned_in_step_3a
+scenario_summary:
+  kafka_scenario: not_applicable
+  kafka_policy_version: 3.4.0
+  cosmos_mongodb_variant_resolution: not_applicable
+  atlas_kafka_scenario: not_applicable
+  dse_kafka_scenario: not_applicable
+  azure_sql_operating_model:
+    source: active_standby
+    target: active_standby
+    contract_version: 1.1.0
+    context_lines: 139-148
+  azure_sql_connectivity_target: failover_group_listener
+  architecture_conflict_detected: false
+  deployment_target: active_standby single_active westus2 primary, westus disaster recovery
+  recalculated: false
+evidence_summary:
+  applicable_findings: 12
+  findings_with_exact_excerpts: 12
+  findings_with_evidence_not_available: 0
+  findings_with_not_applicable_excerpts: 0
+  invented_excerpts: 0
+  evidence_items: 36
+  redacted_excerpts:
+  - EV-F-011-01
+  snapshot:
+    type: workspace_snapshot
+    identifier: sha256:42fd5b672ecf2e7eff4608905ada68c3451facbed8bdfd0d09c01e8022b8c496
+  line_range_status: exact for all items (advisory locator)
+  excerpt_encoding: YAML double-quoted scalar preserving CRLF
+health_probe_coverage:
+  listed: 52
+  evaluated: 38
+  traceability_only_not_loaded: 14
+  evaluated_by_status:
+    compliant: 1
+    non_compliant: 9
+    not_assessed: 18
+    not_applicable: 10
+    accepted_risk: 0
+  health_findings:
+  - F-001
+  - F-006
+  - F-007
+  - F-008
+  - F-012
+  external_evidence_gaps:
+  - EG-002
+  - EG-003
+  - EG-004
+  - EG-007
+  - EG-008
+  - EG-009
+  - EG-010
+  - EG-012
+  - EG-013
+external_configuration_resolution:
+  source_id: CFG-SRC-001
+  policy_id: EXTERNAL-CONFIG-RESOLUTION
+  policy_version: 1.1.0
+  activation_mode: detected_config_client
+  authority_basis: unresolved
+  declaration_owner: not_applicable
+  declaration_reference: not_applicable
+  config_client_detected: true
+  client_match_status: client_unconfirmed
+  application_name: ocrr-refund-qualification
+  profiles:
+  - prod
+  label: not_provided
+  local_equivalent_status: none
+  authority: unresolved
+  root_path: not_applicable
+  files_in_precedence_order: []
+  provenance_origin: not_available
+  provenance_source_revision: not_available
+  declared_fingerprint: not_available
+  computed_fingerprint: not_available
+  fingerprint_handling: not_available
+  fingerprint_validation: not_assessed
+  file_fingerprints: []
+  binding_observation_refs:
+  - EV-A-025
+  - EV-A-026
+  - EV-A-035
+  validation_errors:
+  - code: none
+    field: local_equivalent.status
+  key_counts_by_provenance:
+    repo_owned: 10
+    config_server_local_equivalent: 0
+    unresolved: 10
+  conflicts: []
+  external_config_owned_change_ids: []
+  server_delivered_keys_not_assessed:
+  - db.url
+  - db.username
+  - db.password
+  recalculated: false
+shared_service_assessment_scope:
+- service_key: aks-istio
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: architecture_declared_capability_integration_unconfirmed
+  conflicts: []
+- service_key: apim
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: appgateway-glb
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: azure-functions
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: azure-managed-redis
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: azure-sql
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Repository-owned R2DBC Azure SQL integration is the authoritative state for refund qualification decisions and is assessed against the active-standby target.
+  scope_owner: application_architecture
+  production_use_status: confirmed_production_use
+  conflicts: []
+- service_key: confluent-kafka
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: cosmosdb
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: dse-cassandra
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: eventhubs
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: keyvault
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: mongodb
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: postgresql
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+- service_key: storage-blob
+  assessment_scope: in_scope
+  scope_source: approved_application_context_service_entry
+  rationale: Included in the application code-level resiliency assessment when production use is confirmed.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts: []
+key_decisions:
+- 'Only Step 1 standards were loaded: master, azure-sql (full), jvm-runtime (full), aks-istio (repository_verifiable_controls_only), plus the PCF exclusion.'
+- azure-sql SQL-017 to SQL-020 were evaluated from the standard body because the approved target connectivity is failover_group_listener.
+- Server-delivered db.url, db.username, db.password, management.*, server.shutdown and spring.lifecycle.* keys stay not_assessed (CFG-SRC-001 provenance unresolved); no mirror was supplied.
+- 'CSF-001 is approved-context provenance only: it sets applicability for SQL-001, SQL-017 and SQL-019 and is recorded as evidence gap EG-005; it produced no finding.'
+- 'application-local.yml is repository evidence scoped to profile local: committed credentials are F-011; the dev host and trustServerCertificate=true are observation OBS-004.'
+- Readiness gating on Azure SQL under a shared failover-group listener is routed to architecture governance (AF-001) instead of a finding.
+- 'Health emphasis: all 38 Step 1 health controls evaluated; 14 traceability-only controls from unloaded standards stay not_applicable.'
+- No remediation priority was assigned; Step 3A governs priority.
+unresolved_items:
+- id: EG-001
+  ref: UNC-002
+  subject: Server-delivered db.url, db.username and db.password for non-local profiles
+  affects:
+  - SQL-001
+  - SQL-017
+  - SQL-019
+  - APP-AA-003
+- id: EG-002
+  ref: UNC-002
+  subject: Server-delivered management.* keys (web exposure, health groups, probes, show-details, health indicator enablement)
+  affects:
+  - APP-AA-007
+  - APP-AA-008
+  - APP-HTTP-005
+  - APP-ACT-001
+  - APP-ACT-002
+  - APP-ACT-003
+  - APP-HEALTH-001
+  - SQL-006
+  - AKS-ISTIO-001
+  - AKS-ISTIO-003
+  - APP-CONF-010
+  - APP-LOG-002
+  - JVM-020
+  - APP-OBS-001
+- id: EG-003
+  ref: UNC-002
+  subject: Server-delivered server.shutdown and spring.lifecycle.timeout-per-shutdown-phase
+  affects:
+  - APP-AA-017
+  - JVM-016
+  - AKS-ISTIO-012
+- id: EG-004
+  ref: UNC-005
+  subject: Kubernetes liveness, readiness and startup probe definitions, termination grace period and preStop
+  affects:
+  - APP-AA-008
+  - JVM-014
+  - JVM-016
+  - JVM-021
+  - AKS-ISTIO-001
+  - AKS-ISTIO-012
+- id: EG-005
+  ref: CSF-001
+  subject: Customer-stated production db.url targets server-specific hosts with trustServerCertificate=true
+  affects:
+  - SQL-001
+  - SQL-017
+  - SQL-019
+- id: EG-006
+  ref: UNC-012
+  subject: Azure SQL failover group deployment, listener DNS name, database membership and failover policy
+  affects:
+  - SQL-017
+  - SQL-019
+- id: EG-007
+  ref: UNC-001
+  subject: ocrr-common-core rc-1.1-20261012-12 contents
+  affects:
+  - APP-API-001
+  - APP-ACT-002
+  - APP-OBS-001
+  - APP-LOG-001
+- id: EG-008
+  ref: disabled_domain_artifacts
+  subject: JVM options, container entrypoint and base image
+  affects:
+  - JVM-002
+  - JVM-003
+  - JVM-005
+  - JVM-006
+  - JVM-007
+  - JVM-008
+  - JVM-009
+  - JVM-015
+  - APP-SUPPLY-002
+- id: EG-009
+  ref: UNC-007
+  subject: Inbound ingress path and caller timeout budgets
+  affects:
+  - JVM-021
+  - APP-API-001
+- id: EG-010
+  ref: UNC-008
+  subject: Istio service mesh use
+  affects:
+  - AKS-ISTIO-007
+  - AKS-ISTIO-008
+  - AKS-ISTIO-009
+  - AKS-ISTIO-011
+- id: EG-011
+  ref: UNC-006
+  subject: Resolved Spring Boot and Spring Cloud artifact versions
+  affects:
+  - APP-CONF-011
+  - SQL-014
+- id: EG-012
+  ref: UNC-004
+  subject: Effective server.port and APP_CONTEXT_PATH
+  affects:
+  - AKS-ISTIO-001
+- id: EG-013
+  ref: UNC-010
+  subject: ConnectionPool close at context shutdown and effective background eviction
+  affects:
+  - JVM-018
+  - SQL-010
+- id: EG-014
+  ref: not_applicable
+  subject: Data classification of identifiers written to logs
+  affects:
+  - APP-LOG-001
+- id: AF-001
+  ref: architecture_governance
+  subject: Readiness gating on Azure SQL under a shared failover-group listener
+  affects:
+  - APP-AA-007
+  - SQL-006
+  - SQL-015
+  - APP-HTTP-005
+  - AKS-ISTIO-003
+  route_to: architecture_governance_review
+- id: AF-002
+  ref: evidence_required
+  subject: Production db.url endpoint and TLS options
+  affects:
+  - SQL-001
+  - SQL-017
+  - SQL-019
+  route_to: customer_evidence_handoff
+- id: AF-003
+  ref: product_decision
+  subject: Acceptability of eligibility decisions computed from the default cohort during a database failure
+  affects:
+  - APP-REACT-003
+  - APP-CORRECT-002
+  - APP-FALLBACK-001
+  route_to: application_owner
+- id: AF-004
+  ref: evidence_required
+  subject: External probe definitions and termination budget
+  affects:
+  - APP-AA-008
+  - JVM-016
+  - JVM-021
+  - AKS-ISTIO-001
+  - AKS-ISTIO-012
+  route_to: platform_owner
+- id: AF-005
+  ref: evidence_required
+  subject: ocrr-common-core artifact
+  affects:
+  - APP-API-001
+  - APP-OBS-001
+  - APP-ACT-002
+  route_to: customer_evidence_handoff
+inventory_exceptions: []
+handoff_exceptions: []
+registry_gaps:
+- spring-cloud-config-server
+architecture_conflicts: 0
+next_phase:
+  phase: remediation_planning
+  agent: Task Planner
+  command: /03a-plan runDate=2026-11-19 taskSlug=ocrr-refund-qualification planSlug=<plan-slug>
+  required_authoritative_inputs:
+  - .copilot-tracking/reviews/2026-11-19/ocrr-refund-qualification-research-review.md
+  - .copilot-tracking/research/2026-11-19/ocrr-refund-qualification-research.md
+  handoff_summary_path: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+handoff_validation:
+  status: passed
+  checks:
+  - id: handoff_file_exists
+    result: passed
+  - id: schema_identity_matches
+    result: passed
+  - id: source_artifacts_identified
+    result: passed
+  - id: counts_reconcile
+    result: passed
+  - id: stable_ids_preserved
+    result: passed
+  - id: unresolved_items_preserved
+    result: passed
+  - id: no_new_findings_or_decisions
+    result: passed
+  - id: next_phase_inputs_identified
+    result: passed
+  - id: required_sections_present
+    result: passed
+  - id: ecr_fields_preserved
+    result: passed
+  - id: no_credential_values
+    result: passed
