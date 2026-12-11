@@ -39,6 +39,7 @@ Do not duplicate assessment, priority, classification, report, or closure rules 
 * A named step: resolve that step only, validate its prerequisites, and confirm any overwrite.
 
 The orchestrator chains Steps 1 through 3B, stops for approval, then chains Steps 4 and 5 after approval.
+Step 3C runs only when a Human SME final report exists and is not yet applied; it is never part of the automatic 1-3B chain.
 Manual execution uses a fresh chat for each step.
 
 ## Step map
@@ -51,6 +52,7 @@ Read the bound agent and argument contract from the wrapper rather than maintain
 | 2      | `.github/prompts/02-findings.prompt.md`        | `prompts/02-generate-findings-from-hve-research.prompt.md`                               |
 | 3A     | `.github/prompts/03a-plan.prompt.md`           | `prompts/03A-create-authoritative-remediation-plan.prompt.md`                            |
 | 3B     | `.github/prompts/03b-report.prompt.md`         | `prompts/03B-create-code-level-resiliency-assessment-report-schema-governed.prompt.md`   |
+| 3C     | `.github/prompts/03c-amendplan.prompt.md`      | `prompts/03C-amend-remediation-plan.prompt.md`                                           |
 | 4      | `.github/prompts/04-implement.prompt.md`       | `prompts/04-implement-approved-remediation-complete-priority-aware.prompt.md`            |
 | 5      | `.github/prompts/05-review.prompt.md`          | `prompts/05-review-implemented-remediation-complete-priority-aware.prompt.md`            |
 
@@ -72,8 +74,9 @@ For a resumed run:
 3. Recover values from that run's authoritative artifacts and declared paths. Ask for values that cannot be recovered uniquely. Do not apply today's date or new-run slug defaults to an existing run.
 4. Keep an explicitly supplied implementation artifact tied to its own run and plan. Never choose an implementation record by newest timestamp alone.
 
-For Step 3B, derive `reportDate` from the resolved `runDate` as `MM-DD-YYYY`.
+For Steps 3B and 3C, derive `reportDate` from the resolved `runDate` as `MM-DD-YYYY`.
 Derive `microserviceSlug` by lowercasing `taskSlug` and removing a trailing `-inventory` suffix.
+The Human SME final report is the generated report path with `-final` inserted before `.md`.
 These derived names never establish run identity.
 Handoff paths are not run-scoped and cannot establish run identity either.
 
@@ -108,10 +111,12 @@ An absent next output is eligible only when its actual required prerequisites ar
 | Step 1 inventory is absent and no downstream artifact exists                       | Resolve Step 1                             |
 | Step 1 is complete; Step 2 findings are absent                                     | Resolve Step 2                             |
 | Step 2 is complete; Step 3A plan is absent                                         | Resolve Step 3A                            |
+| Step 3A is complete; a `-final` report exists whose SHA256 is not the plan's `plan_amendment.source_artifacts.final_report_sha256` | Resolve Step 3C            |
 | Step 3A is complete; Step 3B report is absent; no implementation request was made  | Resolve Step 3B                            |
 | Step 3A and Step 3B are complete; no implementation request was made               | Report assessment complete; await approval |
 
 Do not start Step 4 merely because a plan or report exists.
+Do not resolve Step 4 while an unapplied `-final` report exists; resolve Step 3C first and report why.
 Explicit user-supplied implementation selectors can establish an implementation request, but must still satisfy the approval gate.
 For status or next-step requests, describe the selected action without executing it or requesting approval to execute it.
 If no row applies, report the unresolved state and required input rather than guessing.

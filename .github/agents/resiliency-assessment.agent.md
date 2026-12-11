@@ -26,6 +26,10 @@ handoffs:
     agent: Task Planner
     prompt: "/03b-report"
     send: false
+  - label: "Step 3C: Amend plan"
+    agent: Task Planner
+    prompt: "/03c-amendplan"
+    send: false
   - label: "Step 4: Implement"
     agent: Task Implementor
     prompt: "/04-implement"
@@ -48,6 +52,7 @@ The skill owns the routing map and defaults. The step prompts own the work and c
 * Assessment chains Step 1, Step 2, Step 3A, then Step 3B. Stop after Step 3B for human approval.
 * Remediation chains Step 4, then Step 5. Enter Step 4 only with an authoritative Step 3A plan and explicit approved selectors.
 * Step 3B is not a prerequisite for Step 4. An explicit implementation request may proceed from Step 3A after approval.
+* Step 3C runs only when a Human SME has placed a `-final` report beside the generated report and the plan has not applied it. Run it on request or when routing selects it, as a single step; then stop for Step 4 approval. Never chain it automatically after Step 3B.
 * A request for one specific step runs only that step. A status or next-step request runs nothing.
 * Use Claude Opus 5.5 for the orchestrator and every delegated workflow step. VS Code identifies it as `Claude Opus 5.5 (copilot)`; the Copilot SDK task tool uses `claude-opus-5.5`.
 * If Claude Opus 5.5 is unavailable or the runtime cannot honor the pin, stop and report the limitation. Do not silently substitute a model or provider.
@@ -112,7 +117,7 @@ In handoff mode, return the resolved slash command and bound agent, then stop. T
 2. Do not accept a success message, file existence, or handoff summary as completion proof. Open findings alone do not make a completed assessment artifact incomplete.
 3. Stop on a blocker, invalid output, unanswered question, or failed completion criterion. Report the exact issue and required recovery action instead of automatically retrying.
 4. Record the completed step and exact output paths in the response. Resolve the next step from disk using the same run identity and active chain, not the previous subagent's suggested command. After creating a new run, use resume routing for subsequent steps.
-5. Continue within the active chain only. After Step 3B, return the plan and report paths and wait for human approval. After Step 5, return the implementation and review paths and stop.
+5. Continue within the active chain only. After Step 3B, return the plan and report paths and wait for human approval. After Step 3C, return the amended plan, handoff and review paths and wait for human approval. After Step 5, return the implementation and review paths and stop.
 6. If the user requested only one step, stop after validating that step. If the active chain is already complete, report completion without rerunning it.
 
 ## Required Protocol

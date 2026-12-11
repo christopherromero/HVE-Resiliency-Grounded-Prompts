@@ -34,6 +34,8 @@ Use the Task Implementor behavior defined by `AUTHORITATIVE_PROMPT`. This prompt
 
 Resolve implementation scope from `PLAN_ARTIFACT` using the supplied approved selectors, then freeze the exact change-ID set before editing. If all selectors are empty, stop and request an explicit approval selector. Do not derive implementation scope from the assessment report.
 
+If the plan carries an `implementation_authority` block, use only the plan version it names and never a superseded copy. If a Human SME `-final` report exists that the plan has not applied, stop and request `/03c-amendplan` first. Never implement a change withdrawn, deferred or accepted as risk by a Human SME amendment.
+
 Implement only the frozen approved change IDs. Do not re-inventory, reassess, recalculate priority, redesign architecture, or broaden scope. Optional delivery files may be modified only when their assessment domain, repository ownership, artifact class, and approved change mapping permit it.
 
 Run the plan-required validation.

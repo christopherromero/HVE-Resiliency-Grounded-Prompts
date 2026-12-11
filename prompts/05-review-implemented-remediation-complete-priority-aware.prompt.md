@@ -60,12 +60,14 @@ Before reviewing code:
 2. Validate that `scope_frozen: true`.
 3. Validate that `resolved_change_ids` is present and non-empty.
 4. Validate that every resolved change ID exists in the Step 3 plan.
-5. Compare the Step 4 plan path and policy version with Step 3.
+5. Compare the Step 4 plan path, plan version and policy version with Step 3. When the plan carries an `implementation_authority` block, Step 4 must have used its `authoritative_plan_version`; a mismatch is a scope violation.
 6. Compare `scope_fingerprint` when present.
 7. Set the review scope to the Step 4 `resolved_change_ids`.
 8. Treat any supplied selectors as audit inputs only.
 9. Confirm that the supplied selectors, when present, would not indicate a broader or different approval request than the Step 4 record.
 10. Freeze the Step 5 review scope.
+
+Findings withdrawn, deferred or accepted as risk by a Human SME amendment (Step 3C) are outside the review scope. Report them as `not_implemented_by_human_sme_decision` with their amendment IDs; do not treat them as open defects or close them. A resolved change that is inactive in the amended plan is a scope violation.
 
 If the implementation artifact lacks a valid implementation scope, use the same fallback selector precedence as Step 4:
 

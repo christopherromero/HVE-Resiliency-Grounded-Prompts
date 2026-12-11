@@ -1,0 +1,42 @@
+6: # Authoritative Remediation Plan: meitem-golden-rec-stats (Step 3A)
+17: ## 1. Planning Metadata
+1915: ## 2. Executive Remediation Strategy
+1960: ### Health and Probe Coverage
+6081: ### Atlas Global Cluster and Kafka Joint Failure Coverage
+6601: ### Architecture Conflict Handling
+6667: ## 3. Finding-to-Change Mapping
+7042: ## 4. Detailed Change Specifications
+7044: ### CHANGE-AA-001: Make readiness reflect whether the golden record database (including the session store) can be reached through driver server selection, with 
+8495: ### CHANGE-AA-002: Make the graceful shutdown settings explicit with today's framework defaults, give long request work a shutdown signal tied to the configured
+10336: ### CHANGE-AA-003: Make consumer failure, staleness and recovery of the statistics listeners observable through metrics and logs without touching readiness, liv
+12391: ### CHANGE-AA-004: Give every outbound RestClient explicit, deployment-configured connect and read timeouts, stop holding a lock across the token request, and, 
+15729: ### CHANGE-AA-005: Give both MongoDB clients configurable connect, socket-read and server-selection timeouts through one client-settings seam, keep every driver
+17000: ### CHANGE-AA-006: Introduce a technology-neutral admission contract with a semaphore implementation and per-kind-of-work limits as deployment values, apply it 
+19538: ### CHANGE-AA-007: Give each kind of blocking request work its own named, sized pool with an explicit queue and overflow policy, remove the nested scan/lookup e
+22204: ### CHANGE-AA-008: Make MongoDB durability and consistency explicit for the golden record client: majority writes with an optional bounded write timeout, majori
+24096: ### CHANGE-AA-009: Give the application a region identity from a deployment value and carry owningRegion on record-scoped documents: set once by the accepting r
+27173: ### CHANGE-AA-010: Make every edit whose audit row is missing detectable and reconcilable now, and offer an opt-in, approval-gated transaction that commits a go
+29771: ### CHANGE-AA-011: Make every ambiguous remote outcome traceable to one operation id now, and provide approval-gated operation identity for creates, audit rows,
+33146: ### CHANGE-AA-012: Make the statistics state replay-safe and the listener lifecycle bounded: count each record once per partition and offset across consumer res
+35906: ### CHANGE-AA-013: Bind the statistics listeners and the image-change endpoints to the origin topics named by one deployment setting that can hold both origin t
+36821: ### CHANGE-AA-014: Make failed and partial health-claims comparisons visible: record failed classifications, failed lookups and failed comparisons through the s
+37764: ### CHANGE-AA-015: Let the attribute mapping recover after a failed or empty startup load without a restart, and expose its status without changing readiness.
+38983: ### CHANGE-AA-016: Bound the staleness of the pod-local response caches: never keep non-2xx responses, evict on this application's writes, coalesce concurrent m
+41299: ### CHANGE-AA-017: Bound the heap used by large reads and long-lived in-memory collections: read the unique-attributes documents through a cursor, drop expired 
+43044: ### CHANGE-AA-018: Add region identity and a request correlation id to logs, a region tag to metrics, and MongoDB command and pool metrics to both MongoDB clien
+44960: ### CHANGE-AA-019: Remove built-in host defaults for the remote GoldenRecord service and the SMTP relay, and fail startup when the publish base URL is missing o
+45582: ### CHANGE-AA-020: Give the service an executable proof of its failure and recovery behavior: clean up the test build, restore coverage, add a shared harness, a
+48413: ### CHANGE-AA-021: Detect or prevent lost updates and duplicate accounts on the four evidenced write paths with prior-value conditions, an atomic select-and-upd
+49886: ### CHANGE-AA-022: Remove the committed credential values of the cited files (local example configuration, test-user script, the MongoDB block of the test resou
+50961: ### CHANGE-AA-023: Require the existing session authentication for state-changing API calls and for actuator endpoints other than health and info, while keeping
+51617: ### CHANGE-AA-024: Keep the password hash and e-mail address out of the persisted HTTP session while every existing reader of the session user keeps working, in
+52480: ### CHANGE-AA-025: Make the configuration say what the application does: only bound keys, today's effective health behavior made explicit, validated required se
+54648: ### CHANGE-AA-026: Make the build deterministic: remove unused dynamic and duplicate dependencies, follow the Spring Boot dependency management for Spring Secur
+55557: ## 5. Illustrative Code Proposals
+55873: ## 6. Proposed Test Changes
+55990: ## 7. Engineering Backlog
+56021: ## 8. Implementation Waves
+56335: ## 9. Validation Strategy
+56638: ## 10. Risks, Assumptions, and Open Questions
+58137: ## 11. Step 3B Report Handoff Contract
+58165: ## 12. Step 4 Task Implementor Handoff Contract

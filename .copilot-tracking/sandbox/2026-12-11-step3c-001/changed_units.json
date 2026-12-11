@@ -1,0 +1,202 @@
+{
+ "CHANGE-AA-001": {
+  "orig_display": "P0-001",
+  "final_display": "P0-001",
+  "field_changes": {
+   "Recommended Fix": {
+    "orig": "Add a `goldenRecordDatabase` readiness contributor that pings the golden record database on its own small client with deployment-valued server-selection, connect, and read timeouts; declare readiness as `readinessState` plus that contributor and liveness as `livenessState` only.",
+    "final": "Use only Spring Boot's built-in health support: enable the liveness and readiness groups through `management.endpoint.health.probes.enabled`, keep the built-in MongoDB and DataSource contributors on with `management.health.mongo.enabled` and `management.health.db.enabled`, declare liveness as `livenessState` and readiness as `readinessState`, `mongo` and `db`, and turn off group-membership validation so `db` can be named while Db2 is disabled."
+   },
+   "What does this solve": {
+    "orig": "Pods that cannot reach a golden record database server stop receiving traffic and receive it again when the database returns, while liveness never restarts pods because of a database outage.",
+    "final": "Pods that cannot reach either MongoDB database, or the SIMS Db2 database where it is enabled, stop receiving traffic and receive it again when the database returns, while liveness never restarts pods because of a database outage. Only Spring Boot's own health contributors and health groups are used."
+   },
+   "Notes": {
+    "orig": "If the check timeout exceeds the deployed readiness probe timeout, the kubelet counts every slow check as a failure, so derive the probe timeout from the check bounds. A database outage across a whole region makes every pod there unready, so regional routing must then shift traffic to the other region. Undo by blanking the `goldenrecord.health.mongo` values, which makes the check report UNKNOWN and readiness behave as today.",
+    "final": "The MongoDB check runs through the business templates, so it inherits their client bounds: up to the 30-second server selection wait, and no socket read limit until [P2-002](#p2-002-mongodb-operations-have-no-socket-read-operation-or-query-time-limit-and-configuration-cannot-add-one) adds one. A slow check holds the health request for that long. Readiness drops when either MongoDB database, or an enabled Db2, is unreachable, including during an Atlas election that outlasts server selection. Db2 serves only the division expansion views, so set `management.health.db.enabled: false` in any environment where a Db2 outage should not remove pods from traffic. The `db` check runs on `DriverManagerDataSource`, which has no pool, so every check opens a new Db2 connection. Turning off group-membership validation also stops startup from catching a misspelled group member, so keep the include lists exactly as shown. A database outage across a whole region makes every pod there unready, so regional routing must then shift traffic to the other region. Undo by restoring `include: readinessState` for the readiness group."
+   }
+  },
+  "unit_count": [
+   5,
+   1
+  ],
+  "changed_units": [
+   {
+    "target_id": "COUNT-DIFF",
+    "final_units": [
+     {
+      "heading": "`src/main/resources/application.yml`:107-111.",
+      "lang": "yaml",
+      "code": "# Merge into the existing management: mapping; do not add a second top-level key.\n# Replaces the management.health block at lines 107-111. The configuration cleanup (P2-011) sets\n# management.endpoint.health.probes.enabled to the same value; keep one copy of the key.\nmanagement:\n  endpoint:\n    health:\n      probes:\n        enabled: true\n      # The db contributor exists only when simsdb2.enabled is true. Without this, a readiness group that\n      # names db fails startup in every environment where Db2 is off.\n      validate-group-membership: false\n      group:\n        liveness:\n          include: livenessState\n        readiness:\n          include: readinessState,mongo,db\n  health:\n    diskspace:\n      enabled: false\n    mongo:\n      enabled: true\n    db:\n      enabled: true",
+      "narrative": "Enables the liveness and readiness health groups through the bound `management.endpoint.health.probes.enabled` key in place of the deprecated `management.health.probes.enabled` alias. Readiness is built only from health contributors that Spring Boot already registers:\n\n- `mongo`: Spring Boot registers its MongoDB health contributor because the application defines `MongoTemplate` beans. Excluding `MongoAutoConfiguration` and `MongoDataAutoConfiguration` does not prevent this, because the contributor depends on the template beans, not on those auto-configurations. With two templates the contributor is a composite of `meitemGoldenrecordMongoTemplate` and `meitemDevMongoTemplate`, and each runs the `hello` command through its own template. Readiness therefore covers the golden record database, which also holds the HTTP sessions and user profiles, and the MEITEM source database.\n- `db`: Spring Boot registers its DataSource health contributor only when the `simsDb2DataSource` bean exists, that is, when `simsdb2.enabled` is true. The contributor validates a Db2 connection on each check. Where Db2 is off, the readiness group has no `db` member and behaves as `readinessState` plus `mongo`.\n- Liveness keeps only `livenessState`, so no database outage restarts a pod. Mail, Kafka and outbound HTTP stay out of both groups. The aggregate `/management/health` endpoint keeps reporting every contributor, as it does today.\n\n`management.health.mongo.enabled` and `management.health.db.enabled` are already true by default. Stating them makes the readiness dependency explicit and gives each environment one property to remove a database from readiness without a code change. No Java code, custom health indicator or additional MongoDB client is added."
+     }
+    ]
+   }
+  ]
+ },
+ "CHANGE-AA-002": {
+  "orig_display": "P1-005",
+  "final_display": "P1-002",
+  "field_changes": {},
+  "unit_count": [
+   7,
+   7
+  ],
+  "changed_units": [
+   {
+    "target_id": "TGT-002-03",
+    "orig": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/service/HealthClaimsComparisonService.java`:77-86.",
+     "lang": "java",
+     "code": "import com.albertsons.meitem.goldenrecord.lifecycle.ShutdownSignal;\n\n    @Autowired(required = false)\n    private ShutdownSignal shutdownSignal = ShutdownSignal.never();\n\n    // countDifferences: both waits also end once the graceful drain phase is over.\n        CompletableFuture<Map<String, Object>> existing = inflight.get(cacheKey);\n        if (existing != null) {\n            try { return shutdownSignal.awaitWithinDrain(existing, 30, TimeUnit.MINUTES); }\n            catch (Exception e) { logger.warn(\"Coalesced wait failed: {}\", e.getMessage()); }\n        }\n        CompletableFuture<Map<String, Object>> myFuture = CompletableFuture.supplyAsync(() ->\n                computeUncached(upc, groupCode, hasLiData, source, cacheKey), workExecutors.healthClaimsScan());\n        inflight.put(cacheKey, myFuture);\n        try {\n            return shutdownSignal.awaitWithinDrain(myFuture, 30, TimeUnit.MINUTES);\n        } catch (Exception e) {\n            logger.error(\"Diff count failed for key={}: {}\", cacheKey, e.getMessage(), e);\n            Map<String, Object> err = new LinkedHashMap<>();\n            err.put(\"error\", e.getMessage());\n            return err;\n        } finally {\n            inflight.remove(cacheKey, myFuture);\n        }\n\n    // computeUncached: new first statement, directly before \"long t0 = System.nanoTime();\". A scan submitted after the\n    // drain phase (a request whose coalesced wait ended there falls through to the existing start path) stops before it\n    // reads or publishes anything.\n        shutdownSignal.throwIfDrainDeadlinePassed(\"Health-claims scan\");\n\n    // computeUncached: first statement of the chunk loop. A scan never publishes a final result after the drain\n    // phase, so the cached entry stays \"in progress\" instead of presenting a cut scan as complete.\n        outer:\n        while (total < MAX_UPCS) {\n            shutdownSignal.throwIfDrainDeadlinePassed(\"Health-claims scan\");\n            Map<String, Object> chunk = goldenItemRecordService.getHealthClaimsChunkAfter(\n                    upc, groupCode, hasLiData, source, cursor, CHUNK_SIZE);\n            // The rest of the loop body is unchanged.\n        }\n\n    // triggerScanIfNeeded: no new scan starts while the application shuts down.\n        if (cacheDone) return;\n        if (shutdownSignal.isShuttingDown()) return;",
+     "narrative": "Both 30-minute waits keep their timeout and their error result but also end at the end of the drain period, so the request thread is released when the server stops answering. A scan stops between chunks after the drain period and never publishes the cut scan as a complete result, and the page endpoints start no new scan during shutdown. A request whose coalesced wait ends at the drain deadline still falls through to the existing start path; the scan it submits stops at its first statement without reading or publishing anything, and the request gets the existing error result. Only the marked statements change; the waits, error map and pools are otherwise as before."
+    },
+    "final": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/service/HealthClaimsComparisonService.java`:77-86.",
+     "lang": "java",
+     "code": "import com.albertsons.meitem.goldenrecord.lifecycle.ShutdownSignal;\n\n    @Autowired(required = false)\n    private ShutdownSignal shutdownSignal = ShutdownSignal.never();\n\n    // countDifferences: both waits also end once the graceful drain phase is over.\n        CompletableFuture<Map<String, Object>> existing = inflight.get(cacheKey);\n        if (existing != null) {\n            try { return shutdownSignal.awaitWithinDrain(existing, 30, TimeUnit.MINUTES); }\n            catch (Exception e) { logger.warn(\"Coalesced wait failed: {}\", e.getMessage()); }\n        }\n        CompletableFuture<Map<String, Object>> myFuture = CompletableFuture.supplyAsync(() ->\n                computeUncached(upc, groupCode, hasLiData, source, cacheKey), executor);\n        inflight.put(cacheKey, myFuture);\n        try {\n            return shutdownSignal.awaitWithinDrain(myFuture, 30, TimeUnit.MINUTES);\n        } catch (Exception e) {\n            logger.error(\"Diff count failed for key={}: {}\", cacheKey, e.getMessage(), e);\n            Map<String, Object> err = new LinkedHashMap<>();\n            err.put(\"error\", e.getMessage());\n            return err;\n        } finally {\n            inflight.remove(cacheKey, myFuture);\n        }\n\n    // computeUncached: new first statement, directly before \"long t0 = System.nanoTime();\". A scan submitted after the\n    // drain phase (a request whose coalesced wait ended there falls through to the existing start path) stops before it\n    // reads or publishes anything.\n        shutdownSignal.throwIfDrainDeadlinePassed(\"Health-claims scan\");\n\n    // computeUncached: first statement of the chunk loop. A scan never publishes a final result after the drain\n    // phase, so the cached entry stays \"in progress\" instead of presenting a cut scan as complete.\n        outer:\n        while (total < MAX_UPCS) {\n            shutdownSignal.throwIfDrainDeadlinePassed(\"Health-claims scan\");\n            Map<String, Object> chunk = goldenItemRecordService.getHealthClaimsChunkAfter(\n                    upc, groupCode, hasLiData, source, cursor, CHUNK_SIZE);\n            // The rest of the loop body is unchanged.\n        }\n\n    // triggerScanIfNeeded: no new scan starts while the application shuts down.\n        if (cacheDone) return;\n        if (shutdownSignal.isShuttingDown()) return;",
+     "narrative": "Both 30-minute waits keep their timeout and their error result but also end at the end of the drain period, so the request thread is released when the server stops answering. A scan stops between chunks after the drain period and never publishes the cut scan as a complete result, and the page endpoints start no new scan during shutdown. A request whose coalesced wait ends at the drain deadline still falls through to the existing start path; the scan it submits stops at its first statement without reading or publishing anything, and the request gets the existing error result. Only the marked statements change; the waits, error map and pools are otherwise as before."
+    }
+   }
+  ]
+ },
+ "CHANGE-AA-015": {
+  "orig_display": "P1-011",
+  "final_display": "P1-004",
+  "field_changes": {
+   "Notes": {
+    "orig": "With the retry interval blank, each mapping access after a failed load can start one reload whose caller waits up to the database client timeouts, so set the interval if that load matters. Mapping responses cached while the mapping was missing refresh only on the next uncached mapping use or when the cache lifetime expires. Undo by reverting the mapping service and removing the health component.",
+    "final": "With the retry interval blank, each mapping access after a failed load can start one reload whose caller waits up to the database client timeouts, so set the interval if that load matters. Mapping responses cached while the mapping was missing are cleared only after a reload succeeds, and a reload starts only on the next uncached mapping use. Undo by reverting the mapping service and removing the health component."
+   }
+  },
+  "unit_count": [
+   3,
+   3
+  ],
+  "changed_units": [
+   {
+    "target_id": "TGT-015-03",
+    "orig": {
+     "heading": "`src/main/resources/application.yml`:58-64.",
+     "lang": "yaml",
+     "code": "# Merge into the existing goldenrecord: mapping; do not add a second top-level key.\n# goldenrecord.health is the same block that holds the readiness-check settings; only attribute-mapping is new here.\ngoldenrecord:\n  health:\n    attribute-mapping:\n      # Minimum spacing between reloads after a failed or empty load. Blank: retry a failed load on the next access,\n      # one at a time, and do not retry an empty collection.\n      retry-interval: ${GOLDENRECORD_HEALTH_ATTRIBUTE_MAPPING_RETRY_INTERVAL:}",
+     "narrative": "Declares the optional retry spacing as a deployment value under the existing goldenrecord block. Blank keeps the simplest safe behavior: a failed load is retried on the next access, never more than one reload at a time, and an empty collection is not retried."
+    },
+    "final": {
+     "heading": "`src/main/resources/application.yml`:58-64.",
+     "lang": "yaml",
+     "code": "# Merge into the existing goldenrecord: mapping; do not add a second top-level key.\n# goldenrecord.health is a new block; attribute-mapping is its only entry.\ngoldenrecord:\n  health:\n    attribute-mapping:\n      # Minimum spacing between reloads after a failed or empty load. Blank: retry a failed load on the next access,\n      # one at a time, and do not retry an empty collection.\n      retry-interval: ${GOLDENRECORD_HEALTH_ATTRIBUTE_MAPPING_RETRY_INTERVAL:}",
+     "narrative": "Declares the optional retry spacing as a deployment value under the existing goldenrecord block. Blank keeps the simplest safe behavior: a failed load is retried on the next access, never more than one reload at a time, and an empty collection is not retried."
+    }
+   }
+  ]
+ },
+ "CHANGE-AA-017": {
+  "orig_display": "P1-013",
+  "final_display": "P1-005",
+  "field_changes": {},
+  "unit_count": [
+   9,
+   9
+  ],
+  "changed_units": [
+   {
+    "target_id": "TGT-017-08",
+    "orig": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/service/KafkaMessageCountService.java`:77-92.",
+     "lang": "java",
+     "code": "    // Most seven-day image-change items kept per topic; null (blank setting) keeps every item of the window as today.\n    private Integer items7dMaxEntries;\n\n    @Value(\"${goldenrecord.kafka.items-7d.max-entries:}\")\n    void setItems7dMaxEntries(Integer items7dMaxEntries) {\n        if (items7dMaxEntries != null && items7dMaxEntries < 1) {\n            throw new IllegalStateException(\"goldenrecord.kafka.items-7d.max-entries must be a positive number\");\n        }\n        this.items7dMaxEntries = items7dMaxEntries;\n    }\n\n    // runConsumer and runConsumer7d: one new call directly after the pruneItems7d(...) call of each poll.\n                    trimItems7d(topicName);\n\n    /** Keeps at most the configured number of newest seven-day items; the counts are not affected. */\n    private void trimItems7d(String topicName) {\n        RecordWindow<Map<String, Object>> items = topicItems7d.get(topicName);\n        if (items7dMaxEntries != null && items != null) {\n            items.trimToNewest(items7dMaxEntries);\n        }\n    }",
+     "narrative": "With goldenrecord.kafka.items-7d.max-entries set, each listener keeps at most that many of the newest seven-day items per topic after each poll, so a high-volume week cannot grow the item list without limit. The 24h and 7-day counts are kept in separate windows and stay exact. Blank keeps every item."
+    },
+    "final": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/service/KafkaMessageCountService.java`:77-92.",
+     "lang": "java",
+     "code": "    // Most seven-day image-change items kept per topic; null (blank setting) keeps every item of the window as today.\n    private Integer items7dMaxEntries;\n\n    @Value(\"${goldenrecord.kafka.items-7d.max-entries:}\")\n    void setItems7dMaxEntries(Integer items7dMaxEntries) {\n        if (items7dMaxEntries != null && items7dMaxEntries < 1) {\n            throw new IllegalStateException(\"goldenrecord.kafka.items-7d.max-entries must be a positive number\");\n        }\n        this.items7dMaxEntries = items7dMaxEntries;\n    }\n\n    // runConsumer and runConsumer7d: one new call directly after the pruneItems7d(...) call of each poll.\n                    trimItems7d(topicName);\n\n    /** Keeps at most the configured number of newest seven-day items; the counts are not affected. */\n    private void trimItems7d(String topicName) {\n        ConcurrentLinkedDeque<Map<String, Object>> items = topicItems7d.get(topicName);\n        if (items7dMaxEntries != null && items != null) {\n            while (items.size() > items7dMaxEntries) {\n                items.pollFirst();\n            }\n        }\n    }",
+     "narrative": "With goldenrecord.kafka.items-7d.max-entries set, each listener keeps at most that many of the newest seven-day items per topic after each poll, so a high-volume week cannot grow the item list without limit. The 24h and 7-day counts are kept in separate deques and are not affected. Blank keeps every item."
+    }
+   },
+   {
+    "target_id": "TGT-017-09",
+    "orig": {
+     "heading": "`src/main/resources/application.yml`.",
+     "lang": "yaml",
+     "code": "# Add under the goldenrecord.kafka mapping (next to origin-topics).\ngoldenrecord:\n  kafka:\n    items-7d:\n      # Most seven-day image-change items kept per topic; blank keeps every item of the window as today.\n      max-entries: ${GOLDENRECORD_KAFKA_ITEMS_7D_MAX_ENTRIES:}",
+     "narrative": "Deployment value for the optional item maximum; blank keeps every item of the window."
+    },
+    "final": {
+     "heading": "`src/main/resources/application.yml`.",
+     "lang": "yaml",
+     "code": "# Merge into the existing goldenrecord: mapping; do not add a second top-level key.\ngoldenrecord:\n  kafka:\n    items-7d:\n      # Most seven-day image-change items kept per topic; blank keeps every item of the window as today.\n      max-entries: ${GOLDENRECORD_KAFKA_ITEMS_7D_MAX_ENTRIES:}",
+     "narrative": "Deployment value for the optional item maximum; blank keeps every item of the window."
+    }
+   }
+  ]
+ },
+ "CHANGE-AA-018": {
+  "orig_display": "P2-001",
+  "final_display": "P2-005",
+  "field_changes": {},
+  "unit_count": [
+   9,
+   9
+  ],
+  "changed_units": [
+   {
+    "target_id": "TGT-018-03",
+    "orig": {
+     "heading": "`src/main/resources/application.yml`:8-9.",
+     "lang": "yaml",
+     "code": "# Merge goldenrecord.observability into the existing goldenrecord: mapping, and logging.pattern into an existing logging:\n# mapping if one exists; do not add second top-level keys.\nlogging:\n  pattern:\n    # Adds \" region=<id>\" after the level when goldenrecord.region.id is set; the line is unchanged when it is blank.\n    level: \"%replace(%5p region=${goldenrecord.region.id:}){' region=$', ''}\"\n    # Adds \"correlation=<id> \" on request threads; prints nothing on threads without a correlation id.\n    correlation: \"%replace(correlation=%X{correlationId} ){'^correlation= $', ''}\"\n\ngoldenrecord:\n  observability:\n    correlation:\n      # Optional inbound header whose well-formed value is reused as the correlation id; blank = always generate one.\n      inbound-header: ${GOLDENRECORD_CORRELATION_INBOUND_HEADER:}",
+     "narrative": "Adds region and correlation to the default console log line without replacing Spring Boot's pattern. The level column gains ` region=<id>` only when goldenrecord.region.id is set, and the correlation slot prints `correlation=<id>` only on threads that carry an id, so background threads and deployments without a region print exactly what they print today. The inbound correlation header name is a deployment value and is blank by default."
+    },
+    "final": {
+     "heading": "`src/main/resources/application.yml`:8-9.",
+     "lang": "yaml",
+     "code": "# Merge goldenrecord.region and goldenrecord.observability into the existing goldenrecord: mapping, and logging.pattern into an existing logging:\n# mapping if one exists; do not add second top-level keys.\nlogging:\n  pattern:\n    # Adds \" region=<id>\" after the level when goldenrecord.region.id is set; the line is unchanged when it is blank.\n    level: \"%replace(%5p region=${goldenrecord.region.id:}){' region=$', ''}\"\n    # Adds \"correlation=<id> \" on request threads; prints nothing on threads without a correlation id.\n    correlation: \"%replace(correlation=%X{correlationId} ){'^correlation= $', ''}\"\n\ngoldenrecord:\n  region:\n    # Region this deployment serves, shown in log lines and as the metric region tag; blank = no region shown.\n    id: ${GOLDENRECORD_REGION_ID:}\n  observability:\n    correlation:\n      # Optional inbound header whose well-formed value is reused as the correlation id; blank = always generate one.\n      inbound-header: ${GOLDENRECORD_CORRELATION_INBOUND_HEADER:}",
+     "narrative": "Adds region and correlation to the default console log line without replacing Spring Boot's pattern. The level column gains ` region=<id>` only when goldenrecord.region.id is set, and the correlation slot prints `correlation=<id>` only on threads that carry an id, so background threads and deployments without a region print exactly what they print today. The region and the inbound correlation header name are deployment values and are blank by default."
+    }
+   },
+   {
+    "target_id": "TGT-018-04",
+    "orig": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/telemetry/RegionMetricsConfiguration.java` (new file).",
+     "lang": "java",
+     "code": "package com.albertsons.meitem.goldenrecord.telemetry;\n\nimport com.albertsons.meitem.goldenrecord.region.RegionIdentity;\nimport io.micrometer.core.instrument.MeterRegistry;\nimport org.springframework.boot.actuate.autoconfigure.metrics.MeterRegistryCustomizer;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\n\n/** Tags every meter with the deployment's region when one is configured; adds nothing when the region is unset. */\n@Configuration\npublic class RegionMetricsConfiguration {\n\n    static final String REGION_TAG = \"region\";\n\n    @Bean\n    public MeterRegistryCustomizer<MeterRegistry> regionCommonTag(RegionIdentity regionIdentity) {\n        return registry -> regionIdentity.regionId()\n                .ifPresent(region -> registry.config().commonTags(REGION_TAG, region));\n    }\n}",
+     "narrative": "Adds a 'region' common tag to every meter when the deployment's region is configured. When the region is unset no tag is added, so metric names and tags stay exactly as today; a blank tag value is never registered."
+    },
+    "final": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/telemetry/RegionMetricsConfiguration.java` (new file).",
+     "lang": "java",
+     "code": "package com.albertsons.meitem.goldenrecord.telemetry;\n\nimport io.micrometer.core.instrument.MeterRegistry;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.boot.actuate.autoconfigure.metrics.MeterRegistryCustomizer;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\n\n/** Tags every meter with the deployment's region when one is configured; adds nothing when the region is unset. */\n@Configuration\npublic class RegionMetricsConfiguration {\n\n    static final String REGION_TAG = \"region\";\n\n    @Bean\n    public MeterRegistryCustomizer<MeterRegistry> regionCommonTag(@Value(\"${goldenrecord.region.id:}\") String regionId) {\n        String region = regionId == null ? \"\" : regionId.trim();\n        return registry -> {\n            if (!region.isEmpty()) {\n                registry.config().commonTags(REGION_TAG, region);\n            }\n        };\n    }\n}",
+     "narrative": "Adds a 'region' common tag to every meter when the deployment's region is configured. When the region is unset no tag is added, so metric names and tags stay exactly as today; a blank tag value is never registered."
+    }
+   }
+  ]
+ },
+ "CHANGE-AA-021": {
+  "orig_display": "P2-003",
+  "final_display": "P2-007",
+  "field_changes": {},
+  "unit_count": [
+   6,
+   6
+  ],
+  "changed_units": [
+   {
+    "target_id": "TGT-021-01",
+    "orig": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/service/GoldenItemRecordService.java`:190-221.",
+     "lang": "java",
+     "code": "// GoldenItemRecordService.java: new method used by the full-record replace endpoint.\nimport com.mongodb.client.model.Filters;\nimport org.bson.conversions.Bson;\n\n    // Replaces the stored record only if it is still exactly the document that was read; empty when another writer changed it.\n    public Optional<GoldenItemRecord> replaceIfUnchanged(GoldenItemRecord replacement, GoldenItemRecord expected) {\n        Document expectedDocument = expected.getRawDocument();\n        if (expectedDocument == null) {\n            return Optional.empty();\n        }\n        replacement.setOwningRegion(expected.getOwningRegion());\n        Document replacementDocument = new Document();\n        mongoTemplate.getConverter().write(replacement, replacementDocument);\n        List<Bson> conditions = new ArrayList<>();\n        conditions.add(Filters.eq(\"_id\", expectedDocument.get(\"_id\")));\n        if (expected.getOwningRegion() != null) {\n            // Shard key prefix, so the cluster can route the replace to the owning zone.\n            conditions.add(Filters.eq(RecordOwnership.FIELD, expected.getOwningRegion()));\n        }\n        conditions.add(Filters.expr(new Document(\"$eq\", Arrays.asList(\"$$ROOT\", new Document(\"$literal\", expectedDocument)))));\n        Document previous = mongoTemplate.getCollection(\"gr_goldenitemrecord\").findOneAndReplace(Filters.and(conditions), replacementDocument);\n        logger.info(\"Replace of record ID {} {}\", replacement.getId(), previous == null ? \"skipped: changed since it was read\" : \"applied\");\n        return previous == null ? Optional.empty() : Optional.of(replacement);\n    }",
+     "narrative": "Replaces a golden record only while the stored document is still exactly the one the endpoint read, using one server-side find-and-replace whose filter compares the whole stored document and carries the stored owning region as the shard key prefix when the record has one. The owning region of the stored record is kept. When another writer changed the record in between, nothing is written and the result is empty."
+    },
+    "final": {
+     "heading": "`src/main/java/com/albertsons/meitem/goldenrecord/service/GoldenItemRecordService.java`:190-221.",
+     "lang": "java",
+     "code": "// GoldenItemRecordService.java: new method used by the full-record replace endpoint.\nimport com.mongodb.client.model.Filters;\nimport org.bson.conversions.Bson;\n\n    // Replaces the stored record only if it is still exactly the document that was read; empty when another writer changed it.\n    public Optional<GoldenItemRecord> replaceIfUnchanged(GoldenItemRecord replacement, GoldenItemRecord expected) {\n        Document expectedDocument = expected.getRawDocument();\n        if (expectedDocument == null) {\n            return Optional.empty();\n        }\n        Document replacementDocument = new Document();\n        mongoTemplate.getConverter().write(replacement, replacementDocument);\n        List<Bson> conditions = new ArrayList<>();\n        conditions.add(Filters.eq(\"_id\", expectedDocument.get(\"_id\")));\n        conditions.add(Filters.expr(new Document(\"$eq\", Arrays.asList(\"$$ROOT\", new Document(\"$literal\", expectedDocument)))));\n        Document previous = mongoTemplate.getCollection(\"gr_goldenitemrecord\").findOneAndReplace(Filters.and(conditions), replacementDocument);\n        logger.info(\"Replace of record ID {} {}\", replacement.getId(), previous == null ? \"skipped: changed since it was read\" : \"applied\");\n        return previous == null ? Optional.empty() : Optional.of(replacement);\n    }",
+     "narrative": "Replaces a golden record only while the stored document is still exactly the one the endpoint read, using one server-side find-and-replace whose filter compares the whole stored document. When another writer changed the record in between, nothing is written and the result is empty."
+    }
+   }
+  ]
+ }
+}

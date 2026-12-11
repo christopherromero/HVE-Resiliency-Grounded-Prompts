@@ -1,0 +1,12 @@
+--- 
++++ 
+@@ -183 +182,0 @@
+-        replacement.setOwningRegion(expected.getOwningRegion());
+@@ -188,4 +186,0 @@
+-        if (expected.getOwningRegion() != null) {
+-            // Shard key prefix, so the cluster can route the replace to the owning zone.
+-            conditions.add(Filters.eq(RecordOwnership.FIELD, expected.getOwningRegion()));
+-        }
+@@ -199 +194 @@
+-Replaces a golden record only while the stored document is still exactly the one the endpoint read, using one server-side find-and-replace whose filter compares the whole stored document and carries the stored owning region as the shard key prefix when the record has one. The owning region of the stored record is kept. When another writer changed the record in between, nothing is written and the result is empty.
++Replaces a golden record only while the stored document is still exactly the one the endpoint read, using one server-side find-and-replace whose filter compares the whole stored document. When another writer changed the record in between, nothing is written and the result is empty.

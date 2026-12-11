@@ -1,0 +1,713 @@
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: inventory
+  phase_order: '01'
+  assessment_run_id: meitem-golden-rec-stats-2026-11-12-001
+  generated_at: '2026-11-12T23:32:14Z'
+  generation_status: complete
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/research/2026-11-12/meitem-golden-rec-stats-research.md
+  source_of_truth: authoritative_inventory
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  note: This summary indexes facts already established in the inventory; the inventory wins on any conflict.
+input_artifacts:
+- path: application-context/application-architecture-context.yml
+  sha256: 2a259b854c76c7698e0b0dbbc4431d8ca4d693227ca98c72eb57a2ea6cebad64
+- path: application-context/assessment-scope-context.yml
+  sha256: 1e4abddf7f1cd35cc3e3ae0709c776e543285d62fdec27ae266989b7f2e4c209
+- path: application-context/assessment-context.md
+  sha256: 79e1005eefa988dd95eb662b32c8cfc433732ceb626fbb5c8afc45a98e6eded7
+- path: application-context/reference-architecture-registry.yml
+  sha256: abf1950649e75b386bcf509743ad26a07bf30b1871dbfae16d0961c02581068e
+- path: application-context/designs/Atlas-design.md
+  sha256: 3bed1d14782e811345e97910041ace2c21aab28f851d2bc0dce024df5d1efa7a
+- path: application-context/designs/Kafka-design.md
+  sha256: d5d748d9897b25a7d264ce3d1fb00a8a78c81ddbe428f8272287b6e8adccb02a
+- path: application-context/designs/Processing-design.md
+  sha256: 3f6ed42ddf53d924fca6777ab8ed5f254ff3c5dacc9a88611a9d5685de471e32
+- path: application-context/config-mirrors/README.md
+  sha256: 76eeb874836033ddc11ed80ba2b12f8f7212c927479f4a5b1ee7abad4bd88db8
+- path: grounding/registry/dependency-standard-registry.yml
+  sha256: 7300787783c088eb50bcdbf7a3e4b6750c030f5a84dd2177edcd12ff801c6913
+- path: grounding/registry/assessment-domain-standard-registry-additions.yml
+  sha256: 4d961cee433c29670bc7944b9db923c957ef2fa6d255b794c38fe2953ab14eab
+- path: grounding/governance/assessment-scope-schema.yml
+  sha256: 9dce01ff03ea76aa633de9a9d301f5cc926686e3fc491acba02d3607f12cd275
+- path: grounding/governance/shared-service-assessment-scope-schema.yml
+  sha256: 9f96c76157917adf72659123d4ab7d6296a5e42d32b802d60f0c4e422d90fd1b
+- path: grounding/governance/shared-service-operating-model-policy.yml
+  sha256: abb81fb4862314b966f2879f7290c32000fc17e0c82440870db35f2ec7dfdf77
+- path: grounding/governance/kafka-operating-scenario-policy.yml
+  sha256: f7e1524055f46d3203226bab7c8e5aad9ef84da09e98c7ee9241d2b8c73ba3c8
+- path: grounding/governance/mongodb-atlas-kafka-operating-scenario-policy.yml
+  sha256: fb4a764254eabf9b08cd09e8d87ba64d0e1efdacc8ac9ecbabeb4e99c7ad34aa
+- path: grounding/governance/cosmos-mongodb-variant-policy.yml
+  sha256: 4d11a62b87d0c7ba1d566f00bb2f9fd9bb6a1cb9c9f569f7dea44ca5d1970ff3
+- path: grounding/governance/dse-cassandra-operating-scenario-policy.yml
+  sha256: 6c952203ce76db1f5b7067332cb896986194f46bb42738d7129acd4ee07f57ff
+- path: grounding/governance/external-configuration-resolution-policy.yml
+  sha256: f6a1ad2947933f35ba4b36915d3e7af457d6e1001a6455f638867984bfff20b4
+- path: grounding/governance/resiliency-finding-qualification-policy.yml
+  sha256: 86605bbd8185acf1f7f2f8c0c3b3bc8de9631697b47ca7f07f5e55e7dabdf798
+- path: grounding/governance/phase-handoff-schema.yml
+  sha256: 5cf2c9aee5a1d2f483cf8762df24bbde91c94fa86585507da8de6a08260d76ae
+- path: grounding/exclusions/pcf-code-assessment-exclusion.md
+  sha256: 475b9380c4a2397cf07362d7f02bc282c49f9e7aaef44651176243c15e816a5e
+- path: prompts/01-create-inventory-hve-task-researcher.prompt.md
+  sha256: 662e32011acbb61a09fe1ecf7e7191bc0cbccbb7d979cde8f58a5fb309524ed3
+- path: .github/prompts/01-inventory.prompt.md
+  sha256: 6d2ad6f8b134240a29f85fb6eefb9ce48b08314f1b2e3036d6ecee271d9c3bf3
+- path: .github/copilot-instructions.md
+  sha256: 61e2ef62aafd3412fc7202002839c964cc559c56d6232bbfe862033fc9882dcd
+- path: tools/validate_atlas_kafka_scenario.py
+  sha256: 58b49f6476067f0044c7f28203a3268e933f09df96dfc271c14b5730bfa70874
+- path: tools/validate_external_configuration_sources.py
+  sha256: 3b0ad24a4502b77ce86347cd1ebef37c047d982f2b6a78c8b3aba97e131feefb
+- path: .copilot-tracking/research/subagents/2026-11-12/01-composer-decisions.md
+  sha256: 3142c442b208090a12861b0d49f84f687cada22fde4031d58a2073940864db8e
+- path: .copilot-tracking/research/subagents/2026-11-12/00-orchestration-plan.md
+  sha256: 63f273e271c47dc577ca3319536d90028966f1fa09aa1061c47929481b3c5e12
+- path: prompts/01-create-inventory-hve-task-researcher.prompt.md
+  sha256: 662e32011acbb61a09fe1ecf7e7191bc0cbccbb7d979cde8f58a5fb309524ed3
+- path: .github/prompts/01-inventory.prompt.md
+  sha256: 6d2ad6f8b134240a29f85fb6eefb9ce48b08314f1b2e3036d6ecee271d9c3bf3
+- path: .github/copilot-instructions.md
+  sha256: 61e2ef62aafd3412fc7202002839c964cc559c56d6232bbfe862033fc9882dcd
+- path: grounding/governance/phase-handoff-schema.yml
+  sha256: 5cf2c9aee5a1d2f483cf8762df24bbde91c94fa86585507da8de6a08260d76ae
+- path: grounding/registry/dependency-standard-registry.yml
+  sha256: 7300787783c088eb50bcdbf7a3e4b6750c030f5a84dd2177edcd12ff801c6913
+- path: grounding/governance/kafka-operating-scenario-policy.yml
+  sha256: f7e1524055f46d3203226bab7c8e5aad9ef84da09e98c7ee9241d2b8c73ba3c8
+- path: grounding/governance/mongodb-atlas-kafka-operating-scenario-policy.yml
+  sha256: fb4a764254eabf9b08cd09e8d87ba64d0e1efdacc8ac9ecbabeb4e99c7ad34aa
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-A-research.md
+  sha256: 903c39d8cc09623edc511509d6633ea30cfeee48635e7043aee8324a1354d02a
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-B-research.md
+  sha256: c341cb309bb98b2732278fc6717a4193153c5073e83d57a3866c29ca5d06a65b
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-C-research.md
+  sha256: 7cc90dff4b344006b6577207fa53d0fbe5f8d71e2d52aff6f0815c3d25ff5354
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-D-research.md
+  sha256: fd93aff73cb422060628d1e0c83f7acf92228aca7568dd04942225093ecd9a70
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-E-research.md
+  sha256: 388f1a1e0135e401bb926c1dee5dbcdcffe1660da377e6509f86d999ab7c0f64
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-F-research.md
+  sha256: a5192da36612ce71e86e9c122cc49b0fd1cfc122a089c2349c4d87768a105648
+- path: .copilot-tracking/research/subagents/2026-11-12/meitem-golden-rec-stats-topic-G-research.md
+  sha256: 8431be85eddc1b861d5145bbd9644b4ac0ef37647198ef961810f4038f89b649
+output_artifacts:
+  inventory_artifact: .copilot-tracking/research/2026-11-12/meitem-golden-rec-stats-research.md
+  inventory_sha256: 8ed43e60a21561af3f6b58448a96662695fe9291982d68a55a53633a8028991f
+  inventory_size_bytes: 936676
+  handoff_summary: .copilot-tracking/research/handoffs/01-inventory-summary.yml
+application_profile:
+  application_name: meitem-golden-rec-stats
+  context_application_name: MSP Golden Record Dashboard
+  language: java
+  java_version: '17'
+  framework: spring-boot
+  framework_version: 3.4.13
+  runtime_platform: aks
+  runtime_platform_provenance: approved_context
+  repository_root: source
+  workloads:
+  - id: meitem-golden-rec-stats-service
+    kind: service
+    language: java
+    framework: spring-boot
+    root: source
+  frontend:
+    detection_status: skipped_by_scope
+    framework: none
+    framework_version: unknown
+    version_basis: unknown
+    data_layers: []
+    ssr_detected: unknown
+    ssr_mode: none
+assessment_snapshot:
+  type: workspace_snapshot
+  identifier: sha256:8238ba2eb620f3b0c6708d50cd389d90d70c8b5a2b873b91ec4b1812d0aec2fd
+  provenance: workspace_generated
+  git_commit_sha: not_applicable
+  dirty_worktree: not_applicable
+  captured_at: '2026-11-12T22:55:09Z'
+assessment_scope:
+  context_status: valid
+  schema_status: valid
+  defaults_used: false
+  enabled_domains:
+  - application_code
+  - application_configuration
+  disabled_domains:
+  - container_build
+  - cicd_pipeline
+  - deployment_configuration
+  - frontend_application
+  - infrastructure_as_code
+  - deployed_infrastructure
+  inventory_only_domains: []
+  report_preferences:
+    finding_selection_mode: all_priorities
+    included_priorities:
+    - P0
+    - P1
+    - P2
+    - P3
+    include_conditional_findings: true
+    include_verified_controls: false
+    include_evidence_gaps: true
+    excluded_priority_behavior: omit_from_filtered_report
+    testing_output_mode: hidden
+    testing_output_flags:
+      show_test_findings: true
+      show_test_code: false
+      show_validation_commands: false
+      show_acceptance_criteria: false
+      show_validation_evidence: false
+      include_consolidated_validation_strategy: false
+    finding_classification_output:
+      include_resiliency_findings: true
+      include_non_resiliency_findings: true
+      report_section_order:
+      - resiliency
+      - non_resiliency
+      priority_order_within_each_class:
+      - P0
+      - P1
+      - P2
+      - P3
+      non_resiliency_allowed_priorities:
+      - P2
+      - P3
+dependency_summary:
+  confirmed_dependencies:
+  - mongodb
+  - confluent-kafka
+  - http-client
+  - jvm-runtime
+  - ibm-db2
+  - smtp-mail
+  declared_only_dependencies:
+  - net.javacrumbs.shedlock:shedlock-spring
+  - net.javacrumbs.shedlock:shedlock-provider-mongo
+  - io.springfox:springfox-swagger2
+  - io.springfox:springfox-swagger-ui
+  - io.springfox:springfox-swagger-common
+  - org.mongodb:mongodb-driver-reactivestreams
+  - commons-io:commons-io
+  - io.jsonwebtoken:jjwt-api
+  - io.jsonwebtoken:jjwt-impl
+  - io.jsonwebtoken:jjwt-jackson
+  - jakarta.persistence:jakarta.persistence-api
+  - org.springframework.boot:spring-boot-starter-validation
+  - com.microsoft.graph:microsoft-graph
+  - com.azure:azure-identity
+  architecture_activated_standards:
+  - aks-istio
+  dependency_standards_to_load:
+  - id: mongodb
+    grounding_file: grounding/dependencies/springboot-mongodb.md
+    activation_route: production_dependency
+    activation_signal: production_code_evidence
+    evaluation_mode: full
+  - id: http-client
+    grounding_file: grounding/dependencies/springboot-http-client.md
+    activation_route: production_dependency
+    activation_signal: production_code_evidence
+    evaluation_mode: full
+  - id: confluent-kafka
+    grounding_file: grounding/dependencies/springboot-confluent-kafka.md
+    activation_route: production_dependency
+    activation_signal: production_code_evidence
+    evaluation_mode: full
+  - id: aks-istio
+    grounding_file: grounding/dependencies/springboot-aks-istio.md
+    activation_route: approved_target_platform_capability
+    activation_signal: architecture_declared_capability
+    evaluation_mode: repository_verifiable_controls_only
+  - id: jvm-runtime
+    grounding_file: grounding/dependencies/jvm-runtime-resiliency.md
+    activation_route: production_dependency
+    activation_signal: repository_pattern_evidence
+    evaluation_mode: full
+  baseline_standards:
+  - springboot-aks-active-active-master
+  assessment_domain_standards_to_load: []
+  dependency_standard_gaps:
+  - id: ibm-db2
+    gap_reason: entry_missing
+    downstream_action: not_assessed_until_governance_resolved
+  - id: smtp-mail
+    gap_reason: entry_missing
+    downstream_action: not_assessed_until_governance_resolved
+  standard_resolution_summary:
+    candidates: 24
+    activated_production_dependency:
+    - mongodb
+    - http-client
+    - confluent-kafka
+    - jvm-runtime
+    activated_approved_capability:
+    - aks-istio
+    not_activated:
+    - keyvault
+    - cosmosdb
+    - eventhubs
+    - storage-blob
+    - azure-sql
+    - postgresql
+    - apim
+    - appgateway-glb
+    - dse-cassandra
+    - azure-managed-redis
+    - azure-functions
+    not_applicable:
+    - frontend-web-client
+    - angular-rxjs
+    - react-ui
+    - frontend-ssr-server
+    - cicd-pipeline-resiliency
+    - container-build-resiliency
+    - kubernetes-deployment-resiliency
+    - helm-kustomize-resiliency
+repository_observed_interactions:
+  evidence_scope: repository_observed
+  inbound_contract_count: 73
+  direct_outbound_dependency_count: 4
+  produced_event_count: 0
+  consumed_event_count: 4
+  scheduled_workload_count: 7
+  direct_state_store_count: 3
+  direct_secret_source_count: 3
+  unresolved_endpoint_alias_count: 3
+  external_side_effect_refs:
+  - SE-E-001
+  - SE-E-002
+  - SE-E-003
+  - SE-E-004
+  - SE-C-001
+  - SE-C-002
+  - SE-C-003
+  - SE-D-001
+scenario_summary:
+  kafka:
+    applicable: true
+    value: independent_regional_active_active
+    source: approved_application_architecture_context
+    validation_status: consistent
+    policy_id: KAFKA-OPERATING-SCENARIO
+    policy_version: 3.4.0
+    rule_id: KAFKA-SCENARIO-006
+    architecture_confirmation_required: false
+    conditional_assumptions: []
+    unresolved_infrastructure_facts:
+    - deployed_zones_and_shards
+    - electable_nodes_and_quorum
+    - deployed_replication
+    - regional_health
+    - topic_mirroring_state
+    - offset_translation_state
+    - recovery_objectives
+    - 'EG-D-001: Per-region KAFKA_BOOTSTRAP_SERVERS values and whether each regional deployment points at its local cluster'
+    - 'EG-D-002: Kafka hosting provider and cluster identity'
+    - 'EG-D-003: Deployed origin and mirror topics for the logical topic consumed as MEITEM-GOLDEN-RECORD in each region, cluster links, and replication lag'
+    - 'EG-D-004: External producer conformance for eventId and originRegion headers on MEITEM-GOLDEN-RECORD'
+    - 'EG-D-005: Topic retention for MEITEM-GOLDEN-RECORD relative to the 7-day replay window'
+    - 'EG-D-006: ACLs for the SCRAM principal (describe, offsets, and read on topics that the message-count parameter can name)'
+    - 'EG-D-007: Deployed GOLDEN_PUBLISH_CDC_TOPIC value'
+    - 'EG-D-008: Replica count per region, which multiplies full-topic readers and replay load'
+    processing_model: stateless_consumer
+    regional_processing_model: multi_active
+    regional_processing_model_evidence_status: approved_context
+    external_side_effects: none
+    kafka_backed_state: none
+    repository_validation_status: consistent
+  atlas_kafka_scenario:
+    policy_id: MONGODB-ATLAS-KAFKA-OPERATING-SCENARIO
+    policy_version: 1.0.0
+    context_version: 1.0.0
+    source_provider: atlas
+    source_deployment_model: replica_set
+    target_provider: atlas
+    target_deployment_model: global_cluster
+    kafka_scenario: independent_regional_active_active
+    kafka_rule_id: KAFKA-SCENARIO-006
+    scope_bindings:
+      mongodb: in_scope
+      confluent-kafka: in_scope
+    resolution_status: consistent
+    unresolved_inputs: []
+    architecture_confirmation_required: false
+    deployed_topology_verified: false
+    approval_authenticity_verified: false
+    production_integration_verified: false
+    provider_scope_binding_refs:
+    - MDB-INT-001
+    - MDB-INT-002
+  cosmos_mongodb_variant_resolution_status: not_applicable
+  architecture_conflicts: []
+shared_service_assessment_scope_summary:
+  categories:
+    in_scope:
+    - mongodb
+    - confluent-kafka
+    - aks-istio
+    out_of_scope:
+    - apim
+    - appgateway-glb
+    - azure-functions
+    - azure-managed-redis
+    - azure-sql
+    - cosmosdb
+    - dse-cassandra
+    - eventhubs
+    - keyvault
+    - postgresql
+    - storage-blob
+    informational_only: []
+    architecture_only: []
+  counts:
+    in_scope: 3
+    out_of_scope: 11
+    informational_only: 0
+    architecture_only: 0
+    total: 14
+  confirmed_services_without_registry_key:
+  - ibm-db2
+  - smtp-mail
+  atlas_kafka_joint_scope_both_in_scope: true
+shared_service_scope_records:
+- service_key: mongodb
+  assessment_scope: in_scope
+  scope_source: application_context
+  rationale: Production use confirmed. MongoDbConfiguration creates clients for the golden record and MEITEM source Atlas databases, and Spring Session stores HTTP sessions in MongoDB. Joint Atlas Global Cluster/Kafka behavior is included after target approval.
+  scope_owner: application_architecture
+  production_use_status: confirmed
+  conflicts: []
+- service_key: confluent-kafka
+  assessment_scope: in_scope
+  scope_source: application_context
+  rationale: Production use confirmed. KafkaMessageCountService runs continuous consumers on MEITEM-GOLDEN-RECORD and KafkaAdminConfig creates an AdminClient over SASL_SSL. The application does not produce messages. Repository source does not establish the Kafka hosting provider.
+  scope_owner: application_architecture
+  production_use_status: confirmed_consumer_and_admin
+  conflicts: []
+- service_key: aks-istio
+  assessment_scope: in_scope
+  scope_source: application_context
+  rationale: Repository workflows deploy the application to AKS through Helm. Istio mesh participation is not established by repository evidence.
+  scope_owner: application_architecture
+  production_use_status: not_observed_in_repository
+  conflicts:
+  - UNC-A-006
+- service_key: apim
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: appgateway-glb
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: azure-functions
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: azure-managed-redis
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: azure-sql
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: cosmosdb
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: dse-cassandra
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: eventhubs
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: keyvault
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No Key Vault client found in repository source. Secrets are read from environment variables; platform-side Key Vault injection is not in repository scope.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts:
+  - UNC-A-001
+- service_key: postgresql
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: No production client, configuration, or deployment evidence found in repository source.
+  scope_owner: application_architecture
+  production_use_status: not_observed
+  conflicts: []
+- service_key: storage-blob
+  assessment_scope: out_of_scope
+  scope_source: application_context
+  rationale: Blob settings appear only in test configuration and are not read by production code.
+  scope_owner: application_architecture
+  production_use_status: test_configuration_only
+  conflicts: []
+mongodb_scope_bindings:
+- integration_id: MDB-INT-001
+  standard_id: SPRINGBOOT-MONGODB
+  api_variant: native_mongodb
+  observed_variant: native_mongodb
+  observed_provider: unknown
+  service_key: mongodb
+  assessment_scope: in_scope
+- integration_id: MDB-INT-002
+  standard_id: SPRINGBOOT-MONGODB
+  api_variant: native_mongodb
+  observed_variant: native_mongodb
+  observed_provider: unknown
+  service_key: mongodb
+  assessment_scope: in_scope
+external_configuration_resolution:
+  policy_id: EXTERNAL-CONFIG-RESOLUTION
+  policy_version: 1.1.0
+  config_client_detected: false
+  sources: []
+  key_counts_by_provenance:
+    repo_owned: 43
+    config_server_local_equivalent: 0
+    unresolved: 14
+  conflicts: []
+  inventory_exceptions: []
+resiliency_qualification_inputs:
+  policy: grounding/governance/resiliency-finding-qualification-policy.yml
+  policy_version: 1.1.0
+  target_architecture_element_count: 11
+  credible_failure_scenario_count: 12
+health_emphasis_summary:
+  user_emphasis: health checks and probes
+  inventory_sections:
+  - '### Health and Probe Inventory'
+  - '### Health Probe Control Catalog for Step 2'
+  actuator_present: true
+  management_base_path: /management
+  probes_enabled_via: management.health.probes.enabled (deprecated alias still read by ProbesCondition)
+  liveness_group_members:
+  - livenessState
+  readiness_group_members:
+  - readinessState
+  startup_group: not_applicable (Spring Boot has no startup health group)
+  contributors:
+  - name: ping
+    registration: auto
+    groups:
+    - aggregate
+  - name: mongo
+    registration: auto
+    groups:
+    - aggregate
+  - name: mail
+    registration: auto
+    groups:
+    - aggregate
+  - name: db
+    registration: conditional
+    groups:
+    - aggregate
+  - name: livenessState
+    registration: auto via probes
+    groups:
+    - aggregate
+    - liveness
+  - name: readinessState
+    registration: auto via probes
+    groups:
+    - aggregate
+    - readiness
+  - name: diskSpace
+    registration: not registered
+    groups: []
+  - name: mongo (reactive)
+    registration: not registered
+    groups: []
+  - name: kafka
+    registration: not available
+    groups: []
+  health_like_endpoints:
+  - /msp-golden-record/api/v1/golden-records/health
+  - /msp-golden-record/test
+  - /msp-golden-record/api/v1/division-expansion/status
+  graceful_shutdown:
+    server_shutdown_effective: graceful (Boot default)
+    timeout_per_shutdown_phase_effective: 30s (Boot default)
+  health_probe_control_count: 65
+  health_probe_controls_by_load_status:
+    baseline_master: 17
+    loaded_full: 17
+    loaded_repository_verifiable_only: 9
+    not_activated: 14
+    not_applicable_domain_disabled: 8
+  external_probe_gap: EG-G-001
+  external_probe_gap_summary: Kubernetes probe and termination settings
+  related_gaps:
+  - EG-G-002
+  - EG-G-003
+  - EG-G-004
+  - EG-F-003
+evidence_summary:
+  evidence_items_by_topic:
+    A: 207
+    B: 110
+    C: 118
+    D: 56
+    E: 131
+    F: 64
+    G: 66
+  evidence_items_total: 752
+  evidence_gaps_by_topic:
+    A: 12
+    B: 7
+    C: 9
+    D: 8
+    E: 6
+    F: 4
+    G: 5
+  evidence_gaps_total: 51
+  uncertainties_by_topic:
+    A: 18
+    B: 8
+    C: 5
+    D: 5
+    E: 6
+    F: 6
+    G: 4
+  uncertainties_total: 52
+  composer_adjustments:
+  - ADJ-001
+  - ADJ-002
+  - ADJ-003
+  - ADJ-004
+  - ADJ-005
+  - ADJ-006
+  - ADJ-007
+  - ADJ-008
+  - ADJ-009
+  - ADJ-010
+  composer_reconciliations:
+  - RCN-001
+  - RCN-002
+  - RCN-003
+  - RCN-004
+  - RCN-005
+  - RCN-006
+  - RCN-007
+  - RCN-008
+  - RCN-009
+  - RCN-010
+  - RCN-011
+  - RCN-012
+  composer_observations:
+  - OBS-001
+  - OBS-002
+  - OBS-003
+inventory_exceptions: []
+handoff_exceptions: []
+key_decisions:
+- K1 run meitem-golden-rec-stats-2026-11-12-001; repository_root source; workspace-relative evidence paths
+- K2 snapshot from topic A (workspace_snapshot, 136 files, not recomputed)
+- K3 all Step 1 agents ran as Claude Opus 5.5 (copilot)
+- K8 shared-service production use filled per service; storage-blob test_configuration_only; ibm-db2 and smtp-mail not_declared_in_context
+- 'K9 24 candidates: 4 production_dependency, 1 approved capability, 11 not_activated, 8 not_applicable'
+- K10 confluent-kafka activated production_dependency through the normalized dependency ID confluent-kafka (approved_context_service_key; raw kafka-clients 3.7.0); no registry repository_patterns match literally and spring-kafka is absent (UNC-D-004, EG-D-002)
+- 'K11 aks-istio activated approved_target_platform_capability, repository_verifiable_controls_only, integration unconfirmed in repository; execution_platform: aks mapped to runtime_platform: aks'
+- 'K12 dependency_standard_gaps ibm-db2 (conditional on simsdb2.enabled) and smtp-mail, entry_missing; rule: confirmed network-reached dependencies without a registry entry get a gap, in-process libraries do not'
+- 'K14 no architecture conflict: DB2 read-only and optional, MongoDB authoritative, Kafka consumer-only as declared; architecture_conflicts []'
+- K15 Kafka scenario independent_regional_active_active, KAFKA-SCENARIO-006 consistent, stateless_consumer, multi_active approved_context, kafka_backed_state none, architecture_confirmation_required false
+- K16 atlas_kafka_scenario consistent; deployed_topology_verified false
+- K17 Cosmos variant resolution not_applicable
+- K18 mongodb_scope_bindings MDB-INT-001 and MDB-INT-002 (native_mongodb, in_scope)
+- 'K23 health emphasis: ### Health and Probe Inventory and ### Health Probe Control Catalog for Step 2 (65 controls with standard_load_status); EG-G-001 is the external probe and termination gap'
+- K24-K28 18 headings, stable IDs, discovery vocabulary, no credential, address or disabled-domain content, LF UTF-8
+unresolved_items:
+- ref: EG-G-001
+  type: evidence_gap
+  summary: Deployed probe paths, thresholds, terminationGracePeriodSeconds and preStop are externally owned; deployment_configuration disabled; nothing inferred
+- ref: EG-G-002
+  type: evidence_gap
+  summary: Per-environment SIMS_DB2_ENABLED and MAIL_SMTP_HOST values decide whether the db indicator exists and which SMTP host the mail indicator contacts
+  related:
+  - UNC-C-005
+- ref: EG-C-009
+  type: evidence_gap
+  summary: Whether the MEITEM source cluster belongs to the approved Atlas Global Cluster target (architecture question)
+- ref: ibm-db2
+  type: dependency_standard_gap
+  summary: No registry entry; controls not_assessed_until_governance_resolved; conditional on simsdb2.enabled
+- ref: smtp-mail
+  type: dependency_standard_gap
+  summary: No registry entry; controls not_assessed_until_governance_resolved
+- ref: UNC-D-004
+  type: uncertainty
+  summary: Registry vocabulary for raw kafka-clients use; confluent-kafka activation rests on the normalized dependency ID (K10)
+  related:
+  - UNC-A-007
+- ref: EG-D-002
+  type: evidence_gap
+  summary: Kafka hosting provider and cluster identity are not established by the repository
+- ref: UNC-A-017
+  type: uncertainty
+  summary: Single literal topic MEITEM-GOLDEN-RECORD versus the design expecting both regional origin topics
+- ref: UNC-A-001
+  type: uncertainty
+  summary: keyvault dependency_expectations required versus scope out_of_scope with no Key Vault client
+- ref: UNC-A-009
+  type: uncertainty
+  summary: Scope context keys not declared by the scope schema
+- ref: UNC-E-001
+  type: uncertainty
+  summary: Effective RestClient request factory and timeouts depend on the unresolved runtime classpath
+  related:
+  - EG-E-004
+  - UNC-E-002
+- ref: EG-A-001
+  type: evidence_gap
+  summary: Deployed Atlas zones, shards, electable nodes and quorum (deployed_topology_verified false)
+  related:
+  - EG-A-002
+  - EG-D-003
+- ref: EG-A-003
+  type: evidence_gap
+  summary: Authenticity of context and design approvals (approval_authenticity_verified false)
+next_phase:
+  phase: assessment
+  next_agent: task-reviewer
+  required_authoritative_inputs:
+  - .copilot-tracking/research/2026-11-12/meitem-golden-rec-stats-research.md
+  handoff_summary_path: .copilot-tracking/research/handoffs/01-inventory-summary.yml

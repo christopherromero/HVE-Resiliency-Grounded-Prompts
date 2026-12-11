@@ -62,20 +62,23 @@ Do not combine selectors. Do not silently broaden or narrow the selected scope.
 
 Before modifying any file:
 
-1. Read all planned changes from the authoritative plan.
-2. Validate that each planned change has a stable `change_id`.
-3. Validate that each planned change has a governed priority object containing:
+1. Read all planned changes from the authoritative plan. When the plan contains an `implementation_authority` block, confirm that `PLAN_ARTIFACT` is its `step_4_must_use.plan_path` and that `planning.plan_version` equals `authoritative_plan_version`; otherwise stop. Never read a superseded plan copy, a pre-amendment handoff, or either Step 3B report for scope.
+2. If a Human SME `-final` report exists beside the generated Step 3B report and its SHA256 differs from `plan_amendment.source_artifacts.final_report_sha256` (or the plan records no amendment), stop and request Step 3C (`/03c-amendplan`) before implementation.
+3. Validate that each planned change has a stable `change_id`.
+4. Validate that each active planned change has a governed priority object containing:
    - `value`
    - `policy_id`
    - `policy_version`
    - `rule_id`
-4. Select the first non-empty approval selector according to the precedence rules.
-5. Resolve that selector into a concrete list of change IDs.
-6. Sort the resolved IDs deterministically by implementation wave and then change ID.
-7. Confirm that every resolved ID exists in the authoritative plan.
-8. Confirm that every resolved ID maps to at least one approved `non_compliant` finding.
-9. Confirm that no resolved change is marked excluded, accepted risk, already superseded, or blocked from implementation by the plan.
-10. Freeze the resolved change list before implementation begins.
+
+   A Human SME override keeps the calculated `rule_id` and adds `override_decision_id`; implement at `value`. Changes with `sme_disposition.disposition` of `rejected`, `deferred` or `accepted_risk`, or `implementation_status` of `withdrawn_by_human_sme` or `not_approved`, are inactive and never resolve from any selector.
+5. Select the first non-empty approval selector according to the precedence rules.
+6. Resolve that selector into a concrete list of change IDs.
+7. Sort the resolved IDs deterministically by implementation wave and then change ID.
+8. Confirm that every resolved ID exists in the authoritative plan.
+9. Confirm that every resolved ID maps to at least one approved `non_compliant` finding.
+10. Confirm that no resolved change is marked excluded, accepted risk, already superseded, withdrawn, or blocked from implementation by the plan. Targets re-homed by an amendment (`original_change_id`) belong to their `owner_change_id`.
+11. Freeze the resolved change list before implementation begins.
 
 If no change ID resolves from the selected priorities, waves, or IDs, stop without changing source code and report the empty scope.
 

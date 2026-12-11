@@ -1,0 +1,431 @@
+--- 
++++ 
+@@ -8 +8 @@
+-**What does this solve:** Pods that cannot reach a golden record database server stop receiving traffic and receive it again when the database returns, while liveness never restarts pods because of a database outage.
++**What does this solve:** Pods that cannot reach either MongoDB database, or the SIMS Db2 database where it is enabled, stop receiving traffic and receive it again when the database returns, while liveness never restarts pods because of a database outage. Only Spring Boot's own health contributors and health groups are used.
+@@ -12 +12 @@
+-**Recommended Fix:** Add a `goldenRecordDatabase` readiness contributor that pings the golden record database on its own small client with deployment-valued server-selection, connect, and read timeouts; declare readiness as `readinessState` plus that contributor and liveness as `livenessState` only.
++**Recommended Fix:** Use only Spring Boot's built-in health support: enable the liveness and readiness groups through `management.endpoint.health.probes.enabled`, keep the built-in MongoDB and DataSource contributors on with `management.health.mongo.enabled` and `management.health.db.enabled`, declare liveness as `livenessState` and readiness as `readinessState`, `mongo` and `db`, and turn off group-membership validation so `db` can be named while Db2 is disabled.
+@@ -48,66 +47,0 @@
+-**File:** `src/main/java/com/albertsons/meitem/goldenrecord/config/MongoDbConfiguration.java`:40-70
+-
+-```java
+-    @Primary
+-    @Bean(name = "meitemGoldenrecordMongoTemplate")
+-    public MongoTemplate meitemGoldenrecordMongoTemplate(GoldenItemRecordReadConverter readConverter) throws Exception {
+-        LOGGER.info("Creating Golden Record MongoTemplate...");
+-        try {
+-
+-            MongoDatabaseFactory factory = meitemGoldenrecordFactory(meitemGoldenRecordConfig);
+-            
+-            // Create custom conversions
+-            MongoCustomConversions customConversions = new MongoCustomConversions(
+-                    Arrays.asList(readConverter));
+-            
+-            // Create mapping context
+-            MongoMappingContext mappingContext = new MongoMappingContext();
+-            
+-            // Create converter with custom conversions
+-            MappingMongoConverter converter = new MappingMongoConverter(
+-                    new DefaultDbRefResolver(factory), mappingContext);
+-            converter.setCustomConversions(customConversions);
+-            converter.setTypeMapper(new DefaultMongoTypeMapper(null)); 
+-            converter.afterPropertiesSet();
+-            
+-            LOGGER.info("Successfully created Golden Record MongoTemplate");
+-            return new MongoTemplate(factory, converter);
+-        } catch (Exception e) {
+-            LOGGER.error("Failed to create Golden Record MongoTemplate");
+-            LOGGER.error("  Error Message: {}", e.getMessage());
+-            LOGGER.error("  Error Type: {}", e.getClass().getName());
+-            throw e;
+-        }
+-    }
+-```
+-
+-**File:** `src/main/java/com/albertsons/meitem/goldenrecord/config/MongoDbConfiguration.java`:93-117
+-
+-```java
+-    @Bean(name = "meitemDevMongoTemplate")
+-    public MongoTemplate meitemDevMongoTemplate() throws Exception {
+-        LOGGER.info("Creating Dev MongoTemplate...");
+-        try {
+-
+-            MongoDatabaseFactory factory = meitemDevFactory(meitemDevConfig);
+-            
+-            // Create mapping context
+-            MongoMappingContext mappingContext = new MongoMappingContext();
+-            
+-            // Create converter
+-            MappingMongoConverter converter = new MappingMongoConverter(
+-                    new DefaultDbRefResolver(factory), mappingContext);
+-            converter.setTypeMapper(new DefaultMongoTypeMapper(null)); 
+-            converter.afterPropertiesSet();
+-            
+-            LOGGER.info("Successfully created Dev MongoTemplate");
+-            return new MongoTemplate(factory, converter);
+-        } catch (Exception e) {
+-            LOGGER.error("Failed to create Dev MongoTemplate");
+-            LOGGER.error("  Error Message: {}", e.getMessage());
+-            LOGGER.error("  Error Type: {}", e.getClass().getName());
+-            throw e;
+-        }
+-    }
+-```
+-
+@@ -115,313 +48,0 @@
+-
+-*Target `src/main/java/com/albertsons/meitem/goldenrecord/health/MongoReadinessProperties.java` (new file).*
+-
+-```java
+-package com.albertsons.meitem.goldenrecord.health;
+-
+-import jakarta.validation.constraints.AssertTrue;
+-import lombok.Data;
+-import org.springframework.boot.context.properties.ConfigurationProperties;
+-import org.springframework.validation.annotation.Validated;
+-
+-import java.time.Duration;
+-import java.util.ArrayList;
+-import java.util.List;
+-
+-/**
+- * Settings of the readiness check for the golden record database. All values are deployment values. When none is set,
+- * the check stays inactive and reports UNKNOWN, so readiness behaves exactly as before. Setting only some of them fails
+- * startup instead of guessing the missing ones.
+- */
+-@Data
+-@Validated
+-@ConfigurationProperties(prefix = "goldenrecord.health.mongo")
+-public class MongoReadinessProperties {
+-
+-    /** Server selection bound of the dedicated readiness client (never applied to the business clients). */
+-    private Duration serverSelectionTimeout;
+-
+-    /** Connect bound of the dedicated readiness client. */
+-    private Duration connectTimeout;
+-
+-    /** Socket read bound of the dedicated readiness client; it also ends an abandoned check. */
+-    private Duration socketTimeout;
+-
+-    /** How long a health request waits for the ping before it reports DOWN. */
+-    private Duration checkTimeout;
+-
+-    /** Minimum time between two pings; results in between are served from the last check. */
+-    private Duration minCheckInterval;
+-
+-    public boolean isConfigured() {
+-        return missingSettings().isEmpty();
+-    }
+-
+-    public List<String> missingSettings() {
+-        List<String> missing = new ArrayList<>();
+-        if (serverSelectionTimeout == null) {
+-            missing.add("server-selection-timeout");
+-        }
+-        if (connectTimeout == null) {
+-            missing.add("connect-timeout");
+-        }
+-        if (socketTimeout == null) {
+-            missing.add("socket-timeout");
+-        }
+-        if (checkTimeout == null) {
+-            missing.add("check-timeout");
+-        }
+-        if (minCheckInterval == null) {
+-            missing.add("min-check-interval");
+-        }
+-        return missing;
+-    }
+-
+-    @AssertTrue(message = "goldenrecord.health.mongo.* must be set completely or not at all")
+-    public boolean isCompleteOrUnset() {
+-        int missing = missingSettings().size();
+-        return missing == 0 || missing == 5;
+-    }
+-
+-    @AssertTrue(message = "goldenrecord.health.mongo timeouts must be positive and min-check-interval must not be negative")
+-    public boolean isWithinRange() {
+-        return positive(serverSelectionTimeout) && positive(connectTimeout) && positive(socketTimeout)
+-                && positive(checkTimeout) && (minCheckInterval == null || !minCheckInterval.isNegative());
+-    }
+-
+-    private static boolean positive(Duration value) {
+-        return value == null || (!value.isZero() && !value.isNegative());
+-    }
+-}
+-```
+-
+-Binds the five readiness-check settings under goldenrecord.health.mongo. All blank keeps the check inactive; a partial set or a non-positive timeout fails startup with the property name instead of falling back to a guessed value.
+-
+-*Target `src/main/java/com/albertsons/meitem/goldenrecord/health/GoldenRecordDatabaseHealthIndicator.java` (new file).*
+-
+-```java
+-package com.albertsons.meitem.goldenrecord.health;
+-
+-import lombok.extern.slf4j.Slf4j;
+-import org.springframework.beans.factory.DisposableBean;
+-import org.springframework.boot.actuate.health.Health;
+-import org.springframework.boot.actuate.health.HealthIndicator;
+-
+-import java.time.Duration;
+-import java.util.concurrent.ArrayBlockingQueue;
+-import java.util.concurrent.ExecutionException;
+-import java.util.concurrent.ExecutorService;
+-import java.util.concurrent.Future;
+-import java.util.concurrent.RejectedExecutionException;
+-import java.util.concurrent.ThreadPoolExecutor;
+-import java.util.concurrent.TimeUnit;
+-import java.util.concurrent.TimeoutException;
+-import java.util.function.LongSupplier;
+-
+-/**
+- * Readiness contributor "goldenRecordDatabase" for the golden record database, which also stores the HTTP sessions.
+- * UP when a ping answers, DOWN when the driver cannot select a server or the ping does not answer within the check
+- * timeout, UNKNOWN when the check is not configured. The liveness group never includes it.
+- *
+- * <p>The ping runs on one daemon thread. A health request waits at most the check timeout; a ping that is still running
+- * is abandoned (later requests wait on it instead of starting a second one) and ends within the dedicated client's
+- * selection and socket timeouts, after which the next request starts a fresh ping. Readiness therefore returns to UP
+- * after the database recovers, without a restart.
+- */
+-@Slf4j
+-public class GoldenRecordDatabaseHealthIndicator implements HealthIndicator, DisposableBean {
+-
+-    /** One bounded round trip to the database. Implementations own their client and close it in {@link #close()}. */
+-    public interface Ping extends AutoCloseable {
+-
+-        void ping() throws Exception;
+-
+-        @Override
+-        default void close() {
+-        }
+-    }
+-
+-    private final Ping ping;
+-    private final long checkTimeoutNanos;
+-    private final long minCheckIntervalNanos;
+-    private final LongSupplier nanoTime;
+-    private final ExecutorService executor;
+-    private final Object lock = new Object();
+-
+-    private Future<?> inFlight;
+-    private Health lastResult;
+-    private long lastResultAt;
+-
+-    /** Inactive indicator: reports UNKNOWN and never touches the database. */
+-    public static GoldenRecordDatabaseHealthIndicator notConfigured() {
+-        return new GoldenRecordDatabaseHealthIndicator(null, Duration.ZERO, Duration.ZERO, System::nanoTime);
+-    }
+-
+-    public GoldenRecordDatabaseHealthIndicator(Ping ping, Duration checkTimeout, Duration minCheckInterval, LongSupplier nanoTime) {
+-        this.ping = ping;
+-        this.checkTimeoutNanos = checkTimeout.toNanos();
+-        this.minCheckIntervalNanos = minCheckInterval.toNanos();
+-        this.nanoTime = nanoTime;
+-        // One thread and a one-slot queue: a new ping is submitted only after the previous one has finished.
+-        this.executor = ping == null ? null : new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
+-                new ArrayBlockingQueue<>(1), runnable -> {
+-                    Thread thread = new Thread(runnable, "golden-record-db-readiness");
+-                    thread.setDaemon(true);
+-                    return thread;
+-                }, new ThreadPoolExecutor.AbortPolicy());
+-    }
+-
+-    @Override
+-    public Health health() {
+-        if (ping == null) {
+-            return Health.unknown().withDetail("reason", "readiness check settings are not configured").build();
+-        }
+-        Future<?> check;
+-        synchronized (lock) {
+-            if (lastResult != null && nanoTime.getAsLong() - lastResultAt < minCheckIntervalNanos) {
+-                return lastResult;
+-            }
+-            if (inFlight == null || inFlight.isDone()) {
+-                try {
+-                    inFlight = executor.submit(() -> {
+-                        ping.ping();
+-                        return null;
+-                    });
+-                } catch (RejectedExecutionException ex) {
+-                    return Health.down().withDetail("reason", "check could not be scheduled").build();
+-                }
+-            }
+-            check = inFlight;
+-        }
+-        Health result = await(check);
+-        synchronized (lock) {
+-            lastResult = result;
+-            lastResultAt = nanoTime.getAsLong();
+-        }
+-        return result;
+-    }
+-
+-    private Health await(Future<?> check) {
+-        try {
+-            check.get(checkTimeoutNanos, TimeUnit.NANOSECONDS);
+-            return Health.up().build();
+-        } catch (TimeoutException ex) {
+-            return Health.down().withDetail("reason", "database did not answer within the check timeout").build();
+-        } catch (ExecutionException ex) {
+-            Throwable cause = ex.getCause() == null ? ex : ex.getCause();
+-            log.warn("Golden record database readiness check failed: {}", cause.getClass().getSimpleName());
+-            return Health.down().withDetail("error", cause.getClass().getSimpleName()).build();
+-        } catch (InterruptedException ex) {
+-            Thread.currentThread().interrupt();
+-            return Health.down().withDetail("reason", "interrupted").build();
+-        }
+-    }
+-
+-    @Override
+-    public void destroy() throws Exception {
+-        if (executor != null) {
+-            executor.shutdownNow();
+-        }
+-        if (ping != null) {
+-            ping.close();
+-        }
+-    }
+-}
+-```
+-
+-Adds the readiness contributor for the golden record database. A health request waits at most the check timeout on one daemon thread; results are cached for the minimum interval, only one ping runs at a time, and a ping that overruns is abandoned rather than piling up threads, so readiness turns UP again on the first check after the database is reachable. Without settings it returns UNKNOWN, which keeps the readiness group UP exactly as today.
+-
+-*Target `src/main/java/com/albertsons/meitem/goldenrecord/health/MongoReadinessPing.java` (new file).*
+-
+-```java
+-package com.albertsons.meitem.goldenrecord.health;
+-
+-import com.albertsons.meitem.goldenrecord.config.MeitemGoldenRecordPropertiesConfig;
+-import com.albertsons.meitem.goldenrecord.config.MongoConnectionStrings;
+-import com.mongodb.ConnectionString;
+-import com.mongodb.MongoClientSettings;
+-import com.mongodb.ReadPreference;
+-import com.mongodb.client.MongoClient;
+-import com.mongodb.client.MongoClients;
+-import org.bson.Document;
+-
+-import java.util.concurrent.TimeUnit;
+-
+-/**
+- * Pings the golden record database through its own small client built from the same endpoint and credentials as the
+- * business client. The client is deliberately not a Spring bean: a MongoClient or MongoDatabaseFactory bean would compete
+- * with the application's primary factory, and the short health timeouts must never apply to business queries.
+- */
+-final class MongoReadinessPing implements GoldenRecordDatabaseHealthIndicator.Ping {
+-
+-    private static final Document PING = new Document("ping", 1);
+-
+-    private final MongoClient client;
+-    private final String database;
+-
+-    MongoReadinessPing(MongoClient client, String database) {
+-        this.client = client;
+-        this.database = database;
+-    }
+-
+-    static MongoReadinessPing create(MeitemGoldenRecordPropertiesConfig db, MongoReadinessProperties settings) {
+-        ConnectionString connectionString = new ConnectionString(MongoConnectionStrings.build(
+-                db.getUrlPrefix(), db.getHost(), db.getUsername(), db.getPassword()));
+-        // Applied after the connection string, so these bounds win over any timeout options the URI carries.
+-        MongoClientSettings clientSettings = MongoClientSettings.builder()
+-                .applyConnectionString(connectionString)
+-                .applyToClusterSettings(cluster -> cluster
+-                        .serverSelectionTimeout(settings.getServerSelectionTimeout().toMillis(), TimeUnit.MILLISECONDS))
+-                .applyToSocketSettings(socket -> socket
+-                        .connectTimeout(settings.getConnectTimeout().toMillis(), TimeUnit.MILLISECONDS)
+-                        .readTimeout(settings.getSocketTimeout().toMillis(), TimeUnit.MILLISECONDS))
+-                .build();
+-        return new MongoReadinessPing(MongoClients.create(clientSettings), db.getDatabase());
+-    }
+-
+-    @Override
+-    public void ping() {
+-        // primaryPreferred: any selectable server (a router of a sharded cluster, or a replica-set member while a new
+-        // primary is being elected) answers, so losing one primary alone does not make the pod unready.
+-        client.getDatabase(database).runCommand(PING, ReadPreference.primaryPreferred());
+-    }
+-
+-    @Override
+-    public void close() {
+-        client.close();
+-    }
+-}
+-```
+-
+-Builds a small dedicated client from the same connection string helper and credentials as the golden record client, with its own selection, connect and read bounds, and pings with primaryPreferred so any selectable server answers. The business clients and their timeouts are not touched, and the client is closed when the indicator is destroyed.
+-
+-*Target `src/main/java/com/albertsons/meitem/goldenrecord/health/GoldenRecordHealthConfiguration.java` (new file).*
+-
+-```java
+-package com.albertsons.meitem.goldenrecord.health;
+-
+-import com.albertsons.meitem.goldenrecord.config.MeitemGoldenRecordPropertiesConfig;
+-import org.springframework.boot.context.properties.EnableConfigurationProperties;
+-import org.springframework.context.annotation.Bean;
+-import org.springframework.context.annotation.Configuration;
+-
+-@Configuration(proxyBeanMethods = false)
+-@EnableConfigurationProperties(MongoReadinessProperties.class)
+-public class GoldenRecordHealthConfiguration {
+-
+-    /**
+-     * Always registered: the readiness group names this contributor ("goldenRecordDatabase"), and a group that names a
+-     * missing contributor fails startup. Without settings it reports UNKNOWN, which keeps the readiness group UP.
+-     */
+-    @Bean
+-    public GoldenRecordDatabaseHealthIndicator goldenRecordDatabaseHealthIndicator(MeitemGoldenRecordPropertiesConfig database,
+-                                                                                   MongoReadinessProperties settings) {
+-        if (!settings.isConfigured()) {
+-            return GoldenRecordDatabaseHealthIndicator.notConfigured();
+-        }
+-        return new GoldenRecordDatabaseHealthIndicator(MongoReadinessPing.create(database, settings),
+-                settings.getCheckTimeout(), settings.getMinCheckInterval(), System::nanoTime);
+-    }
+-}
+-```
+-
+-Registers the contributor under the name goldenRecordDatabase in every environment, active only when all five settings are present. Registering it always matters: the readiness group names it, and naming a missing contributor stops the application from starting.
+@@ -432,3 +53,3 @@
+-# Merge into the existing management: and goldenrecord: mappings; do not add second top-level keys.
+-# Only the group entries and the goldenrecord.health.mongo block are new. The probes and show-details keys come from the
+-# configuration cleanup that ships earlier; goldenrecord.health sits next to goldenrecord.publish.
++# Merge into the existing management: mapping; do not add a second top-level key.
++# Replaces the management.health block at lines 107-111. The configuration cleanup (PX-XXX) sets
++# management.endpoint.health.probes.enabled to the same value; keep one copy of the key.
+@@ -440 +61,3 @@
+-      show-details: never
++      # The db contributor exists only when simsdb2.enabled is true. Without this, a readiness group that
++      # names db fails startup in every environment where Db2 is off.
++      validate-group-membership: false
+@@ -445,3 +68 @@
+-          include: readinessState,goldenRecordDatabase
+-
+-goldenrecord:
++          include: readinessState,mongo,db
+@@ -448,0 +70,2 @@
++    diskspace:
++      enabled: false
+@@ -450,6 +73,3 @@
+-      # Blank = check inactive (UNKNOWN, readiness as before). Set all five or none.
+-      server-selection-timeout: ${GOLDENRECORD_HEALTH_MONGO_SERVER_SELECTION_TIMEOUT:}
+-      connect-timeout: ${GOLDENRECORD_HEALTH_MONGO_CONNECT_TIMEOUT:}
+-      socket-timeout: ${GOLDENRECORD_HEALTH_MONGO_SOCKET_TIMEOUT:}
+-      check-timeout: ${GOLDENRECORD_HEALTH_MONGO_CHECK_TIMEOUT:}
+-      min-check-interval: ${GOLDENRECORD_HEALTH_MONGO_MIN_CHECK_INTERVAL:}
++      enabled: true
++    db:
++      enabled: true
+@@ -458 +78 @@
+-Declares both probe groups explicitly: liveness keeps only the framework liveness state, readiness adds the golden record database check. The MEITEM source database stays out of readiness because the statistics, item and session paths can still serve while only the source views are unavailable, and its placement in the target cluster is not decided. Mail, Db2, Kafka and outbound HTTP stay out of both groups. The five settings default to blank, which keeps readiness as it is today until each environment sets them.
++Enables the liveness and readiness health groups through the bound `management.endpoint.health.probes.enabled` key in place of the deprecated `management.health.probes.enabled` alias. Readiness is built only from health contributors that Spring Boot already registers:
+@@ -460 +80,7 @@
+-**Notes:** If the check timeout exceeds the deployed readiness probe timeout, the kubelet counts every slow check as a failure, so derive the probe timeout from the check bounds. A database outage across a whole region makes every pod there unready, so regional routing must then shift traffic to the other region. Undo by blanking the `goldenrecord.health.mongo` values, which makes the check report UNKNOWN and readiness behave as today.
++- `mongo`: Spring Boot registers its MongoDB health contributor because the application defines `MongoTemplate` beans. Excluding `MongoAutoConfiguration` and `MongoDataAutoConfiguration` does not prevent this, because the contributor depends on the template beans, not on those auto-configurations. With two templates the contributor is a composite of `meitemGoldenrecordMongoTemplate` and `meitemDevMongoTemplate`, and each runs the `hello` command through its own template. Readiness therefore covers the golden record database, which also holds the HTTP sessions and user profiles, and the MEITEM source database.
++- `db`: Spring Boot registers its DataSource health contributor only when the `simsDb2DataSource` bean exists, that is, when `simsdb2.enabled` is true. The contributor validates a Db2 connection on each check. Where Db2 is off, the readiness group has no `db` member and behaves as `readinessState` plus `mongo`.
++- Liveness keeps only `livenessState`, so no database outage restarts a pod. Mail, Kafka and outbound HTTP stay out of both groups. The aggregate `/management/health` endpoint keeps reporting every contributor, as it does today.
++
++`management.health.mongo.enabled` and `management.health.db.enabled` are already true by default. Stating them makes the readiness dependency explicit and gives each environment one property to remove a database from readiness without a code change. No Java code, custom health indicator or additional MongoDB client is added.
++
++**Notes:** The MongoDB check runs through the business templates, so it inherits their client bounds: up to the 30-second server selection wait, and no socket read limit until [PX-XXX](#p2-002-mongodb-operations-have-no-socket-read-operation-or-query-time-limit-and-configuration-cannot-add-one) adds one. A slow check holds the health request for that long. Readiness drops when either MongoDB database, or an enabled Db2, is unreachable, including during an Atlas election that outlasts server selection. Db2 serves only the division expansion views, so set `management.health.db.enabled: false` in any environment where a Db2 outage should not remove pods from traffic. The `db` check runs on `DriverManagerDataSource`, which has no pool, so every check opens a new Db2 connection. Turning off group-membership validation also stops startup from catching a misspelled group member, so keep the include lists exactly as shown. A database outage across a whole region makes every pod there unready, so regional routing must then shift traffic to the other region. Undo by restoring `include: readinessState` for the readiness group.

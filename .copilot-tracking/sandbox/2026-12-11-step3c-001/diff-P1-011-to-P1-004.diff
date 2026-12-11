@@ -1,0 +1,11 @@
+--- 
++++ 
+@@ -478 +478 @@
+-# goldenrecord.health is the same block that holds the readiness-check settings; only attribute-mapping is new here.
++# goldenrecord.health is a new block; attribute-mapping is its only entry.
+@@ -489 +489 @@
+-**Notes:** With the retry interval blank, each mapping access after a failed load can start one reload whose caller waits up to the database client timeouts, so set the interval if that load matters. Mapping responses cached while the mapping was missing refresh only on the next uncached mapping use or when the cache lifetime expires. Undo by reverting the mapping service and removing the health component.
++**Notes:** With the retry interval blank, each mapping access after a failed load can start one reload whose caller waits up to the database client timeouts, so set the interval if that load matters. Mapping responses cached while the mapping was missing are cleared only after a reload succeeds, and a reload starts only on the next uncached mapping use. Undo by reverting the mapping service and removing the health component.
+@@ -492,2 +491,0 @@
+-
+----

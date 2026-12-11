@@ -1,0 +1,69 @@
+############################## CHANGE-AA-002
+- proposed_implementations.1.release_condition.partner_target_ids.0: TGT-012-04
+- proposed_implementations.1.cross_group_requires.0.change_id: CHANGE-AA-012
+- proposed_implementations.1.cross_group_requires.0.resolved_target_ids.0: TGT-012-04
+- proposed_implementations.2.proposed_implementation.replaces_or_updates_evidence_ids.1: EV-F-007-02
+- proposed_implementations.2.proposed_implementation.replaces_or_updates_evidence_ids.2: EV-F-007-03
+- proposed_implementations.2.depends_on_target_ids.1: TGT-007-04
+- depends_on_change_ids.0: CHANGE-AA-007
+- required_by_change_ids.1: CHANGE-AA-012
+- required_by_change_ids.2: CHANGE-AA-014
+- co_release_partner_change_ids.0: CHANGE-AA-012
+- release_gates.2: CHANGE-AA-012 consumer-thread wake/join on shutdown ships in the same release (co-release).
+############################## CHANGE-AA-003
+- risks.1: Topic tag values are the configured origin topics (one or two per logical topic), so meter cardinality stays bounded.
+- compatibility_considerations.4: Merge guidance: the replay change (CHANGE-AA-012) rewrites the same loops and keeps every status line; the freshness lines of TGT-003-05 and the window-read lines of TGT-012-03 sit in the same API methods and both stay.
+- required_by_change_ids.1: CHANGE-AA-010
+- required_by_change_ids.3: CHANGE-AA-012
+- required_by_change_ids.4: CHANGE-AA-014
+############################## CHANGE-AA-004
+- proposed_implementations.0.target.anchor_evidence_id: EV-F-019-01
+- proposed_implementations.7.target.anchor_evidence_id: EV-F-019-01
+############################## CHANGE-AA-005
+- objective: Give both MongoDB clients configurable connect, socket-read and server-selection timeouts through one client-settings seam, keep every driver default while a value is unset, and expose the connection-string logic as a shared utility for the dedicated readiness client.
+- existing_behavior.risk_statement_step2: During an Atlas election, partition or a half-open connection (CFS-A-002), an in-flight MongoDB read or write can wait indefinitely for a reply. Request threads, health-claims workers, the startup runners and the mongo health contributor all block on the same client, so a region that loses its zone primary can stall instead of failing recoverably as the approved Atlas contract requires. Waits on those threads without timeouts (F-007) extend the stall to callers.
+- what_this_solves: Removes the unbounded wait on MongoDB socket reads and operations on both clients (MONGO-006), makes the bounds deployment values instead of code, and provides the shared connection-string contract that the dedicated readiness check uses so readiness never needs to shorten the business client timeouts.
+- proposed_implementations.0.proposed_implementation.narrative_explanation: New final utility class that holds the connection-string logic that MongoDbConfiguration builds today. The body of build and the four private helpers are moved without changing any statement or message, so the same inputs give the same string (scheme normalization, quote stripping, host trimming after the scheme, last '@' and first '/', URL-encoded credentials, and the fixed authSource=admin&ssl=true options). Moving it into a public class lets the dedicated readiness client build its connection string from the same endpoint and credentials without copying the logic. Options in the configured host are still dropped on purpose: a host value that could switch TLS or the authentication database would be a security-relevant change, so timeouts come from explicit settings instead.
+- proposed_implementations.4.target.anchor_evidence_id: EV-F-019-01
+- risks.1.mitigation: Shipping the seam with unset values changes nothing; the release gate ties setting values to the failure-surfacing change for swallowed results (CHANGE-AA-014) being in place.
+- compatibility_considerations.2: The dedicated readiness client (CHANGE-AA-001) depends on MongoConnectionStrings.build with exactly the published signature and builds its own MongoClientSettings with its own goldenrecord.health.* timeouts; it does not reuse goldenrecord.mongo.client values and is not a Spring bean.
+- co_release_partner_change_ids.0: CHANGE-AA-007
+- release_gates.0: Before any goldenrecord.mongo.client value is set in a deployment: values approved by the application and database owners, sized against the slowest legitimate server round trip per client and the request deadlines, and the change that surfaces swallowed MongoDB failures (CHANGE-AA-014) released.
+############################## CHANGE-AA-008
+- proposed_implementations.0.release_condition.consumer_target_ids.3: TGT-010-04
+- proposed_implementations.0.release_condition.consumer_target_ids.4: TGT-012-05
+- proposed_implementations.3.release_condition.consumer_target_ids.1: TGT-010-07
+- proposed_implementations.3.release_condition.consumer_target_ids.2: TGT-010-08
+- required_by_change_ids.0: CHANGE-AA-009
+- required_by_change_ids.1: CHANGE-AA-010
+- required_by_change_ids.3: CHANGE-AA-012
+############################## CHANGE-AA-011
+- proposed_implementations.7.target.anchor_evidence_id: EV-F-019-01
+- proposed_implementations.8.depends_on_target_ids.2: TGT-009-07
+- proposed_implementations.8.cross_group_requires.0.change_id: CHANGE-AA-009
+- proposed_implementations.8.cross_group_requires.0.resolved_target_ids.0: TGT-009-07
+- proposed_implementations.9.depends_on_target_ids.2: TGT-010-01
+- proposed_implementations.9.depends_on_target_ids.3: TGT-010-06
+- proposed_implementations.9.blocked_by.0: approval_required:TGT-010-05
+- proposed_implementations.9.blocked_by.1: awaiting_allowed_consumer:TGT-010-06,TGT-010-07,TGT-010-08
+- proposed_implementations.9.blocked_by.2: approval_required:TGT-010-06
+- proposed_implementations.9.blocked_by.3: approval_required:TGT-010-07
+- proposed_implementations.9.blocked_by.4: approval_required:TGT-010-08
+- proposed_implementations.9.cross_group_requires.0.change_id: CHANGE-AA-010
+- proposed_implementations.9.cross_group_requires.0.resolved_target_ids.0: TGT-010-01
+- proposed_implementations.9.cross_group_requires.0.resolved_target_ids.1: TGT-010-06
+- proposed_implementations.15.blocked_by.0: approval_required:TGT-010-05
+- proposed_implementations.15.blocked_by.1: awaiting_allowed_consumer:TGT-010-06,TGT-010-07,TGT-010-08
+- proposed_implementations.15.blocked_by.2: approval_required:TGT-010-06
+- proposed_implementations.15.blocked_by.3: approval_required:TGT-010-07
+- proposed_implementations.15.blocked_by.4: approval_required:TGT-010-08
+- depends_on_change_ids.4: CHANGE-AA-009
+- depends_on_change_ids.5: CHANGE-AA-010
+############################## CHANGE-AA-015
+- proposed_implementations.2.target.anchor_evidence_id: EV-F-019-01
+- risks.2: The reload runs on the next access that reads the mapping. A cached response does not read it: while every mapping request is a cache hit (for example only GET /mapping/gr-ods-paths is called and its empty answer is cached), recovery of that endpoint waits for an uncached mapping use (the unique-attributes endpoint, a not yet cached UPC in the combined or ODS lookup) or for goldenrecord.cache.ttl (CHANGE-AA-016) to expire the entry. The attributeMappings health component and the availability gauge show the missing mapping meanwhile.
+- risks.3: A request that started reading the empty mapping before the reload finished can store its response after the caches were cleared; the response cache of CHANGE-AA-016 discards fills that started before a clear, and with another cache manager such an entry stays until the time-to-live or the next clear.
+- compatibility_considerations.4: The cache names grOdsMappingPaths, combinedByUpc and odsDataByUpc are today's @Cacheable names in GoldenItemRecordController; if a later change renames one of them, MAPPING_RESPONSE_CACHES must follow. Clearing works with any CacheManager (today Spring Boot's in-memory manager, after CHANGE-AA-016 the bounded response cache manager).
+############################## CHANGE-AA-025
+- compatibility_considerations.4: The unresolved-placeholder checks (TGT-025-07..10) are approval-gated because they turn values that start the application today into startup failures without any regional defect behind them. CHANGE-AA-019 removes built-in host defaults under a release gate instead, because the region-specific built-in host is itself the defect (P0-AA-003: a pod silently binds to one region's endpoint); both classifications are deliberate and recorded in each change's compatibility notes.
+############################## CHANGE-AA-006

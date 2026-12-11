@@ -28,6 +28,10 @@ storage:
     remediation_planning:
       path: .copilot-tracking/plans/handoffs/
 
+    remediation_plan_amendment:
+      path: .copilot-tracking/plans/handoffs/
+      superseded_copies_path: ".copilot-tracking/plans/{run_date}/superseded/"
+
     assessment_report:
       path: .copilot-tracking/plans/handoffs/
 
@@ -124,6 +128,33 @@ phase_requirements:
       - wave_distribution
       - illustrative_code_summary
       - targeted_discovery_summary
+    optional_sections:
+      - plan_amendments
+  remediation_plan_amendment:
+    phase_order: 03C
+    file_name: 03A-planning-summary.yml
+    output_behavior: regenerate_step_3a_handoff_from_amended_plan
+    previous_version_behavior: copy_to_superseded_copies_path
+    required_sections:
+      - change_summary
+      - priority_distribution
+      - wave_distribution
+      - illustrative_code_summary
+      - targeted_discovery_summary
+      - plan_amendments
+    plan_amendments_required_fields:
+      - applied
+      - authoritative_plan_version
+      - superseded_plan_versions
+      - amendments
+      - classification_amendments
+      - step_4_must_not_use
+      - open_items
+    permitted_behavior:
+      - record_human_sme_priority_override
+      - record_human_sme_classification_amendment
+      - record_human_sme_finding_disposition
+      - record_human_sme_added_finding
   assessment_report:
     file_name: 03B-report-summary.yml
     required_sections:

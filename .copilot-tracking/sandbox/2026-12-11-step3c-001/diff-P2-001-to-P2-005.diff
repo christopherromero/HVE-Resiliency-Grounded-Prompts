@@ -1,0 +1,27 @@
+--- 
++++ 
+@@ -252 +252 @@
+-# Merge goldenrecord.observability into the existing goldenrecord: mapping, and logging.pattern into an existing logging:
++# Merge goldenrecord.region and goldenrecord.observability into the existing goldenrecord: mapping, and logging.pattern into an existing logging:
+@@ -261,0 +262,3 @@
++  region:
++    # Region this deployment serves, shown in log lines and as the metric region tag; blank = no region shown.
++    id: ${GOLDENRECORD_REGION_ID:}
+@@ -268 +271 @@
+-Adds region and correlation to the default console log line without replacing Spring Boot's pattern. The level column gains ` region=<id>` only when goldenrecord.region.id is set, and the correlation slot prints `correlation=<id>` only on threads that carry an id, so background threads and deployments without a region print exactly what they print today. The inbound correlation header name is a deployment value and is blank by default.
++Adds region and correlation to the default console log line without replacing Spring Boot's pattern. The level column gains ` region=<id>` only when goldenrecord.region.id is set, and the correlation slot prints `correlation=<id>` only on threads that carry an id, so background threads and deployments without a region print exactly what they print today. The region and the inbound correlation header name are deployment values and are blank by default.
+@@ -275 +277,0 @@
+-import com.albertsons.meitem.goldenrecord.region.RegionIdentity;
+@@ -276,0 +279 @@
++import org.springframework.beans.factory.annotation.Value;
+@@ -288,3 +291,7 @@
+-    public MeterRegistryCustomizer<MeterRegistry> regionCommonTag(RegionIdentity regionIdentity) {
+-        return registry -> regionIdentity.regionId()
+-                .ifPresent(region -> registry.config().commonTags(REGION_TAG, region));
++    public MeterRegistryCustomizer<MeterRegistry> regionCommonTag(@Value("${goldenrecord.region.id:}") String regionId) {
++        String region = regionId == null ? "" : regionId.trim();
++        return registry -> {
++            if (!region.isEmpty()) {
++                registry.config().commonTags(REGION_TAG, region);
++            }
++        };

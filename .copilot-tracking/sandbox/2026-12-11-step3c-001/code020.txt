@@ -1,0 +1,334 @@
+====================================================================================================
+CHANGE-AA-020 TGT-020-05 test source/src/containerTest/java/com/albertsons/meitem/goldenrecord/assurance/support/RequiredSettingsTest.java RequiredSettingsTest; RequiredSettings; AssuranceSettings new_file
+NARR: Shared harness that runs without Docker. RequiredSettings reads application.yml from the classpath and lists every placeholder without a default. AssuranceSettings supplies all of them for a test that starts the whole application: both MongoDB endpoints point at the test replica set, Kafka uses the test broker with PLAINTEXT, the region and the origin topics are test values, the dedicated readiness check of the golden record database gets short test timeouts, random credentials replace the defaults, the majority write timeout gets a test value, and the mail and publish hosts point at a closed loopback port. Email reports are switched off and Db2 stays disabled. The test proves the placeholder detection and fails as soon as application.yml gains a required setting that the harness does not supply, so the container suites never depend on the build machine's environment or on the test resource file of another application. It lives in the container test source set and needs no Docker, so it runs in every build through check.
+DEPS: ['TGT-020-04'] REL: {'type': 'independent'} CG: None
+BOUNDARY allowed: True approval: not_required validates: ['TGT-020-04']
+// Illustrative proposal only.
+// RequiredSettings.java
+package com.albertsons.meitem.goldenrecord.assurance.support;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Lists the settings that application.yml uses without a default, so a test that starts the whole application fails
+ * with the names it forgot to supply instead of an unresolved-placeholder error deep in startup.
+ */
+public final class RequiredSettings {
+
+    private static final Pattern WITHOUT_DEFAULT = Pattern.compile("\\$\\{([A-Za-z0-9_.\\-]+)}");
+
+    private RequiredSettings() {
+    }
+
+    public static Set<String> requiredNames() {
+        return requiredNames(applicationYaml());
+    }
+
+    public static Set<String> requiredNames(String yaml) {
+        Set<String> names = new TreeSet<>();
+        for (String line : yaml.split("\\R")) {
+            if (line.trim().startsWith("#")) {
+                continue;
+            }
+            Matcher matcher = WITHOUT_DEFAULT.matcher(line);
+            while (matcher.find()) {
+                names.add(matcher.group(1));
+            }
+        }
+        return names;
+    }
+
+    public static Set<String> missing(Set<String> required, Map<String, String> supplied) {
+        Set<String> missing = new TreeSet<>(required);
+        missing.removeAll(supplied.keySet());
+        return missing;
+    }
+
+    public static void assertSupplied(Map<String, String> supplied) {
+        Set<String> missing = missing(requiredNames(), supplied);
+        if (!missing.isEmpty()) {
+            throw new IllegalStateException("application.yml requires settings that the test does not supply: " + missing
+                    + ". Add them to AssuranceSettings; tests never read them from the build machine's environment.");
+        }
+    }
+
+    static String applicationYaml() {
+        try (InputStream in = RequiredSettings.class.getResourceAsStream("/application.yml")) {
+            if (in == null) {
+                throw new IllegalStateException("application.yml is not on the test classpath");
+            }
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+}
+
+// AssuranceSettings.java
+package com.albertsons.meitem.goldenrecord.assurance.support;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Every setting the whole application needs in a container test, supplied by the test itself. Remote HTTP and mail
+ * hosts point at a closed loopback port, so a test never reaches a shared relay or another service.
+ */
+public final class AssuranceSettings {
+
+    public static final String GOLDEN_RECORD_DATABASE = "assurance_goldenrecord";
+    public static final String SOURCE_DATABASE = "assurance_meitem_source";
+
+    private AssuranceSettings() {
+    }
+
+    public record MongoEndpoint(String hostAndPort, String username, String password) {
+    }
+
+    public static Map<String, String> fullApplication(MongoEndpoint mongo, String kafkaBootstrapServers, String regionId,
+                                                      List<String> originTopics) {
+        Map<String, String> settings = new LinkedHashMap<>();
+        settings.put("MEITEM_GOLDENRECORD_MONGODB_URL_PREFIX", "mongodb");
+        settings.put("MEITEM_GOLDENRECORD_MONGODB_DBNAME", GOLDEN_RECORD_DATABASE);
+        settings.put("MEITEM_GOLDENRECORD_MONGODB_HOST", mongo.hostAndPort());
+        settings.put("MEITEM_GOLDENRECORD_MONGODB_USER_NAME", mongo.username());
+        settings.put("MEITEM_GOLDENRECORD_MONGODB_PWD", mongo.password());
+        settings.put("MEITEM_SOURCE_MONGODB_URL_PREFIX", "mongodb");
+        settings.put("MEITEM_SOURCE_MONGODB_DBNAME", SOURCE_DATABASE);
+        settings.put("MEITEM_SOURCE_MONGODB_HOST", mongo.hostAndPort());
+        settings.put("MEITEM_SOURCE_MONGODB_USER_NAME", mongo.username());
+        settings.put("MEITEM_SOURCE_MONGODB_PWD", mongo.password());
+        settings.put("KAFKA_BOOTSTRAP_SERVERS", kafkaBootstrapServers);
+        // The test brokers listen without SASL; with PLAINTEXT the clients ignore the SASL settings.
+        settings.put("KAFKA_SECURITY_PROTOCOL", "PLAINTEXT");
+        settings.put("KAFKA_USERNAME", "assurance");
+        settings.put("KAFKA_PASSWORD", UUID.randomUUID().toString());
+        settings.put("GOLDEN_PUBLISH_CDC_TOPIC", "assurance-golden-publish-cdc");
+        settings.put("GOLDENRECORD_KAFKA_ORIGIN_TOPICS", String.join(",", originTopics));
+        settings.put("GOLDENRECORD_REGION_ID", regionId);
+        // Test value: majority writes wait at most this long for acknowledgement.
+        settings.put("GOLDENRECORD_MONGO_WRITE_TIMEOUT", "5s");
+        // Short test values for the dedicated readiness check of the golden record database (all five or none).
+        settings.put("GOLDENRECORD_HEALTH_MONGO_SERVER_SELECTION_TIMEOUT", "2s");
+        settings.put("GOLDENRECORD_HEALTH_MONGO_CONNECT_TIMEOUT", "1s");
+        settings.put("GOLDENRECORD_HEALTH_MONGO_SOCKET_TIMEOUT", "2s");
+        settings.put("GOLDENRECORD_HEALTH_MONGO_CHECK_TIMEOUT", "3s");
+        settings.put("GOLDENRECORD_HEALTH_MONGO_MIN_CHECK_INTERVAL", "1s");
+        settings.put("SPRING_SECURITY_USER_NAME", "assurance");
+        settings.put("SPRING_SECURITY_USER_PASSWORD", UUID.randomUUID().toString());
+        settings.put("MAIL_SMTP_HOST", "127.0.0.1");
+        settings.put("MAIL_SMTP_PORT", String.valueOf(closedLoopbackPort()));
+        settings.put("REPORT_EMAIL_ENABLED", "false");
+        settings.put("SIMS_DB2_ENABLED", "false");
+        settings.put("GOLDENRECORD_PUBLISH_BASE_URL", "http://127.0.0.1:" + closedLoopbackPort());
+        return settings;
+    }
+
+    static int closedLoopbackPort() {
+        try (ServerSocket socket = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            return socket.getLocalPort();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+}
+
+// RequiredSettingsTest.java
+package com.albertsons.meitem.goldenrecord.assurance.support;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class RequiredSettingsTest {
+
+    @Test
+    void findsPlaceholdersWithoutDefaultAndIgnoresDefaultsAndComments() {
+        String yaml = String.join("\n",
+                "sample:",
+                "  host: ${REQUIRED_HOST}",
+                "  port: ${OPTIONAL_PORT:25}",
+                "  # ${COMMENTED_OUT}",
+                "  region: ${EMPTY_DEFAULT:}");
+
+        assertThat(RequiredSettings.requiredNames(yaml)).containsExactly("REQUIRED_HOST");
+    }
+
+    @Test
+    void reportsOnlyTheSettingsThatAreNotSupplied() {
+        assertThat(RequiredSettings.missing(Set.of("FIRST", "SECOND"), Map.of("FIRST", "value"))).containsExactly("SECOND");
+    }
+
+    @Test
+    void containerSuitesSupplyEverySettingTheApplicationRequires() {
+        Map<String, String> settings = AssuranceSettings.fullApplication(
+                new AssuranceSettings.MongoEndpoint("127.0.0.1:27017", "assurance", "not-used"), "127.0.0.1:9092",
+                "assurance-a", List.of("assurance-golden-record-a", "assurance-golden-record-b"));
+
+        assertThat(RequiredSettings.missing(RequiredSettings.requiredNames(), settings))
+                .as("a change added a setting without a default to application.yml; add it to AssuranceSettings")
+                .isEmpty();
+    }
+}
+
+====================================================================================================
+CHANGE-AA-020 TGT-020-08 test source/src/containerTest/java/com/albertsons/meitem/goldenrecord/assurance/AtlasElectionReadinessTest.java AtlasElectionReadinessTest new_file
+NARR: Container suite that starts the whole application against the TLS replica set. It checks that both probes are UP while a primary exists, that a golden record write reaches the server with majority write concern and the configured write timeout, and that after a forced primary step-down the pod stays ready because the member is still reachable, a write during the step-down fails with a handled data-access error instead of hanging, and the same running process writes again after the election. When the container is paused, readiness turns unavailable within the bounded check while liveness stays 200, and after the container resumes readiness returns to 200 without a restart, which also proves that timed-out checks do not leave readiness stuck. One replica set shows election and outage recovery; it does not show how losing one zone's primary affects the other zones of a sharded global cluster.
+DEPS: ['TGT-020-07', 'TGT-001-01', 'TGT-001-02', 'TGT-001-03', 'TGT-001-04', 'TGT-001-05', 'TGT-008-01', 'TGT-008-02', 'TGT-008-03', 'TGT-008-06'] REL: {'type': 'independent'} CG: [{'change_id': 'CHANGE-AA-001', 'kind': 'depends_on', 'need': 'Readiness group readinessState,goldenRecordDatabase with the dedicated, bounded and cached ping (primaryPreferred) on its own client built with MongoConnectionStrings.build from the meitemgoldenrecord endpoint and credentials, active when the five GOLDENRECORD_HEALTH_MONGO_* settings are set (AssuranceSettings sets them): readiness is 200 while a server is selectable, including while the only member is secondary after a step-down, turns 5xx when MongoDB is unreachable, and returns to 200 afterwards without a restart; liveness stays livenessState only', 'resolved_target_ids': ['TGT-001-01', 'TGT-001-02', 'TGT-001-03', 'TGT-001-04', 'TGT-001-05']}, {'change_id': 'CHANGE-AA-008', 'kind': 'depends_on', 'need': 'MongoTemplate.setWriteConcern on meitemGoldenrecordMongoTemplate (and the client default) is WriteConcern.MAJORITY with wtimeout from goldenrecord.mongo.consistency.write-timeout (GOLDENRECORD_MONGO_WRITE_TIMEOUT, AssuranceSettings sets 5s), so every write through that template, including a raw org.bson.Document insert, is sent with w: majority and wtimeout 5000', 'resolved_target_ids': ['TGT-008-01', 'TGT-008-02', 'TGT-008-03', 'TGT-008-06']}]
+BOUNDARY allowed: True approval: not_required validates: ['TGT-020-04']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.assurance;
+
+import com.albertsons.meitem.goldenrecord.assurance.support.AssuranceSettings;
+import com.albertsons.meitem.goldenrecord.assurance.support.RegionalKafkaCluster;
+import com.albertsons.meitem.goldenrecord.assurance.support.RunningApplication;
+import com.albertsons.meitem.goldenrecord.assurance.support.TlsMongoReplicaSet;
+import org.bson.Document;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.testcontainers.junit.jupiter.Testcontainers;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.UUID;
+
+import static com.albertsons.meitem.goldenrecord.assurance.support.RunningApplication.LIVENESS;
+import static com.albertsons.meitem.goldenrecord.assurance.support.RunningApplication.READINESS;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.awaitility.Awaitility.await;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
+
+/**
+ * The whole application against a TLS replica set. Readiness follows whether the driver can still select a server,
+ * liveness never depends on MongoDB, golden record writes ask for majority acknowledgement, and the same running process
+ * recovers after a primary election or an outage without a restart.
+ */
+@Testcontainers(disabledWithoutDocker = true)
+class AtlasElectionReadinessTest {
+
+    private static final String PROBE_COLLECTION = "assurance_write_probe";
+    private static final List<String> ORIGIN_TOPICS = List.of("assurance-golden-record-a", "assurance-golden-record-b");
+
+    private static TlsMongoReplicaSet mongo;
+    private static RegionalKafkaCluster kafka;
+    private static RunningApplication application;
+
+    @BeforeAll
+    static void startApplication() throws Exception {
+        mongo = TlsMongoReplicaSet.start();
+        kafka = RegionalKafkaCluster.start();
+        kafka.createTopics(ORIGIN_TOPICS);
+        application = RunningApplication.start(
+                AssuranceSettings.fullApplication(mongo.endpoint(), kafka.bootstrapServers(), "assurance-a", ORIGIN_TOPICS));
+    }
+
+    @AfterAll
+    static void stopApplication() {
+        if (application != null) {
+            application.close();
+        }
+        if (kafka != null) {
+            kafka.close();
+        }
+        if (mongo != null) {
+            mongo.close();
+        }
+    }
+
+    @Test
+    void probesAreUpWhileTheReplicaSetHasAPrimary() throws Exception {
+        assertThat(application.managementStatus(READINESS)).isEqualTo(200);
+        assertThat(application.managementStatus(LIVENESS)).isEqualTo(200);
+    }
+
+    @Test
+    void goldenRecordWritesAskForMajorityAcknowledgementWithABoundedWait() {
+        mongo.profileAllOperations(AssuranceSettings.GOLDEN_RECORD_DATABASE);
+
+        goldenRecordTemplate().insert(new Document("_id", "majority-" + UUID.randomUUID()), PROBE_COLLECTION);
+
+        Document writeConcern = mongo.lastInsertWriteConcern(AssuranceSettings.GOLDEN_RECORD_DATABASE, PROBE_COLLECTION);
+        assertThat(writeConcern).isNotNull();
+        assertThat(writeConcern.get("w")).isEqualTo("majority");
+        // AssuranceSettings sets the write timeout to 5s.
+        assertThat(((Number) writeConcern.get("wtimeout")).longValue()).isEqualTo(5000L);
+    }
+
+    @Test
+    void primaryStepDownFailsWritesRecoverablyAndKeepsThePodReady() throws Exception {
+        MongoTemplate template = goldenRecordTemplate();
+        template.insert(new Document("_id", "before-step-down-" + UUID.randomUUID()), PROBE_COLLECTION);
+
+        mongo.stepDownPrimary(Duration.ofSeconds(30));
+        try {
+            assertThat(mongo.isWritablePrimary()).isFalse();
+            // The member is still reachable, so server selection succeeds and the pod stays ready.
+            await().during(Duration.ofSeconds(5)).atMost(Duration.ofSeconds(10)).pollInterval(Duration.ofMillis(500))
+                    .until(() -> application.managementStatus(READINESS) == 200);
+            // The write fails with an error the caller can handle, instead of hanging.
+            assertTimeoutPreemptively(Duration.ofSeconds(30), () ->
+                    assertThatThrownBy(() -> template.insert(new Document("_id", "during-step-down-" + UUID.randomUUID()), PROBE_COLLECTION))
+                            .isInstanceOf(DataAccessException.class));
+        } finally {
+            mongo.awaitWritablePrimary(Duration.ofMinutes(2));
+        }
+
+        String afterElection = "after-step-down-" + UUID.randomUUID();
+        await().atMost(Duration.ofMinutes(1)).pollInterval(Duration.ofMillis(500)).ignoreExceptions()
+                .until(() -> insertOnce(template, afterElection));
+        assertThat(template.findById(afterElection, Document.class, PROBE_COLLECTION)).isNotNull();
+    }
+
+    @Test
+    void unreachableMongoWithdrawsReadinessButNotLivenessAndRecoversWithoutRestart() throws Exception {
+        mongo.pause();
+        try {
+            await().atMost(Duration.ofMinutes(2)).pollInterval(Duration.ofSeconds(1))
+                    .until(() -> application.managementStatus(READINESS) >= 500);
+            assertThat(application.managementStatus(LIVENESS)).isEqualTo(200);
+        } finally {
+            mongo.resume();
+        }
+
+        await().atMost(Duration.ofMinutes(2)).pollInterval(Duration.ofSeconds(1))
+                .until(() -> application.managementStatus(READINESS) == 200);
+        assertThat(application.managementStatus(LIVENESS)).isEqualTo(200);
+    }
+
+    private static MongoTemplate goldenRecordTemplate() {
+        return application.context().getBean("meitemGoldenrecordMongoTemplate", MongoTemplate.class);
+    }
+
+    private static boolean insertOnce(MongoTemplate template, String id) {
+        try {
+            template.insert(new Document("_id", id), PROBE_COLLECTION);
+        } catch (DuplicateKeyException alreadyApplied) {
+            // An earlier attempt was applied before its acknowledgement was lost.
+        }
+        return true;
+    }
+}
+

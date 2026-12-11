@@ -1,0 +1,5 @@
+--- 
++++ 
+@@ -280 +280 @@
+-                computeUncached(upc, groupCode, hasLiData, source, cacheKey), workExecutors.healthClaimsScan());
++                computeUncached(upc, groupCode, hasLiData, source, cacheKey), executor);

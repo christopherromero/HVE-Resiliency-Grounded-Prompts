@@ -1,0 +1,172 @@
+## open_questions
+- id: OQ-3A-001
+  change_id: CHANGE-AA-001
+  question: 'Which values do the environments use for the five goldenrecord.health.mongo settings (owner: platform and database owners)?'
+- id: OQ-3A-002
+  change_id: CHANGE-AA-001
+  question: 'Confirm that the MEITEM source database stays out of readiness (recommended: yes, it only feeds source-view comparisons and its Global Cluster membership is undecided).'
+## approval_register
+- change_id: CHANGE-AA-002
+  target_ids:
+  - TGT-002-06
+  - TGT-002-07
+  classifications:
+  - business_logic_change
+  required_approvers:
+  - Product owner (MSP Golden Record dashboard)
+  - API owner (golden record statistics endpoints)
+  approval_reason: Stopping a health-claims CSV export between parts as soon as shutdown starts sends fewer emails than today for an export that could still finish during the drain phase, and the new HTTP
+    503 response with chunksSent/upcCount changes the endpoint's status meaning and response body.
+- change_id: CHANGE-AA-003
+  target_ids:
+  - TGT-003-05
+  classifications:
+  - business_logic_change
+  required_approvers:
+  - Product owner of the golden record statistics dashboard
+  - Application owner
+  approval_reason: cacheFresh in the image-change count and item responses becomes false while a statistics consumer is failing, restarting or receiving no fetch responses, although its catch-up flag is
+    still set, so the dashboard shows the counts as not fresh during a Kafka outage instead of as current.
+## design_contract_approved_targets
+- change_id: CHANGE-AA-001
+  target_id: TGT-001-02
+  decision_id: ADR-ATLAS-001
+  approval_source: 'application-context/designs/Atlas-design.md#contract (contract rows: Readiness, Recovery)'
+- change_id: CHANGE-AA-001
+  target_id: TGT-001-03
+  decision_id: ADR-ATLAS-001
+  approval_source: 'application-context/designs/Atlas-design.md#contract (contract rows: Readiness, Recovery)'
+## new_deployment_variables
+- COMMENTED_OUT
+- EG_TOKEN_CLIENT_ID
+## new_required_deployment_variables
+- COMMENTED_OUT
+- EG_TOKEN_CLIENT_ID
+## plan_level_risks
+- id: PLAN-RISK-001
+  risk: 71 of 291 targets wait for an approval record and 0 for targeted discovery; 162 targets are implementation-allowed today. Changes with blocked targets are only partially implementable until owners
+    decide (approval_register, targeted_discovery_register).
+  mitigation: Owners decide per approval_register entry; Step 4 implements only allowed targets and records deviations.
+- id: PLAN-RISK-002
+  risk: The approved designs leave the shared store for cross-replica statistics, idempotency-key contracts with the publish service and the Legacy EG endpoints, the report-email send record, the owning-region
+    backfill, the record-scoped collection list and the Global Cluster membership of the MEITEM source database undecided. Targets that depend on them stay approval-gated; their illustrative code (MongoDB
+    stores in the golden record database and a runbook-gated owning-region backfill) is generated and ships only after the owner decisions.
+  mitigation: Architecture, product and partner owners decide the undecided inputs; the plan keeps technology-neutral contracts implementable and refreshes when decisions land.
+per_wave_commands:
+  '1':
+  - cd source && ./gradlew processResources
+  - cd source && ./gradlew test
+  - cd source && ./gradlew test --tests '*BoundedExecutorsTest' --tests '*WorkExecutorsTest' --tests '*HealthClaimsComparisonServiceExecutorTest' --tests '*ODSRecordServiceExecutorTest' --tests '*GoldenItemRecordControllerCombinedReadsTest'
+    --tests '*GoldenItemRecordServiceCountRefreshTest'
+  - cd source && ./gradlew test --tests '*BoundedResponseCacheTest' --tests '*GoldenRecordCacheConfigurationTest' --tests '*GoldenItemRecordControllerCacheTest' --tests '*ResponseCacheAnnotationsTest' --tests
+    '*ServiceCacheTtlSettingsTest'
+  - cd source && ./gradlew test --tests '*CommittedCredentialScanTest'
+  - cd source && ./gradlew test --tests '*GoldenRecordPublishConfigTest'
+  - cd source && ./gradlew test --tests '*KafkaConsumerStatusTest'
+  - cd source && ./gradlew test --tests '*KafkaTopicPropertiesTest' --tests '*KafkaTopicBindingTest'
+  - cd source && ./gradlew test --tests '*ManagementConfigurationTest' --tests '*ConfigurationPropertiesValidationTest'
+  - cd source && ./gradlew test --tests '*MicrometerFailureSignalsTest' --tests '*KafkaConsumerStatusTest' --tests '*KafkaConsumerLoopSignalsTest'
+  - cd source && ./gradlew test --tests '*MongoConnectionStringsTest' --tests '*MongoDbConfigurationClientSettingsTest'
+  - cd source && ./gradlew test --tests '*WorkExecutorsTest'
+  '2':
+  - cd source && ./gradlew test
+  - cd source && ./gradlew test --tests '*AttributeMappingServiceTest' --tests '*AttributeMappingHealthIndicatorTest'
+  - cd source && ./gradlew test --tests '*GoldenRecordDatabaseHealthIndicatorTest' --tests '*ProbeGroupsConfigurationTest'
+  - cd source && ./gradlew test --tests '*HealthClaimsComparisonFailureSignalsTest'
+  - cd source && ./gradlew test --tests '*HealthClaimsResultPurgeTest'
+  - cd source && ./gradlew test --tests '*KafkaConsumerShutdownTest'
+  - cd source && ./gradlew test --tests '*MongoConsistencyTest' --tests '*MongoDbConfigurationConsistencyTest' --tests '*ReadYourWritesTest' --tests '*GoldenItemRecordServiceReadYourWritesTest'
+  - cd source && ./gradlew test --tests '*OutboundRestClientsTest' --tests '*LegacyEgOAuthTokenServiceTest' --tests '*LegacyEgEnrichedAttributesServiceTest' --tests '*PublishGoldenRecordServiceTest'
+  - cd source && ./gradlew test --tests '*RegionIdentityTest' --tests '*RecordOwnershipTest' --tests '*GoldenItemRecordOwningRegionMappingTest' --tests '*GoldenItemRecordServiceOwnershipTest' --tests '*GoldenItemRecordAttributePathsTest'
+  - cd source && ./gradlew test --tests '*ShutdownSignalTest'
+  - cd source && ./gradlew test --tests '*ShutdownSignalTest' --tests '*ShutdownConfigurationTest' --tests '*HealthClaimsShutdownTest' --tests '*EmailReportServiceShutdownTest' --tests '*KafkaDebugScanShutdownTest'
+  - cd source && ./gradlew test --tests '*UniqueAttributesStreamingTest' --tests '*HealthClaimsResultPurgeTest'
+  '3':
+  - cd source && ./gradlew build
+  - cd source && ./gradlew dependencies --configuration runtimeClasspath
+  - cd source && ./gradlew dependencyInsight --dependency jackson-dataformat-xml --configuration runtimeClasspath
+  - cd source && ./gradlew dependencyInsight --dependency kafka-clients --configuration runtimeClasspath
+  - cd source && ./gradlew dependencyInsight --dependency reactor-netty-http --configuration runtimeClasspath
+  - cd source && ./gradlew dependencyInsight --dependency spring-security-crypto --configuration runtimeClasspath
+  - cd source && ./gradlew test
+  - 'cd source && ./gradlew test --tests ''*CorrelationIdFilterTest''   # after the gated targets are approved and applied'
+  - cd source && ./gradlew test --tests '*CorrelationIdFilterTest' --tests '*RegionMetricsConfigurationTest' --tests '*LoggingPatternTest' --tests '*MongoClientMetricsTest'
+  - cd source && ./gradlew test --tests '*DependencyAlignmentTest' --tests '*KafkaClientDefaultsTest'
+  - cd source && ./gradlew test --tests '*GoldenItemRecordServiceAuditFailureTest' --tests '*MspOdsAuditFailureTest'
+  - cd source && ./gradlew test --tests '*PublishOperationOutcomeTest'
+  '4':
+  - cd source && ./gradlew containerTest --tests '*RequiredSettingsTest'
+  - cd source && ./gradlew containerTest -PrequireContainerTests=true -PgoldenrecordTestMongoImage=$GOLDENRECORD_TEST_MONGO_IMAGE -PgoldenrecordTestKafkaImage=$GOLDENRECORD_TEST_KAFKA_IMAGE --tests '*RequiredSettingsTest'
+    --tests '*AtlasElectionReadinessTest'
+  - cd source && ./gradlew dependencies --configuration testRuntimeClasspath
+  - cd source && ./gradlew test
+  - cd source && ./gradlew test --tests '*GracefulShutdownReadinessTest'
+  - cd source && ./gradlew test jacocoTestReport
+per_wave_commands_after_approval:
+  '1':
+  - 'cd source && ./gradlew test   # after approval of CHANGE-AA-024'
+  - 'cd source && ./gradlew test --tests ''*CommittedCredentialScanTest'' --tests ''*SecurityUserPasswordDefaultTest''   # after approval of CHANGE-AA-022 (TGT-022-07)'
+  - 'cd source && ./gradlew test --tests ''*KafkaConsumerStatusTest'' --tests ''*KafkaFreshnessSignalTest''   # after approval of CHANGE-AA-003 (TGT-003-10)'
+  - 'cd source && ./gradlew test --tests ''*SessionUserProfilesTest'' --tests ''*AuthenticationControllerSessionTest'' --tests ''*SessionAuthenticationFilterTest''   # after approval of CHANGE-AA-024'
+  - 'cd source && ./gradlew test --tests ''*UnresolvedPlaceholderValidationTest'' --tests ''*EmailReportSwitchTest''   # after approval of CHANGE-AA-025 (TGT-025-16, TGT-025-17)'
+  - 'cd source && ./gradlew test --tests ''*WorkExecutorsTest'' --tests ''*GoldenItemRecordControllerReadTimeoutTest''   # after approval of CHANGE-AA-007 (TGT-007-16)'
+  '2':
+  - 'cd source && ./gradlew test   # after approval of CHANGE-AA-006'
+  - 'cd source && ./gradlew test --tests ''*DependencyGatesTest'' --tests ''*KafkaControllerAdmissionTest'' --tests ''*EmailReportControllerAdmissionTest''   # after approval of CHANGE-AA-006'
+  - 'cd source && ./gradlew test --tests ''*HealthClaimsComparisonFailureSignalsTest'' --tests ''*HealthClaimsDiffCountFailureStatusTest''   # after approval of CHANGE-AA-014 (TGT-014-05)'
+  - 'cd source && ./gradlew test --tests ''*HealthClaimsResultPurgeTest'' --tests ''*AllRecordsLimitTest'' --tests ''*HealthClaimsResultCapTest'' --tests ''*KafkaItemsCapTest''   # after approval of CHANGE-AA-017
+    (TGT-017-12, TGT-017-13, TGT-017-14)'
+  - 'cd source && ./gradlew test --tests ''*HealthClaimsScanStoreTest''   # after approval of CHANGE-AA-012 (TGT-012-10)'
+  - 'cd source && ./gradlew test --tests ''*KafkaConsumerShutdownTest'' --tests ''*RecordWindowTest'' --tests ''*KafkaConsumerReplayTest''   # after approval of CHANGE-AA-012 (TGT-012-06, TGT-012-07)'
+  - 'cd source && ./gradlew test --tests ''*LegacyEgTokenInvalidationTest''   # after approval of CHANGE-AA-004 (TGT-004-19)'
+  - 'cd source && ./gradlew test --tests ''*LegacyEgUnauthorizedResendTest''   # after approval of CHANGE-AA-004 (TGT-004-16)'
+  - 'cd source && ./gradlew test --tests ''*MongoConsistencyTest'' --tests ''*MongoDbConfigurationConsistencyTest'' --tests ''*ReadYourWritesTest'' --tests ''*GoldenItemRecordServiceReadYourWritesTest''
+    --tests ''*MongoDbConfigurationSourceConsistencyTest''   # after approval of CHANGE-AA-008 (TGT-008-12)'
+  - 'cd source && ./gradlew test --tests ''*OwningRegionBackfillTest''   # after approval of CHANGE-AA-009 (TGT-009-20)'
+  - 'cd source && ./gradlew test --tests ''*RegionIdentityTest'' --tests ''*RecordOwnershipTest'' --tests ''*GoldenItemRecordOwningRegionMappingTest'' --tests ''*GoldenItemRecordServiceOwnershipTest'' --tests
+    ''*MspOdsAuditOwnershipTest'' --tests ''*GoldenItemRecordServiceReservedPathTest'' --tests ''*GoldenItemRecordAttributePathsTest''   # after approval of CHANGE-AA-009 (TGT-009-16, TGT-009-17)'
+  - 'cd source && ./gradlew test --tests ''*Resilience4jDependencyGateTest'' --tests ''*DependencyBreakerCallSiteTest''   # after approval of CHANGE-AA-006'
+  - 'cd source && ./gradlew test --tests ''*SemaphoreDependencyGateTest'' --tests ''*DependencyGatesTest''   # after approval of CHANGE-AA-006'
+  - 'cd source && ./gradlew test --tests ''*ShutdownSignalTest'' --tests ''*HealthClaimsExportShutdownResponseTest''   # after approval of CHANGE-AA-002 (TGT-002-13)'
+  - 'cd source && ./gradlew test --tests ''*TokenRetryTest''   # after approval of CHANGE-AA-004 (TGT-004-15)'
+  '3':
+  - 'cd source && ./gradlew test   # after approval of CHANGE-AA-021'
+  - 'cd source && ./gradlew test   # after approval of CHANGE-AA-023'
+  - 'cd source && ./gradlew test --tests ''*CorrelationIdFilterTest'' --tests ''*CorrelationHeaderInterceptorTest''   # after approval of CHANGE-AA-018 (TGT-018-14); after the gated targets are approved
+    and applied'
+  - 'cd source && ./gradlew test --tests ''*DurableOdsEditReconciliationTest''   # after approval of CHANGE-AA-010 (TGT-010-14)'
+  - 'cd source && ./gradlew test --tests ''*EmailSendLedgerLoopTest'' --tests ''*MongoEmailSendLedgerTest''   # after approval of CHANGE-AA-011 (TGT-011-17, TGT-011-22)'
+  - 'cd source && ./gradlew test --tests ''*GoldenItemRecordReplaceIfUnchangedTest'' --tests ''*UserAuthenticationServiceConcurrencyTest'' --tests ''*GoldenItemRecordServiceNewestTargetTest'' --tests ''*UserProfileIndexesTest''   #
+    after approval of CHANGE-AA-021'
+  - 'cd source && ./gradlew test --tests ''*GoldenItemRecordServiceAuditFailureTest'' --tests ''*MspOdsAuditFailureTest'' --tests ''*EditAuditTransactionsTest'' --tests ''*GoldenItemRecordEditAuditTransactionTest''   #
+    after approval of CHANGE-AA-010 (TGT-010-12, TGT-010-13)'
+  - 'cd source && ./gradlew test --tests ''*LegacyEgUnauthorizedOutcomeTest''   # after approval of CHANGE-AA-011 (TGT-011-19)'
+  - 'cd source && ./gradlew test --tests ''*LegacyEgUnauthorizedResendOutcomeTest''   # after approval of CHANGE-AA-011 (TGT-011-21)'
+  - 'cd source && ./gradlew test --tests ''*OperationKeysTest'' --tests ''*IdempotencyKeyForwardingTest''   # after approval of CHANGE-AA-011 (TGT-011-15, TGT-011-16)'
+  - 'cd source && ./gradlew test --tests ''*SecurityConfigTest''   # after approval of CHANGE-AA-023'
+  '4':
+  - 'cd source && ./gradlew containerTest -PrequireContainerTests=true -PgoldenrecordTestMongoImage=$GOLDENRECORD_TEST_MONGO_IMAGE -PgoldenrecordTestKafkaImage=$GOLDENRECORD_TEST_KAFKA_IMAGE --tests ''*RequiredSettingsTest''
+    --tests ''*AtlasElectionReadinessTest'' --tests ''*RegionalKafkaClustersTest'' --tests ''*ConsumerReplayRestartTest''   # after approval of CHANGE-AA-020 (TGT-020-09, TGT-020-10)'
+- 'CHANGE-AA-001 TGT-001-06 (source/src/test/java/com/albertsons/meitem/goldenrecord/health/GoldenRecordDatabaseHealthIndicatorTest.java, P0): Indicator unit tests: UNKNOWN unconfigured, UP, DOWN on failure/timeout,
+  single ping in flight, recovery without a new instance, cache, close.'
+- 'CHANGE-AA-001 TGT-001-07 (source/src/test/java/com/albertsons/meitem/goldenrecord/health/ProbeGroupsConfigurationTest.java, P0): Web context runner over the real application.yml management keys: exact
+  group members, liveness without the database, UP while unconfigured, DOWN on an unreachable server, partial settings and missing contributor fail startup.'
+- 'CHANGE-AA-002 TGT-002-08 (source/src/test/java/com/albertsons/meitem/goldenrecord/lifecycle/ShutdownSignalTest.java, P1): Drain deadline, empty phase value keeps the framework default, unchanged wait
+  semantics before the deadline, readiness withdrawal and signal at context close.'
+- case_id: JC-01
+  validated_by_test_target_ids:
+  - TGT-013-05
+  - TGT-013-06
+  - TGT-020-09
+  validation_commands:
+  - cd source && ./gradlew containerTest --tests '*RequiredSettingsTest'
+  - cd source && ./gradlew containerTest -PrequireContainerTests=true -PgoldenrecordTestMongoImage=$GOLDENRECORD_TEST_MONGO_IMAGE -PgoldenrecordTestKafkaImage=$GOLDENRECORD_TEST_KAFKA_IMAGE --tests '*RequiredSettingsTest'
+    --tests '*AtlasElectionReadinessTest'
+  - cd source && ./gradlew dependencies --configuration testRuntimeClasspath
+  - cd source && ./gradlew test
+  - cd source && ./gradlew test --tests '*GracefulShutdownReadinessTest'
+  - cd source && ./gradlew test --tests '*KafkaTopicPropertiesTest' --tests '*KafkaTopicBindingTest'
+  - cd source && ./gradlew test jacocoTestReport
+  validation_commands_after_approval:
+  - 'cd source && ./gradlew containerTest -PrequireContainerTests=true -PgoldenrecordTestMongoImage=$GOLDENRECORD_TEST_MONGO_IMAGE -PgoldenrecordTestKafkaImage=$GOLDENRECORD_TEST_KAFKA_IMAGE --tests ''*RequiredSettingsTest''
+    --tests ''*AtlasElectionReadinessTest'' --tests ''*RegionalKafkaClustersTest'' --tests ''*ConsumerReplayRestartTest''   # after approval of CHANGE-AA-020 (TGT-020-09, TGT-020-10)'

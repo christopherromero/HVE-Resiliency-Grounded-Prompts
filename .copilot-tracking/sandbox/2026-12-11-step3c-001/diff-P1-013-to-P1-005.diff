@@ -1,0 +1,23 @@
+--- 
++++ 
+@@ -308 +308 @@
+-        RecordWindow<Map<String, Object>> items = topicItems7d.get(topicName);
++        ConcurrentLinkedDeque<Map<String, Object>> items = topicItems7d.get(topicName);
+@@ -310,6 +310,8 @@
+-            items.trimToNewest(items7dMaxEntries);
+-        }
+-    }
+-```
+-
+-With goldenrecord.kafka.items-7d.max-entries set, each listener keeps at most that many of the newest seven-day items per topic after each poll, so a high-volume week cannot grow the item list without limit. The 24h and 7-day counts are kept in separate windows and stay exact. Blank keeps every item.
++            while (items.size() > items7dMaxEntries) {
++                items.pollFirst();
++            }
++        }
++    }
++```
++
++With goldenrecord.kafka.items-7d.max-entries set, each listener keeps at most that many of the newest seven-day items per topic after each poll, so a high-volume week cannot grow the item list without limit. The 24h and 7-day counts are kept in separate deques and are not affected. Blank keeps every item.
+@@ -320 +322 @@
+-# Add under the goldenrecord.kafka mapping (next to origin-topics).
++# Merge into the existing goldenrecord: mapping; do not add a second top-level key.

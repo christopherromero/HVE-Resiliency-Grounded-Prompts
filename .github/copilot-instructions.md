@@ -111,6 +111,7 @@ Step 1: Inventory
 Step 2: Assessment
 Step 3A: Remediation planning
 Step 3B: Assessment reporting
+Step 3C: Human SME plan amendment (optional)
 Step 4: Implementation
 Step 5: Post-implementation review
 ```
@@ -120,6 +121,8 @@ For manual execution, run one step per conversation. Use `/clear` or start a new
 The Resiliency Assessment orchestrator may chain Steps 1 through 3B, then stop for explicit human implementation approval. After approval, it may chain Steps 4 and 5. Each step runs in a separate subagent with a fresh context, reads its authoritative inputs from disk, and must pass its completion checks before the next step starts. A request for one specific step runs only that step.
 
 An explicit implementation request may proceed from the approved Step 3A plan without a Step 3B report. Step 4 still requires approved scope and all applicable plan approval conditions.
+
+When a Human SME revises the Step 3B report, the reviewer saves the revision beside the generated report with `-final` appended to the file name. Step 3C then amends the Step 2 review and the Step 3A plan from that revision before Step 4 runs. Step 3C is never chained automatically and never regenerates Step 3B.
 
 Each phase must read the required authoritative artifacts rather than rely on prior conversation history.
 
@@ -137,12 +140,15 @@ If the model is unavailable or the runtime cannot honor the pin, stop and report
 - **Step 2** is the finding and source-evidence authority.
 - **Step 3A** is the remediation priority, change, wave, validation, and implementation-plan authority.
 - **Step 3B** is the presentation authority.
+- **Step 3C** is the Human SME amendment authority. It records SME priority, classification, disposition, content, architecture and added-finding decisions as amendments in the Step 2 review and the Step 3A plan, preserving the original values. It does not create authority of its own: the amended Step 2 review and Step 3A plan remain the authorities.
 - **Step 4** is the implementation-record authority.
 - **Step 5** is the post-implementation-review authority.
 
 Step 3B must not alter findings or implementation scope.
 
 Step 4 follows Step 3A, not the assessment report.
+
+Step 4 uses only the plan version named by the plan's `implementation_authority` block, never a superseded copy, and never implements a change whose disposition is rejected, deferred or accepted risk.
 
 ## Repository evidence rules
 
@@ -354,6 +360,8 @@ A finding requires:
 - A clear implementation or evidence boundary
 
 Do not create findings from assumptions, missing external infrastructure, or context declarations alone.
+
+A finding added by a Human SME in a `-final` report enters only through Step 3C, which writes it into Step 2 with `finding_origin: human_sme_review` and must meet the same requirements: an applicable control, verified repository evidence, in-scope service, and no duplicate root cause. Unverifiable SME evidence produces a `conditional` finding whose changes stay blocked; an SME item without a control or evidence stays an open item, not a finding.
 
 Do not duplicate findings when multiple controls identify the same root cause.
 

@@ -1,0 +1,76 @@
+CHANGE-AA-001 illustrative_code_blocks.0 ['TGT-001-01'] | TGT-001-01
+CHANGE-AA-001 illustrative_code_blocks.1 ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 illustrative_code_blocks.2 ['TGT-001-03'] | TGT-001-03
+CHANGE-AA-001 illustrative_code_blocks.3 ['TGT-001-04'] | TGT-001-04
+CHANGE-AA-001 illustrative_code_blocks.5 ['TGT-001-06'] | TGT-001-06
+CHANGE-AA-001 proposed_implementations.0.target_id ['TGT-001-01'] | TGT-001-01
+CHANGE-AA-001 proposed_implementations.0.proposed_implementation.illustrative_code ['goldenrecord.health.mongo'] | // Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.health;
+
+import jakarta.validation.constraints.AssertTrue;
+import lombok.Data;
+import 
+CHANGE-AA-001 proposed_implementations.0.proposed_implementation.narrative_explanation ['goldenrecord.health.mongo'] | Binds the five readiness-check settings under goldenrecord.health.mongo. All blank keeps the check inactive; a partial set or a non-positive timeout fails start
+CHANGE-AA-001 proposed_implementations.1.target_id ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 proposed_implementations.1.proposed_implementation.illustrative_code ['goldenRecordDatabase'] | // Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.health;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.Di
+CHANGE-AA-001 proposed_implementations.2.target_id ['TGT-001-03'] | TGT-001-03
+CHANGE-AA-001 proposed_implementations.3.target_id ['TGT-001-04'] | TGT-001-04
+CHANGE-AA-001 proposed_implementations.3.proposed_implementation.illustrative_code ['goldenRecordDatabase'] | // Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.health;
+
+import com.albertsons.meitem.goldenrecord.config.MeitemGoldenRecordProperties
+CHANGE-AA-001 proposed_implementations.3.proposed_implementation.narrative_explanation ['goldenRecordDatabase'] | Registers the contributor under the name goldenRecordDatabase in every environment, active only when all five settings are present. Registering it always matter
+CHANGE-AA-001 proposed_implementations.5.target_id ['TGT-001-06'] | TGT-001-06
+CHANGE-AA-001 proposed_implementations.5.validates_target_ids.0 ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 proposed_tests.0.test_target_id ['TGT-001-06'] | TGT-001-06
+CHANGE-AA-001 proposed_tests.0.validates_target_ids.0 ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 approval_summary.approval_required_target_ids.0 ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 approval_summary.approval_required_target_ids.1 ['TGT-001-03'] | TGT-001-03
+CHANGE-AA-001 approval_summary.approval_required_target_ids.2 ['TGT-001-04'] | TGT-001-04
+CHANGE-AA-001 approval_summary.approved_by_design_contract_target_ids.0 ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 approval_summary.approved_by_design_contract_target_ids.1 ['TGT-001-03'] | TGT-001-03
+CHANGE-AA-001 approval_summary.approved_by_design_contract_target_ids.2 ['TGT-001-04'] | TGT-001-04
+CHANGE-AA-001 approval_summary.blocked_target_ids.0 ['TGT-001-01'] | TGT-001-01
+CHANGE-AA-001 approval_summary.blocked_target_ids.1 ['TGT-001-02'] | TGT-001-02
+CHANGE-AA-001 approval_summary.blocked_target_ids.2 ['TGT-001-03'] | TGT-001-03
+CHANGE-AA-001 approval_summary.blocked_target_ids.3 ['TGT-001-04'] | TGT-001-04
+CHANGE-AA-001 approval_summary.blocked_target_ids.4 ['TGT-001-06'] | TGT-001-06
+CHANGE-AA-002 proposed_implementations.2.proposed_implementation.replaces_or_updates_evidence_ids.1 ['F-007'] | EV-F-007-02
+CHANGE-AA-002 proposed_implementations.2.proposed_implementation.replaces_or_updates_evidence_ids.2 ['F-007'] | EV-F-007-03
+CHANGE-AA-004 proposed_implementations.0.target.anchor_evidence_id ['F-019'] | EV-F-019-01
+CHANGE-AA-004 proposed_implementations.7.target.anchor_evidence_id ['F-019'] | EV-F-019-01
+CHANGE-AA-005 proposed_implementations.4.target.anchor_evidence_id ['F-019'] | EV-F-019-01
+CHANGE-AA-011 proposed_implementations.7.target.anchor_evidence_id ['F-019'] | EV-F-019-01
+CHANGE-AA-015 proposed_implementations.2.target.anchor_evidence_id ['F-019'] | EV-F-019-01
+CHANGE-AA-020 illustrative_code_blocks.8 ['TGT-020-09'] | TGT-020-09
+CHANGE-AA-020 illustrative_code_blocks.9 ['TGT-020-10'] | TGT-020-10
+CHANGE-AA-020 illustrative_code_blocks.10 ['TGT-020-11'] | TGT-020-11
+CHANGE-AA-020 proposed_implementations.6.proposed_implementation.illustrative_code ['origin topic'] | // Illustrative proposal only.
+// TlsMongoReplicaSet.java
+package com.albertsons.meitem.goldenrecord.assurance.support;
+
+import com.mongodb.MongoClientSettings;
+CHANGE-AA-020 proposed_implementations.8.target_id ['TGT-020-09'] | TGT-020-09
+CHANGE-AA-020 proposed_implementations.8.proposed_implementation.narrative_explanation ['origin topic'] | Container suite with two independent Kafka clusters and one application instance per region, both using the same MongoDB. Each cluster holds both origin topics,
+CHANGE-AA-020 proposed_implementations.9.target_id ['TGT-020-10'] | TGT-020-10
+CHANGE-AA-020 proposed_implementations.10.target_id ['TGT-020-11'] | TGT-020-11
+CHANGE-AA-020 proposed_implementations.10.proposed_implementation.illustrative_code ['owningRegion'] | // Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.assurance;
+
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSetting
+CHANGE-AA-020 proposed_implementations.10.proposed_implementation.narrative_explanation ['owningRegion'] | Operator-run suite for the zone behavior of the global cluster. It uses only the MongoDB driver against an externally supplied zone-sharded test cluster and run
+CHANGE-AA-020 proposed_implementations.10.proposed_implementation.unresolved_inputs.0 ['owningRegion'] | Approved zone-sharded test environment for the operator-run zone failover suite (an Atlas test project with both write zones, or a sharded cluster with zone ran
+CHANGE-AA-020 proposed_implementations.10.proposed_implementation.unresolved_inputs.2 ['owningRegion'] | Record-scoped collection, its record identifier field and the two owningRegion values to seed (GOLDENRECORD_ZONE_TEST_COLLECTION, GOLDENRECORD_ZONE_TEST_RECORD_
+CHANGE-AA-020 proposed_tests.3.test_target_id ['TGT-020-09'] | TGT-020-09
+CHANGE-AA-020 proposed_tests.3.description ['origin topic'] | Withdrawn from implementation scope by Human SME amendment AMEND-2026-12-11-002. Container suite: each region counts both origin topics of its own cluster only;
+CHANGE-AA-020 proposed_tests.4.test_target_id ['TGT-020-10'] | TGT-020-10
+CHANGE-AA-020 proposed_tests.5.test_target_id ['TGT-020-11'] | TGT-020-11
+CHANGE-AA-020 approval_summary.blocked_target_ids.1 ['TGT-020-09'] | TGT-020-09
+CHANGE-AA-020 approval_summary.blocked_target_ids.2 ['TGT-020-10'] | TGT-020-10
+CHANGE-AA-020 approval_summary.blocked_target_ids.3 ['TGT-020-11'] | TGT-020-11
+CHANGE-AA-021 proposed_implementations.5.proposed_implementation.replaces_or_updates_evidence_ids.1 ['F-009'] | EV-F-009-06

@@ -205,6 +205,12 @@ Run `py tools/validate_assessment_report.py <generated-report-path>` after Step 
 
 py tools/validate_assessment_report.py .copilot-tracking/plans/reports/09-09-2026-abc-microservice-code-level-resiliency-assessment.md
 
+11) Optional Human SME review: when a reviewer changes the assessment report, save the revised copy in the same folder with `-final` appended to the name, for example 09-09-2026-abc-microservice-code-level-resiliency-assessment-final.md. Then run /clear, keep Claude Opus 5.5 and your existing permissions, leave the agent as Task Planner, and run step 3C. Step 3C writes the SME decisions as amendments into the Step 2 review and the Step 3A plan, saves the previous plan and handoff under `.copilot-tracking/plans/<runDate>/superseded/`, regenerates the Step 3A handoff, and appends to the planning log. It does not regenerate Step 3B.
+
+/03c-amendplan runDate=2026-09-09  taskSlug=springboot-active-active-inventory planSlug=springboot-active-active-remediation-plan smeName= smeRole= smeRationale=
+
+Run `py tools/validate_plan_amendment.py --plan <plan> --handoff .copilot-tracking/plans/handoffs/03A-planning-summary.yml --review <review>` after Step 3C, should get a PASSED. Step 4 then implements from the amended plan only.
+
 ## Prompt Approach/Assumptions
 
 Approach

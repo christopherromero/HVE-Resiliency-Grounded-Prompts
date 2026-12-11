@@ -1,0 +1,368 @@
+====================================================================================================
+CHANGE-AA-002 TGT-002-10 test source/src/test/java/com/albertsons/meitem/goldenrecord/service/HealthClaimsShutdownTest.java HealthClaimsShutdownTest new_file
+NARR: A request waiting for a scan is released at the end of the drain phase, the scan stops at the next chunk, and the cached entry stays 'in progress' instead of showing a cut scan as complete. The test does not pin the failure response, so it keeps passing when the approved failure-status change ships.
+DEPS: ['TGT-002-03'] REL: {'type': 'co_release_all', 'partner_target_ids': ['TGT-002-03']} CG: None
+BOUNDARY allowed: True approval: not_required validates: ['TGT-002-03']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.service;
+
+import com.albertsons.meitem.goldenrecord.concurrency.BoundedExecutors;
+import com.albertsons.meitem.goldenrecord.concurrency.WorkExecutors;
+import com.albertsons.meitem.goldenrecord.lifecycle.ShutdownSignal;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+class HealthClaimsShutdownTest {
+
+    private final GoldenItemRecordService goldenItemRecordService = mock(GoldenItemRecordService.class);
+    private final OdsHealthClaimsService odsHealthClaimsService = mock(OdsHealthClaimsService.class);
+    private final WorkExecutors workExecutors = new WorkExecutors(1, 1, null, 1, null, null, null, "");
+    private final ShutdownSignal shutdownSignal = new ShutdownSignal(Duration.ofMillis(200));
+    private final HealthClaimsComparisonService service = new HealthClaimsComparisonService();
+    private final ExecutorService requestThread = Executors.newSingleThreadExecutor();
+
+    @BeforeEach
+    void wire() {
+        ReflectionTestUtils.setField(service, "goldenItemRecordService", goldenItemRecordService);
+        ReflectionTestUtils.setField(service, "odsHealthClaimsService", odsHealthClaimsService);
+        ReflectionTestUtils.setField(service, "workExecutors", workExecutors);
+        ReflectionTestUtils.setField(service, "shutdownSignal", shutdownSignal);
+    }
+
+    @AfterEach
+    void stop() {
+        requestThread.shutdownNow();
+        workExecutors.destroy();
+    }
+
+    @Test
+    void waitingRequestGetsTheExistingErrorResultAndTheCutScanIsNeverPublishedAsComplete() throws Exception {
+        CountDownLatch chunkRequested = new CountDownLatch(1);
+        CountDownLatch releaseChunk = new CountDownLatch(1);
+        when(goldenItemRecordService.getHealthClaimsChunkAfter(nullable(String.class), nullable(String.class), anyBoolean(),
+                nullable(String.class), nullable(String.class), anyInt())).thenAnswer(invocation -> {
+                    chunkRequested.countDown();
+                    releaseChunk.await(5, TimeUnit.SECONDS);
+                    return Map.of("items", List.of(Map.of("upc", "1", "itemId", "i1", "attributes", List.of())),
+                            "hasMore", true, "lastId", "next");
+                });
+        Future<Map<String, Object>> request = requestThread.submit(() -> service.countDifferences(null, null, false, null));
+        assertThat(chunkRequested.await(5, TimeUnit.SECONDS)).isTrue();
+
+        shutdownSignal.trigger();
+
+        // Released at the end of the drain phase with the comparison's failure outcome instead of waiting up to 30 minutes.
+        await().atMost(Duration.ofSeconds(5)).until(request::isDone);
+        releaseChunk.countDown();
+        assertThat(BoundedExecutors.shutdownAndAwait(workExecutors.healthClaimsScan(), Duration.ofSeconds(5))).isTrue();
+        assertThat(service.getDiffPage(null, null, false, null, 0, 10)).containsEntry("scanInProgress", true);
+        verify(goldenItemRecordService, times(1)).getHealthClaimsChunkAfter(nullable(String.class), nullable(String.class),
+                anyBoolean(), nullable(String.class), nullable(String.class), anyInt());
+    }
+}
+
+====================================================================================================
+CHANGE-AA-017 TGT-017-11 test source/src/test/java/com/albertsons/meitem/goldenrecord/service/HealthClaimsResultPurgeTest.java HealthClaimsResultPurgeTest new_file
+NARR: Proves a completed scan removes results (finished or running) older than the reuse window and keeps recent ones.
+DEPS: ['TGT-017-05', 'TGT-007-02'] REL: {'type': 'co_release_all', 'partner_target_ids': ['TGT-017-05']} CG: [{'change_id': 'CHANGE-AA-007', 'kind': 'depends_on', 'need': 'WorkExecutors (constructor and pools) that the executor change injects into the class under test', 'resolved_target_ids': ['TGT-007-02']}]
+BOUNDARY allowed: True approval: not_required validates: ['TGT-017-05']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.service;
+
+import com.albertsons.meitem.goldenrecord.concurrency.WorkExecutors;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.List;
+import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+class HealthClaimsResultPurgeTest {
+
+    private static final long ELEVEN_MINUTES_MS = 11 * 60_000L;
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void completingAScanDropsOnlyResultsOlderThanTheReuseWindow() throws Exception {
+        HealthClaimsComparisonService service = new HealthClaimsComparisonService();
+        WorkExecutors workExecutors = new WorkExecutors(1, 1, null, 1, null, null, null, "");
+        ReflectionTestUtils.setField(service, "workExecutors", workExecutors);
+        GoldenItemRecordService records = mock(GoldenItemRecordService.class);
+        when(records.getHealthClaimsChunkAfter(nullable(String.class), nullable(String.class), anyBoolean(),
+                nullable(String.class), nullable(String.class), anyInt())).thenReturn(Map.of("items", List.of(), "hasMore", false));
+        ReflectionTestUtils.setField(service, "goldenItemRecordService", records);
+        Map<String, Object[]> cache = (Map<String, Object[]>) ReflectionTestUtils.getField(service, "cache");
+        long now = System.currentTimeMillis();
+        cache.put("expired||0|", entry(now - ELEVEN_MINUTES_MS, false));
+        cache.put("expired-scan||0|", entry(now - ELEVEN_MINUTES_MS, true));
+        cache.put("recent||0|", entry(now - 60_000L, false));
+
+        Map<String, Object> result = service.countDifferences("000111", null, false, null);
+
+        assertThat(result).containsEntry("totalEvaluated", 0L);
+        assertThat(cache).containsKeys("recent||0|", "000111||0|").doesNotContainKeys("expired||0|", "expired-scan||0|");
+        workExecutors.destroy();
+    }
+
+    private static Object[] entry(long timestampMs, boolean scanInProgress) {
+        return new Object[]{timestampMs, Map.of("totalEvaluated", 1L), List.of(), scanInProgress, List.of(), List.of()};
+    }
+}
+
+====================================================================================================
+CHANGE-AA-017 TGT-017-13 test source/src/test/java/com/albertsons/meitem/goldenrecord/service/HealthClaimsResultCapTest.java HealthClaimsResultCapTest new_file
+NARR: With the approved maximum, the oldest completed results are dropped beyond it.
+DEPS: ['TGT-017-06', 'TGT-007-02'] REL: {'type': 'co_release_all', 'partner_target_ids': ['TGT-017-06']} CG: [{'change_id': 'CHANGE-AA-007', 'kind': 'depends_on', 'need': 'WorkExecutors (constructor and pools) that the executor change injects into the class under test', 'resolved_target_ids': ['TGT-007-02']}]
+BOUNDARY allowed: False approval: not_required validates: ['TGT-017-06']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.service;
+
+import com.albertsons.meitem.goldenrecord.concurrency.WorkExecutors;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.List;
+import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+class HealthClaimsResultCapTest {
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void oldestCompletedResultsAreDroppedBeyondTheMaximum() throws Exception {
+        HealthClaimsComparisonService service = new HealthClaimsComparisonService();
+        WorkExecutors workExecutors = new WorkExecutors(1, 1, null, 1, null, null, null, "");
+        ReflectionTestUtils.setField(service, "workExecutors", workExecutors);
+        GoldenItemRecordService records = mock(GoldenItemRecordService.class);
+        when(records.getHealthClaimsChunkAfter(nullable(String.class), nullable(String.class), anyBoolean(),
+                nullable(String.class), nullable(String.class), anyInt())).thenReturn(Map.of("items", List.of(), "hasMore", false));
+        ReflectionTestUtils.setField(service, "goldenItemRecordService", records);
+        ReflectionTestUtils.invokeMethod(service, "setResultsMaxEntries", 2);
+        Map<String, Object[]> cache = (Map<String, Object[]>) ReflectionTestUtils.getField(service, "cache");
+
+        for (String upc : List.of("1", "2", "3")) {
+            service.countDifferences(upc, null, false, null);
+            Thread.sleep(5);
+        }
+
+        assertThat(cache).hasSize(2).containsKeys("2||0|", "3||0|").doesNotContainKey("1||0|");
+        workExecutors.destroy();
+    }
+}
+
+====================================================================================================
+CHANGE-AA-017 TGT-017-14 test source/src/test/java/com/albertsons/meitem/goldenrecord/service/KafkaItemsCapTest.java KafkaItemsCapTest new_file
+NARR: With the approved maximum, the item list keeps the newest items while the seven-day count stays exact.
+DEPS: ['TGT-017-08', 'TGT-003-08', 'TGT-013-03'] REL: {'type': 'co_release_all', 'partner_target_ids': ['TGT-017-08']} CG: None
+BOUNDARY allowed: False approval: not_required validates: ['TGT-017-08']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.service;
+
+import com.albertsons.meitem.goldenrecord.observability.KafkaConsumerStatus;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
+
+class KafkaItemsCapTest {
+
+    private static final String TOPIC = "golden-record-items-cap";
+
+    private final KafkaConsumerStatus status = KafkaConsumerStatus.detached();
+    private KafkaMessageCountService service;
+
+    @AfterEach
+    void stopListeners() {
+        if (service != null) {
+            StubKafka.stop(service, TOPIC);
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void itemListKeepsTheNewestItemsWhileTheCountStaysExact() {
+        List<ConsumerRecord<String, String>> records = StubKafka.recentImageChanges(TOPIC, 5);
+        service = StubKafka.service(StubKafka.admin(List.of(TOPIC), records.size()), status, 0L,
+                thread -> StubKafka.consumerWith(TOPIC, records));
+        service.bindOriginTopics(List.of(TOPIC));
+        ReflectionTestUtils.invokeMethod(service, "setItems7dMaxEntries", 3);
+        service.startContinuousConsumers();
+
+        await().atMost(Duration.ofSeconds(10))
+                .until(() -> status.track(TOPIC, "24h").state() == KafkaConsumerStatus.State.CAUGHT_UP);
+
+        Map<String, Object> items = service.getImageChangeItemsLast7Days(List.of(TOPIC), 0, 10);
+        assertThat(items).containsEntry("totalCount", 3);
+        assertThat((List<Map<String, Object>>) items.get("items")).extracting(item -> item.get("messageTimestamp"))
+                .containsExactlyInAnyOrder(records.get(2).timestamp(), records.get(3).timestamp(), records.get(4).timestamp());
+        Map<String, Object> counts = service.getImageChangeCountByTopicLast7Days(List.of(TOPIC));
+        assertThat(((Number) counts.get("totalImageChanges")).longValue()).isEqualTo(5L);
+    }
+}
+
+====================================================================================================
+CHANGE-AA-018 TGT-018-11 test source/src/test/java/com/albertsons/meitem/goldenrecord/telemetry/RegionMetricsConfigurationTest.java RegionMetricsConfigurationTest new_file
+NARR: A set region adds the region tag to new meters; an unset region adds no tag at all.
+DEPS: [] REL: {'type': 'independent'} CG: None
+BOUNDARY allowed: True approval: not_required validates: ['TGT-018-04']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.telemetry;
+
+import com.albertsons.meitem.goldenrecord.region.RegionIdentity;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class RegionMetricsConfigurationTest {
+
+    @Test
+    void addsTheRegionTagWhenTheRegionIsSet() {
+        SimpleMeterRegistry registry = new SimpleMeterRegistry();
+        new RegionMetricsConfiguration().regionCommonTag(new RegionIdentity("region-a")).customize(registry);
+        Counter counter = registry.counter("test.requests");
+        assertThat(counter.getId().getTag("region")).isEqualTo("region-a");
+    }
+
+    @Test
+    void addsNoTagWhenTheRegionIsUnset() {
+        SimpleMeterRegistry registry = new SimpleMeterRegistry();
+        new RegionMetricsConfiguration().regionCommonTag(new RegionIdentity("")).customize(registry);
+        Counter counter = registry.counter("test.requests");
+        assertThat(counter.getId().getTags()).isEmpty();
+    }
+}
+
+====================================================================================================
+CHANGE-AA-021 TGT-021-07 test source/src/test/java/com/albertsons/meitem/goldenrecord/controller/GoldenItemRecordReplaceIfUnchangedTest.java GoldenItemRecordReplaceIfUnchangedTest new_file
+NARR: Checks the conditional replace (applied, skipped, owning region kept, whole-document filter) and the 409 answer of the endpoint.
+DEPS: ['TGT-021-01', 'TGT-021-02'] REL: {'type': 'independent'} CG: None
+BOUNDARY allowed: False approval: not_required validates: ['TGT-021-01', 'TGT-021-02']
+// Illustrative proposal only.
+package com.albertsons.meitem.goldenrecord.controller;
+
+import com.albertsons.meitem.goldenrecord.document.GoldenItemRecord;
+import com.albertsons.meitem.goldenrecord.repository.GoldenItemRecordRepository;
+import com.albertsons.meitem.goldenrecord.service.GoldenItemRecordService;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoCollection;
+import org.bson.BsonDocument;
+import org.bson.BsonString;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import org.bson.types.ObjectId;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.convert.NoOpDbRefResolver;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
+import org.springframework.http.ResponseEntity;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.Map;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+class GoldenItemRecordReplaceIfUnchangedTest {
+
+    private static final String ID = "65a1b2c3d4e5f60718293a4b";
+
+    private static GoldenItemRecord stored() {
+        GoldenItemRecord record = new GoldenItemRecord("012345678905", "item-1");
+        record.setId(ID);
+        record.setOwningRegion("region-b");
+        record.setRawDocument(new Document("_id", new ObjectId(ID)).append("upc", "012345678905").append("owningRegion", "region-b"));
+        return record;
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void replaceAppliesOnlyWhileTheStoredDocumentIsUnchanged() {
+        MongoTemplate template = mock(MongoTemplate.class);
+        MongoCollection<Document> collection = mock(MongoCollection.class);
+        MappingMongoConverter converter = new MappingMongoConverter(NoOpDbRefResolver.INSTANCE, new MongoMappingContext());
+        converter.afterPropertiesSet();
+        when(template.getConverter()).thenReturn(converter);
+        when(template.getCollection("gr_goldenitemrecord")).thenReturn(collection);
+        when(collection.findOneAndReplace(any(Bson.class), any(Document.class))).thenReturn(new Document(), (Document) null);
+        GoldenItemRecordService service = new GoldenItemRecordService();
+        ReflectionTestUtils.setField(service, "mongoTemplate", template);
+        ReflectionTestUtils.setField(service, "repository", mock(GoldenItemRecordRepository.class));
+
+        GoldenItemRecord replacement = new GoldenItemRecord("012345678905", "item-1");
+        replacement.setId(ID);
+        assertThat(service.replaceIfUnchanged(replacement, stored())).contains(replacement);
+        assertThat(replacement.getOwningRegion()).isEqualTo("region-b");
+        assertThat(service.replaceIfUnchanged(replacement, stored())).isEmpty();
+
+        ArgumentCaptor<Bson> filter = ArgumentCaptor.forClass(Bson.class);
+        verify(collection, org.mockito.Mockito.times(2)).findOneAndReplace(filter.capture(), any(Document.class));
+        BsonDocument rendered = filter.getValue().toBsonDocument(BsonDocument.class, MongoClientSettings.getDefaultCodecRegistry());
+        assertThat(rendered.toJson()).contains("$expr").contains("$$ROOT");
+        assertThat(rendered.getArray("$and")).contains(new BsonDocument("owningRegion", new BsonString("region-b")));
+    }
+
+    @Test
+    void changedRecordAnswersConflict() {
+        GoldenItemRecordService service = mock(GoldenItemRecordService.class);
+        GoldenItemRecordController controller = new GoldenItemRecordController();
+        ReflectionTestUtils.setField(controller, "service", service);
+        GoldenItemRecord body = new GoldenItemRecord("012345678905", "item-1");
+        when(service.findById(ID)).thenReturn(Optional.of(stored()));
+        when(service.replaceIfUnchanged(eq(body), any(GoldenItemRecord.class))).thenReturn(Optional.empty());
+
+        ResponseEntity<?> response = controller.updateRecord(ID, body);
+
+        assertThat(response.getStatusCode().value()).isEqualTo(409);
+        assertThat((Map<String, String>) response.getBody()).containsKey("error");
+    }
+}
+
