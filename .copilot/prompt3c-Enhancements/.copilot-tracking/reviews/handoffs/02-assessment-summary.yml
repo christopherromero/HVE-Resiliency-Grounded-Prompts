@@ -1,0 +1,1086 @@
+phase_metadata:
+  schema_id: ASSESSMENT-PHASE-HANDOFF
+  schema_version: 1.4.0
+  phase: assessment
+  phase_order: '02'
+  assessment_run_id: meitem-golden-rec-stats-2026-11-12-001
+  generated_at: '2026-11-13T00:02:14Z'
+  generation_status: complete
+authority:
+  summary_role: non_authoritative_phase_index
+  authoritative_source_artifacts:
+  - .copilot-tracking/reviews/2026-11-12/meitem-golden-rec-stats-research-review.md
+  - .copilot-tracking/research/2026-11-12/meitem-golden-rec-stats-research.md
+  source_of_truth: authoritative_assessment_review
+  conflict_behavior: use_authoritative_artifact_and_record_handoff_exception
+  note: This summary indexes facts established in the review; the review wins on any conflict.
+input_artifacts:
+- path: .copilot-tracking/research/2026-11-12/meitem-golden-rec-stats-research.md
+  role: authoritative_inventory
+  bytes: 936676
+  sha256: 8ed43e60a21561af3f6b58448a96662695fe9291982d68a55a53633a8028991f
+- path: .copilot-tracking/research/handoffs/01-inventory-summary.yml
+  role: step1_handoff_non_authoritative
+  bytes: 28241
+  sha256: cc5440e89da583590daaef02b826f3a22c6b06f1e01aad0966de683e5d5d54db
+- path: .copilot-tracking/research/subagents/2026-11-12/01-composer-decisions.md
+  role: step1_composer_decisions_non_authoritative
+  bytes: 21259
+  sha256: 3142c442b208090a12861b0d49f84f687cada22fde4031d58a2073940864db8e
+- path: prompts/02-generate-findings-from-hve-research.prompt.md
+  role: governing_prompt
+  bytes: 32575
+  sha256: fceadcaee4d8a7501e38c103601200aa404527b6bb8d4e46a58b1ab051672ff6
+- path: .github/prompts/02-findings.prompt.md
+  role: wrapper_prompt
+  bytes: 3312
+  sha256: 068908cb8db76e1cb15934ab4e7029fc84e961d730ec99c353b7ecb7ba7bcf1c
+- path: .github/copilot-instructions.md
+  role: repository_instructions
+  bytes: 23684
+  sha256: 61e2ef62aafd3412fc7202002839c964cc559c56d6232bbfe862033fc9882dcd
+- path: grounding/master/springboot-aks-active-active-master.md
+  role: master_standard
+  bytes: 132156
+  sha256: 95af24d103115b45b37e80ea3af07ff4aa8c460db272dff62c9f4087566c0e63
+- path: grounding/dependencies/springboot-mongodb.md
+  role: dependency_standard
+  bytes: 46764
+  sha256: 44831791671e234c6c2f6a93b160dd4f14ad29859f2fe0551de5c6468dc1094f
+- path: grounding/dependencies/springboot-confluent-kafka.md
+  role: dependency_standard
+  bytes: 96608
+  sha256: ca73b26381b56e6bd3ed5d560f42746e36777bc3903d4e954432500ee268d789
+- path: grounding/dependencies/springboot-http-client.md
+  role: dependency_standard
+  bytes: 24816
+  sha256: e4541f3cc4211dc00db46252f9312acbe3237cd5a3d7abd526f3dc317f33dd00
+- path: grounding/dependencies/jvm-runtime-resiliency.md
+  role: dependency_standard
+  bytes: 35270
+  sha256: c3a26ad19ed86b98e2484800dae53f0bedc395b25e923f7ad3123200ee79a00b
+- path: grounding/dependencies/springboot-aks-istio.md
+  role: dependency_standard
+  bytes: 40570
+  sha256: a5d45ed3214984f9d4173708d5551a3568f39f577f1a28b466c16a653749acf0
+- path: grounding/exclusions/pcf-code-assessment-exclusion.md
+  role: governance
+  bytes: 929
+  sha256: 475b9380c4a2397cf07362d7f02bc282c49f9e7aaef44651176243c15e816a5e
+- path: grounding/governance/resiliency-finding-qualification-policy.yml
+  role: governance
+  bytes: 4862
+  sha256: 86605bbd8185acf1f7f2f8c0c3b3bc8de9631697b47ca7f07f5e55e7dabdf798
+- path: grounding/governance/mongodb-atlas-kafka-operating-scenario-policy.yml
+  role: governance
+  bytes: 7033
+  sha256: fb4a764254eabf9b08cd09e8d87ba64d0e1efdacc8ac9ecbabeb4e99c7ad34aa
+- path: grounding/governance/kafka-operating-scenario-policy.yml
+  role: governance
+  bytes: 19220
+  sha256: f7e1524055f46d3203226bab7c8e5aad9ef84da09e98c7ee9241d2b8c73ba3c8
+- path: grounding/governance/phase-handoff-schema.yml
+  role: governance
+  bytes: 7948
+  sha256: 5cf2c9aee5a1d2f483cf8762df24bbde91c94fa86585507da8de6a08260d76ae
+- path: grounding/governance/external-configuration-resolution-policy.yml
+  role: governance
+  bytes: 9539
+  sha256: f6a1ad2947933f35ba4b36915d3e7af457d6e1001a6455f638867984bfff20b4
+- path: grounding/governance/cosmos-mongodb-variant-policy.yml
+  role: governance
+  bytes: 9869
+  sha256: 4d11a62b87d0c7ba1d566f00bb2f9fd9bb6a1cb9c9f569f7dea44ca5d1970ff3
+- path: grounding/governance/shared-service-assessment-scope-schema.yml
+  role: governance
+  bytes: 5729
+  sha256: 9f96c76157917adf72659123d4ab7d6296a5e42d32b802d60f0c4e422d90fd1b
+- path: application-context/application-architecture-context.yml
+  role: approved_context_or_design_contract
+  bytes: 15334
+  sha256: 2a259b854c76c7698e0b0dbbc4431d8ca4d693227ca98c72eb57a2ea6cebad64
+- path: application-context/assessment-scope-context.yml
+  role: approved_context_or_design_contract
+  bytes: 1682
+  sha256: 1e4abddf7f1cd35cc3e3ae0709c776e543285d62fdec27ae266989b7f2e4c209
+- path: application-context/designs/Atlas-design.md
+  role: approved_context_or_design_contract
+  bytes: 7779
+  sha256: 3bed1d14782e811345e97910041ace2c21aab28f851d2bc0dce024df5d1efa7a
+- path: application-context/designs/Kafka-design.md
+  role: approved_context_or_design_contract
+  bytes: 5663
+  sha256: d5d748d9897b25a7d264ce3d1fb00a8a78c81ddbe428f8272287b6e8adccb02a
+- path: application-context/designs/Processing-design.md
+  role: approved_context_or_design_contract
+  bytes: 7198
+  sha256: 3f6ed42ddf53d924fca6777ab8ed5f254ff3c5dacc9a88611a9d5685de471e32
+- path: source/
+  role: assessed_source_snapshot
+  snapshot_identifier: sha256:8238ba2eb620f3b0c6708d50cd389d90d70c8b5a2b873b91ec4b1812d0aec2fd
+  files: 136
+  bytes: 50359531
+output_artifacts:
+  review_artifact: .copilot-tracking/reviews/2026-11-12/meitem-golden-rec-stats-research-review.md
+  review_sha256: c26f2377825eae8ce58f02e41d869bea6d7c1206d011e8760017b4e5997ed12c
+  review_bytes: 746625
+  expected_review_artifact_matched: true
+  handoff_summary: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+standards_loaded:
+- id: master
+  grounding_file: grounding/master/springboot-aks-active-active-master.md
+  version: 4.0.0
+  class: master_standard
+  activation_route: baseline_master
+  activation_signal: not_applicable
+  evaluation_mode: full
+  controls_evaluated: 86
+- id: mongodb
+  grounding_file: grounding/dependencies/springboot-mongodb.md
+  version: 1.1.0
+  class: dependency_standard
+  activation_route: production_dependency
+  activation_signal: production_code_evidence
+  evaluation_mode: full
+  controls_evaluated: 21
+- id: confluent-kafka
+  grounding_file: grounding/dependencies/springboot-confluent-kafka.md
+  version: 3.2.0
+  class: dependency_standard
+  activation_route: production_dependency
+  activation_signal: production_code_evidence
+  evaluation_mode: full
+  controls_evaluated: 47
+- id: http-client
+  grounding_file: grounding/dependencies/springboot-http-client.md
+  version: 2.2.0
+  class: dependency_standard
+  activation_route: production_dependency
+  activation_signal: production_code_evidence
+  evaluation_mode: full
+  controls_evaluated: 12
+- id: jvm-runtime
+  grounding_file: grounding/dependencies/jvm-runtime-resiliency.md
+  version: 1.1.0
+  class: dependency_standard
+  activation_route: production_dependency
+  activation_signal: repository_pattern_evidence
+  evaluation_mode: full
+  controls_evaluated: 22
+- id: aks-istio
+  grounding_file: grounding/dependencies/springboot-aks-istio.md
+  version: 2.2.0
+  class: dependency_standard
+  activation_route: approved_target_platform_capability
+  activation_signal: architecture_declared_capability
+  evaluation_mode: repository_verifiable_controls_only
+  controls_evaluated: 18
+assessment_domain_standards_loaded: []
+dependency_standard_gaps:
+- id: ibm-db2
+  gap_reason: entry_missing
+  downstream_action: not_assessed_until_governance_resolved
+- id: smtp-mail
+  gap_reason: entry_missing
+  downstream_action: not_assessed_until_governance_resolved
+control_result_summary:
+  controls_total: 206
+  by_status:
+    compliant: 35
+    non_compliant: 72
+    not_assessed: 20
+    not_applicable: 79
+    accepted_risk: 0
+  by_standard:
+  - standard: master
+    controls: 86
+    compliant: 15
+    non_compliant: 36
+    not_assessed: 3
+    not_applicable: 32
+    accepted_risk: 0
+  - standard: mongodb
+    controls: 21
+    compliant: 4
+    non_compliant: 13
+    not_assessed: 2
+    not_applicable: 2
+    accepted_risk: 0
+  - standard: confluent-kafka
+    controls: 47
+    compliant: 8
+    non_compliant: 8
+    not_assessed: 2
+    not_applicable: 29
+    accepted_risk: 0
+  - standard: http-client
+    controls: 12
+    compliant: 2
+    non_compliant: 3
+    not_assessed: 0
+    not_applicable: 7
+    accepted_risk: 0
+  - standard: jvm-runtime
+    controls: 22
+    compliant: 4
+    non_compliant: 4
+    not_assessed: 9
+    not_applicable: 5
+    accepted_risk: 0
+  - standard: aks-istio
+    controls: 18
+    compliant: 2
+    non_compliant: 8
+    not_assessed: 4
+    not_applicable: 4
+    accepted_risk: 0
+  not_assessed_by_reason:
+    external_endpoint_or_regional_values_required: 1
+    assessment_domain_disabled_container_build: 8
+    external_telemetry_agent_evidence_required: 1
+    deployed_mongodb_indexes_external: 1
+    inventory_evidence_not_cited_no_re_inventory: 1
+    deployed_kafka_topology_and_mirroring_external: 2
+    deployed_probe_and_termination_settings_external: 2
+    integration_unconfirmed_in_repository: 4
+  non_compliant_control_ids:
+  - APP-AA-002
+  - APP-AA-004
+  - APP-AA-005
+  - APP-AA-006
+  - APP-AA-007
+  - APP-AA-009
+  - APP-AA-010
+  - APP-AA-011
+  - APP-AA-012
+  - APP-AA-014
+  - APP-AA-015
+  - APP-AA-016
+  - APP-AA-017
+  - APP-AA-018
+  - APP-CACHE-001
+  - APP-CACHE-002
+  - APP-CACHE-003
+  - APP-LOG-002
+  - APP-WEB-002
+  - APP-CONF-012
+  - APP-CONF-013
+  - APP-HTTP-001
+  - APP-HTTP-002
+  - APP-HTTP-004
+  - APP-ASYNC-002
+  - APP-KAFKA-004
+  - APP-CACHE-004
+  - APP-CACHE-006
+  - APP-API-001
+  - APP-SUPPLY-001
+  - APP-CONF-014
+  - APP-DB-003
+  - APP-CORRECT-002
+  - APP-FALLBACK-001
+  - APP-OBS-002
+  - APP-OBS-003
+  - MONGO-002
+  - MONGO-003
+  - MONGO-004
+  - MONGO-006
+  - MONGO-008
+  - MONGO-009
+  - MONGO-010
+  - MONGO-011
+  - MONGO-014
+  - MONGO-017
+  - MONGO-018
+  - MONGO-020
+  - MONGO-021
+  - KAFKA-003
+  - KAFKA-007
+  - KAFKA-008
+  - KAFKA-011
+  - KAFKA-012
+  - KAFKA-AA-006
+  - KAFKA-ATLAS-002
+  - KAFKA-ATLAS-003
+  - HTTP-001
+  - HTTP-002
+  - HTTP-003
+  - JVM-004
+  - JVM-010
+  - JVM-016
+  - JVM-019
+  - AKS-ISTIO-001
+  - AKS-ISTIO-003
+  - AKS-ISTIO-012
+  - AKS-ISTIO-013
+  - AKS-ISTIO-014
+  - AKS-ISTIO-015
+  - AKS-ISTIO-016
+  - AKS-ISTIO-018
+finding_summary:
+  verified_findings: 26
+  conditional_findings: 0
+  finding_ids:
+  - F-001
+  - F-002
+  - F-003
+  - F-004
+  - F-005
+  - F-006
+  - F-007
+  - F-008
+  - F-009
+  - F-010
+  - F-011
+  - F-012
+  - F-013
+  - F-014
+  - F-015
+  - F-016
+  - F-017
+  - F-018
+  - F-019
+  - F-020
+  - F-021
+  - F-022
+  - F-023
+  - F-024
+  - F-025
+  - F-026
+  by_severity:
+    critical: 17
+    high: 8
+    medium: 1
+    low: 0
+  by_classification:
+    resiliency: 20
+    non_resiliency: 6
+  by_classification_and_severity:
+    resiliency:
+      critical: 15
+      high: 5
+      medium: 0
+      low: 0
+    non_resiliency:
+      critical: 2
+      high: 3
+      medium: 1
+      low: 0
+  findings:
+  - finding_id: F-001
+    title: Readiness contains only framework availability state, so loss of MongoDB server selection leaves every pod ready
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - traffic_eligibility
+    - availability
+    primary_control_id: APP-AA-007
+    related_control_ids:
+    - MONGO-014
+    - AKS-ISTIO-001
+    - AKS-ISTIO-003
+    - APP-AA-009
+    evidence_ids:
+    - EV-F-001-01
+    - EV-F-001-02
+    - EV-F-001-03
+    - EV-F-001-04
+    - EV-F-001-05
+    kafka_dependency_context: false
+  - finding_id: F-002
+    title: Long-running synchronous request work exceeds the 30 s graceful shutdown phase and has no termination behavior
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - graceful_termination
+    - traffic_eligibility
+    primary_control_id: JVM-016
+    related_control_ids:
+    - APP-AA-017
+    - AKS-ISTIO-012
+    evidence_ids:
+    - EV-F-002-01
+    - EV-F-002-02
+    - EV-F-002-03
+    - EV-F-002-04
+    - EV-F-002-05
+    kafka_dependency_context: false
+  - finding_id: F-003
+    title: Kafka consumer failure, lag and staleness produce no health, metric or alertable signal
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - failure_observability
+    primary_control_id: APP-AA-016
+    related_control_ids:
+    - KAFKA-007
+    - APP-KAFKA-004
+    - APP-OBS-002
+    - AKS-ISTIO-014
+    evidence_ids:
+    - EV-F-003-01
+    - EV-F-003-02
+    - EV-F-003-03
+    - EV-F-003-04
+    - EV-F-003-05
+    kafka_dependency_context: true
+  - finding_id: F-004
+    title: Outbound RestClient calls have no explicit deadline, no transient-failure retry and no token invalidation on 401
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - dependency_isolation
+    - retry_management
+    - recovery
+    primary_control_id: APP-AA-004
+    related_control_ids:
+    - HTTP-001
+    - APP-AA-005
+    - APP-HTTP-004
+    evidence_ids:
+    - EV-F-004-01
+    - EV-F-004-02
+    - EV-F-004-03
+    - EV-F-004-04
+    - EV-F-004-05
+    - EV-F-004-06
+    kafka_dependency_context: false
+  - finding_id: F-005
+    title: MongoDB operations have no socket-read, operation or query time limit, and configuration cannot add one
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - fault_tolerance
+    - availability
+    primary_control_id: MONGO-006
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-005-01
+    - EV-F-005-02
+    - EV-F-005-03
+    - EV-F-005-04
+    kafka_dependency_context: false
+  - finding_id: F-006
+    title: Dependency work runs on Tomcat request threads with no bulkhead, concurrency limit or circuit breaker
+    severity: high
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - dependency_isolation
+    - overload_protection
+    primary_control_id: APP-AA-006
+    related_control_ids:
+    - APP-HTTP-002
+    - HTTP-003
+    evidence_ids:
+    - EV-F-006-01
+    - EV-F-006-02
+    - EV-F-006-03
+    - EV-F-006-04
+    - EV-F-006-05
+    kafka_dependency_context: false
+  - finding_id: F-007
+    title: Blocking work runs on unbounded and nested pools and the JDK common pool, and request threads wait without bounds
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - overload_protection
+    - availability
+    primary_control_id: JVM-010
+    related_control_ids:
+    - APP-ASYNC-002
+    - APP-HTTP-001
+    - HTTP-002
+    evidence_ids:
+    - EV-F-007-01
+    - EV-F-007-02
+    - EV-F-007-03
+    - EV-F-007-04
+    - EV-F-007-05
+    - EV-F-007-06
+    kafka_dependency_context: false
+  - finding_id: F-008
+    title: MongoDB write concern, read concern and read-your-writes sessions are left to defaults, contrary to the approved Atlas consistency contract
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - durability
+    - state_recovery
+    primary_control_id: MONGO-002
+    related_control_ids:
+    - MONGO-003
+    - MONGO-004
+    evidence_ids:
+    - EV-F-008-01
+    - EV-F-008-02
+    - EV-F-008-03
+    - EV-F-008-04
+    - EV-F-008-05
+    kafka_dependency_context: false
+  - finding_id: F-009
+    title: Record-scoped documents carry no owningRegion, so writes cannot follow the approved Atlas zone-ownership contract
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - regional_failover
+    - availability
+    primary_control_id: MONGO-011
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-009-01
+    - EV-F-009-02
+    - EV-F-009-03
+    - EV-F-009-04
+    - EV-F-009-05
+    - EV-F-009-06
+    kafka_dependency_context: false
+  - finding_id: F-010
+    title: Attribute and ODS edits and their audit rows are separate non-transactional writes, and audit failures are swallowed
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - state_recovery
+    - durability
+    primary_control_id: MONGO-009
+    related_control_ids:
+    - APP-DB-003
+    evidence_ids:
+    - EV-F-010-01
+    - EV-F-010-02
+    - EV-F-010-03
+    - EV-F-010-04
+    - EV-F-010-05
+    kafka_dependency_context: false
+  - finding_id: F-011
+    title: Mutating operations and external side effects carry no operation identity or send record
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - retry_management
+    - durability
+    primary_control_id: APP-AA-011
+    related_control_ids:
+    - MONGO-008
+    - JVM-019
+    evidence_ids:
+    - EV-F-011-01
+    - EV-F-011-02
+    - EV-F-011-03
+    - EV-F-011-04
+    - EV-F-011-05
+    - EV-F-011-06
+    - EV-F-011-07
+    kafka_dependency_context: false
+  - finding_id: F-012
+    title: Kafka statistics and scan progress live in per-pod memory, and consumer restarts re-append the replayed window
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - state_recovery
+    - workload_ownership
+    primary_control_id: KAFKA-003
+    related_control_ids:
+    - APP-AA-010
+    evidence_ids:
+    - EV-F-012-01
+    - EV-F-012-02
+    - EV-F-012-03
+    - EV-F-012-04
+    - EV-F-012-05
+    - EV-F-012-06
+    - EV-F-012-07
+    kafka_dependency_context: true
+  - finding_id: F-013
+    title: The consumed topic is a compile-time literal, contrary to the approved contract to bind both regional origin topics
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - regional_failover
+    primary_control_id: KAFKA-011
+    related_control_ids:
+    - KAFKA-012
+    - KAFKA-ATLAS-002
+    - APP-CONF-014
+    evidence_ids:
+    - EV-F-013-01
+    - EV-F-013-02
+    - EV-F-013-03
+    kafka_dependency_context: true
+  - finding_id: F-014
+    title: Failed health-claims comparisons are reported as complete results or as HTTP 200 responses
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - fault_tolerance
+    - failure_observability
+    primary_control_id: APP-CORRECT-002
+    related_control_ids:
+    - APP-WEB-002
+    - APP-FALLBACK-001
+    - AKS-ISTIO-015
+    evidence_ids:
+    - EV-F-014-01
+    - EV-F-014-02
+    - EV-F-014-03
+    kafka_dependency_context: false
+  - finding_id: F-015
+    title: The attribute mapping is loaded once at startup and stays empty for the life of the pod after a MongoDB failure
+    severity: high
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - recoverability
+    - recovery
+    primary_control_id: APP-AA-014
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-015-01
+    - EV-F-015-02
+    kafka_dependency_context: false
+  - finding_id: F-016
+    title: Response caches have no TTL or eviction, cache 404 responses, and keep serving data this application has changed
+    severity: high
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - state_recovery
+    primary_control_id: APP-CACHE-003
+    related_control_ids:
+    - APP-CACHE-001
+    - APP-CACHE-004
+    - APP-CACHE-006
+    evidence_ids:
+    - EV-F-016-01
+    - EV-F-016-02
+    - EV-F-016-03
+    - EV-F-016-04
+    - EV-F-016-05
+    - EV-F-016-06
+    kafka_dependency_context: false
+  - finding_id: F-017
+    title: Unbounded MongoDB result sets and in-memory collections can exhaust the heap
+    severity: high
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - overload_protection
+    - availability
+    primary_control_id: MONGO-017
+    related_control_ids:
+    - JVM-004
+    - APP-CACHE-002
+    evidence_ids:
+    - EV-F-017-01
+    - EV-F-017-02
+    - EV-F-017-03
+    - EV-F-017-04
+    - EV-F-017-05
+    kafka_dependency_context: false
+  - finding_id: F-018
+    title: Telemetry has no region identity, MongoDB command metrics or propagated correlation
+    severity: high
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - failure_observability
+    - regional_failover
+    primary_control_id: APP-OBS-003
+    related_control_ids:
+    - APP-AA-015
+    - AKS-ISTIO-013
+    - MONGO-020
+    evidence_ids:
+    - EV-F-018-01
+    - EV-F-018-02
+    - EV-F-018-03
+    - EV-F-018-04
+    - EV-F-018-05
+    kafka_dependency_context: false
+  - finding_id: F-019
+    title: The publish API base URL defaults to a development host in westus, and the SMTP host has a hard-coded default
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - regional_failover
+    primary_control_id: APP-AA-002
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-019-01
+    - EV-F-019-02
+    kafka_dependency_context: false
+  - finding_id: F-020
+    title: No automated test exists, so timeout, health transition, shutdown, replay, Atlas election and regional behavior is unverified
+    severity: critical
+    classification: resiliency
+    non_resiliency_category: not_applicable
+    resiliency_domains:
+    - recovery
+    - regional_failover
+    primary_control_id: APP-AA-018
+    related_control_ids:
+    - MONGO-021
+    - KAFKA-008
+    - KAFKA-AA-006
+    - KAFKA-ATLAS-003
+    - AKS-ISTIO-018
+    evidence_ids:
+    - EV-F-020-01
+    - EV-F-020-02
+    - EV-F-020-03
+    - EV-F-020-04
+    kafka_dependency_context: true
+  - finding_id: F-021
+    title: 'Concurrent updates have no optimistic concurrency: whole-document replaces, read-then-write upgrades and read-checked uniqueness'
+    severity: critical
+    classification: non_resiliency
+    non_resiliency_category: correctness
+    resiliency_domains: []
+    primary_control_id: MONGO-010
+    related_control_ids:
+    - APP-AA-012
+    evidence_ids:
+    - EV-F-021-01
+    - EV-F-021-02
+    - EV-F-021-03
+    - EV-F-021-04
+    kafka_dependency_context: false
+  - finding_id: F-022
+    title: Credentials are committed in repository files, including MongoDB passwords in the packaged example configuration
+    severity: critical
+    classification: non_resiliency
+    non_resiliency_category: security
+    resiliency_domains: []
+    primary_control_id: AKS-ISTIO-016
+    related_control_ids:
+    - MONGO-018
+    evidence_ids:
+    - EV-F-022-01
+    - EV-F-022-02
+    - EV-F-022-03
+    - EV-F-022-04
+    kafka_dependency_context: false
+  - finding_id: F-023
+    title: State-changing and administrative APIs require no authentication
+    severity: high
+    classification: non_resiliency
+    non_resiliency_category: security
+    resiliency_domains: []
+    primary_control_id: APP-API-001
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-023-01
+    - EV-F-023-02
+    - EV-F-023-03
+    - EV-F-023-04
+    kafka_dependency_context: false
+  - finding_id: F-024
+    title: The whole UserProfile, including the password field, is stored in the MongoDB session store
+    severity: high
+    classification: non_resiliency
+    non_resiliency_category: security
+    resiliency_domains: []
+    primary_control_id: APP-LOG-002
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-024-01
+    - EV-F-024-02
+    - EV-F-024-03
+    kafka_dependency_context: false
+  - finding_id: F-025
+    title: Declared health, session and email-switch keys never bind or are never read, and bound configuration is not validated
+    severity: high
+    classification: non_resiliency
+    non_resiliency_category: correctness
+    resiliency_domains: []
+    primary_control_id: APP-CONF-013
+    related_control_ids:
+    - APP-CONF-012
+    evidence_ids:
+    - EV-F-025-01
+    - EV-F-025-02
+    - EV-F-025-03
+    - EV-F-025-04
+    - EV-F-025-05
+    - EV-F-025-06
+    kafka_dependency_context: false
+  - finding_id: F-026
+    title: Dynamic and off-BOM dependency versions can change runtime behavior without any regression test
+    severity: medium
+    classification: non_resiliency
+    non_resiliency_category: compatibility
+    resiliency_domains: []
+    primary_control_id: APP-SUPPLY-001
+    related_control_ids: []
+    evidence_ids:
+    - EV-F-026-01
+    - EV-F-026-02
+    - EV-F-026-03
+    - EV-F-026-04
+    - EV-F-026-05
+    kafka_dependency_context: false
+  priority: not_assigned_in_step_2
+resiliency_qualification:
+  policy_id: RESILIENCY-FINDING-QUALIFICATION
+  policy_version: 1.1.0
+  counts_by_class:
+    resiliency: 20
+    non_resiliency: 6
+  counts_by_class_and_priority: not_applicable_in_step_2 (priority assigned in Step 3A)
+scenario_summary:
+  kafka:
+    value: independent_regional_active_active
+    source: approved_application_architecture_context
+    context_id: not_provided
+    context_version: 1.0.0
+    policy_id: KAFKA-OPERATING-SCENARIO
+    policy_version: 3.4.0
+    rule_id: KAFKA-SCENARIO-006
+    validation_status: consistent
+    architecture_confirmation_required: false
+    processing_model: stateless_consumer
+    regional_processing_model: multi_active
+    external_side_effects: none
+    kafka_backed_state: none
+    deployed_topology_verified: false
+    evaluated_families:
+    - KAFKA-001..012
+    - KAFKA-AA-001..004
+    - KAFKA-AA-006..008
+    - KAFKA-ATLAS-001..003
+    not_applicable_families:
+    - KAFKA-AS-001..009
+    - KAFKA-DI-001..012
+    - KAFKA-DSE-AA-001..003
+    - KAFKA-AA-005 (Atlas pairing)
+  atlas_kafka_scenario:
+    policy_id: MONGODB-ATLAS-KAFKA-OPERATING-SCENARIO
+    policy_version: 1.0.0
+    resolution_status: consistent
+    kafka_rule_id: KAFKA-SCENARIO-006
+    joint_controls:
+      KAFKA-ATLAS-001: not_applicable
+      KAFKA-ATLAS-002: non_compliant
+      KAFKA-ATLAS-003: non_compliant
+    scope_bindings:
+      mongodb: in_scope
+      confluent-kafka: in_scope
+    deployed_topology_verified: false
+  mongodb_scope_bindings:
+  - integration_id: MDB-INT-001
+    service_key: mongodb
+    api_variant: native_mongodb
+    assessment_scope: in_scope
+  - integration_id: MDB-INT-002
+    service_key: mongodb
+    api_variant: native_mongodb
+    assessment_scope: in_scope
+  cosmos_mongodb_variant: not_applicable
+  dse_cassandra: not_applicable
+  architecture_conflict:
+    detected: false
+    code_finding_created: false
+    open_architecture_question: EG-C-009 (S2-FU-003)
+health_probe_coverage_summary:
+  controls_catalogued: 65
+  controls_listed: 65
+  evaluated_controls: 43
+  by_status:
+    compliant: 11
+    non_compliant: 18
+    not_assessed: 4
+    not_applicable: 32
+    accepted_risk: 0
+  not_loaded_standard_rows:
+    standard_not_activated: 14
+    assessment_domain_disabled: 8
+  linked_findings:
+  - F-001
+  - F-002
+  - F-003
+  - F-007
+  - F-011
+  - F-018
+  - F-020
+  external_probe_evidence_gaps:
+  - EG-G-001
+  - EG-G-002
+  - EG-G-003
+  - EG-G-004
+  liveness_compliant: true
+  readiness_finding: F-001
+  shutdown_finding: F-002
+  consumer_health_finding: F-003
+  health_key_configuration_finding: F-025
+evidence_summary:
+  applicable_findings: 26
+  findings_with_exact_excerpts: 26
+  findings_with_evidence_not_available: 0
+  findings_with_not_applicable_excerpts: 0
+  invented_excerpts: 0
+  evidence_items: 122
+  redacted_evidence_items: 4
+  snapshot_type: workspace_snapshot
+  snapshot_identifier: sha256:8238ba2eb620f3b0c6708d50cd389d90d70c8b5a2b873b91ec4b1812d0aec2fd
+shared_service_scope:
+  in_scope_evaluated:
+  - mongodb
+  - confluent-kafka
+  - aks-istio
+  cross_cutting_and_runtime_standards:
+  - http-client
+  - jvm-runtime
+  out_of_scope_not_evaluated:
+  - apim
+  - appgateway-glb
+  - azure-functions
+  - azure-managed-redis
+  - azure-sql
+  - cosmosdb
+  - dse-cassandra
+  - eventhubs
+  - keyvault
+  - postgresql
+  - storage-blob
+  services_without_registry_key:
+  - ibm-db2
+  - smtp-mail
+  recalculated: false
+external_configuration_resolution:
+  policy_id: EXTERNAL-CONFIG-RESOLUTION
+  policy_version: 1.1.0
+  config_client_detected: false
+  sources: []
+  key_counts_by_provenance:
+    repo_owned: 43
+    config_server_local_equivalent: 0
+    unresolved: 14
+  conflicts: []
+  recalculated: false
+key_decisions:
+- id: S2-D-001
+  summary: 'Rule 006 applied: KAFKA-001..012, KAFKA-AA-001..004 and 006..008 and KAFKA-ATLAS-001..003 evaluated; KAFKA-AS, KAFKA-DI, KAFKA-DSE-AA, KAFKA-AA-005 and MONGO-012 not_applicable.'
+- id: S2-D-002
+  summary: 'Consumer-and-admin-only Kafka use: producer, offset-completion and state-ownership controls (KAFKA-002, KAFKA-004, KAFKA-010, KAFKA-ATLAS-001, APP-KAFKA-002, APP-KAFKA-005, APP-KAFKA-006) not_applicable; replay safety, topic binding and consumer observability are findings (F-012, F-013, F-003).'
+- id: S2-D-003
+  summary: 'Approved Atlas and Kafka #contract rows treated as target requirements; repository contradictions became findings (F-001, F-008, F-009, F-013); missing deployed topology recorded as gaps.'
+- id: S2-D-004
+  summary: MongoDB driver defaults verified by Step 1 apply because URI options cannot be supplied (normalizeHost); write and read concern left to defaults (F-008) and unbounded socket read (F-005) are findings; pool, retryable writes and topology discovery are compliant.
+- id: S2-D-005
+  summary: 'Health: liveness compliant; readiness without MongoDB is F-001 against the Atlas Readiness row; deployed probe settings are EG-G-001 only; 22 health catalog rows of not-loaded standards are not_applicable with the reason.'
+- id: S2-D-006
+  summary: 'Spring Boot binding facts verified from cached 3.4.12 and 3.5.4 jars (S2-FWV-001): deprecated probe alias honored, management.endpoints.health.* and spring.session.store-type unbound, server.shutdown graceful with a 30 s phase.'
+- id: S2-D-007
+  summary: ibm-db2 and smtp-mail registry gaps preserved; no substitute standard; Db2 and SMTP facts recorded as S2-OBS-003 and routed as S2-FU-002.
+- id: S2-D-008
+  summary: Four credential-bearing excerpts redacted before hashing (EV-F-022-01 to EV-F-022-04); no credential literal or email address appears in the review.
+inventory_exceptions: []
+step2_inventory_exceptions: []
+architecture_evidence_follow_ups:
+- id: S2-FU-001
+  route_to: platform_and_deployment_owners
+  subject: Deployed probes and termination settings
+- id: S2-FU-002
+  route_to: architecture_governance_review
+  subject: Registry gaps ibm-db2 and smtp-mail
+- id: S2-FU-003
+  route_to: architecture_governance_review
+  subject: MEITEM source database and the Global Cluster target
+- id: S2-FU-004
+  route_to: kafka_platform_team
+  subject: Regional origin topics, mirroring and retention
+- id: S2-FU-005
+  route_to: build_owner
+  subject: Resolved runtime classpath
+- id: S2-FU-006
+  route_to: database_owners
+  subject: Cluster default write and read concern
+- id: S2-FU-007
+  route_to: producing_application_owners
+  subject: External producer event identity
+observations:
+- id: S2-OBS-001
+  subject: Probes enabled through a deprecated alias
+- id: S2-OBS-002
+  subject: Health-like business endpoints
+- id: S2-OBS-003
+  subject: Dependencies without a registry standard (ibm-db2, smtp-mail)
+- id: S2-OBS-004
+  subject: Usernames printed to stdout
+- id: S2-OBS-005
+  subject: Kafka shutdown ordering and MongoClient close
+unresolved_items:
+  step1_unresolved_items:
+  - EG-G-001
+  - EG-G-002
+  - EG-C-009
+  - ibm-db2
+  - smtp-mail
+  - UNC-D-004
+  - EG-D-002
+  - UNC-A-017
+  - UNC-A-001
+  - UNC-A-009
+  - UNC-E-001
+  - EG-A-001
+  - EG-A-003
+  step1_evidence_gap_count: 51
+  step1_uncertainty_count: 52
+  step2_follow_up_ids:
+  - S2-FU-001
+  - S2-FU-002
+  - S2-FU-003
+  - S2-FU-004
+  - S2-FU-005
+  - S2-FU-006
+  - S2-FU-007
+  questions_requiring_user: []
+handoff_exceptions: []
+next_phase:
+  phase: remediation_planning
+  next_agent: task-planner
+  required_authoritative_inputs:
+  - .copilot-tracking/reviews/2026-11-12/meitem-golden-rec-stats-research-review.md
+  - .copilot-tracking/research/2026-11-12/meitem-golden-rec-stats-research.md
+  handoff_summary_path: .copilot-tracking/reviews/handoffs/02-assessment-summary.yml
+  next_command: /03a-plan runDate=2026-11-12 taskSlug=meitem-golden-rec-stats planSlug=<plan-slug>
+validation:
+  review_validator:
+    script: Step 2 independent validator (reads the written review from disk and re-slices every excerpt from the source snapshot)
+    checks_run: 54
+    checks_failed: 0
+  snapshot_integrity:
+    before: 8238ba2eb620f3b0c6708d50cd389d90d70c8b5a2b873b91ec4b1812d0aec2fd
+    after: 8238ba2eb620f3b0c6708d50cd389d90d70c8b5a2b873b91ec4b1812d0aec2fd
+    file_count: 136
+    total_bytes: 50359531
+    unchanged: true
+  required_checks:
+  - check: handoff_file_exists
+    status: passed
+  - check: schema_identity_matches
+    status: passed
+  - check: source_artifacts_identified
+    status: passed
+  - check: counts_reconcile
+    status: passed
+  - check: stable_ids_preserved
+    status: passed
+  - check: unresolved_items_preserved
+    status: passed
+  - check: no_new_findings_or_decisions
+    status: passed
+  - check: next_phase_inputs_identified
+    status: passed
