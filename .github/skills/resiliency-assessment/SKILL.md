@@ -1,6 +1,6 @@
 ---
 name: resiliency-assessment
-description: 'Route new, resumed, or status-only resiliency assessments to HVE agents - Brought to you by microsoft/hve-core'
+description: 'Route resiliency assessments, Human SME plan amendments, and status checks to HVE agents - Brought to you by microsoft/hve-core'
 user-invocable: true
 compatibility: 'Requires Claude Opus 5.5 and the HVE Core agents declared by the workspace wrapper prompts'
 ---
@@ -34,12 +34,15 @@ Do not duplicate assessment, priority, classification, report, or closure rules 
 ## Quick start
 
 * `Start a new assessment`: resolve new-run inputs and return Step 1.
-* `Resume the assessment`: identify the existing run and return its next eligible step.
+* `Resume the assessment`: identify the existing run and return its next eligible step through Step 3B; if that chain is complete, report completion and stop.
 * `Check assessment status`: validate existing artifacts and report state without running anything.
+* `Apply the Human SME final report` or `Run Step 3C`: resolve the existing run and return `/03c-amendplan` only after validating its amendment prerequisites.
 * A named step: resolve that step only, validate its prerequisites, and confirm any overwrite.
 
-The orchestrator chains Steps 1 through 3B, stops for approval, then chains Steps 4 and 5 after approval.
-Step 3C runs only when a Human SME final report exists and is not yet applied; it is never part of the automatic 1-3B chain.
+The default orchestrator run chains Step 1, Step 2, Step 3A, then Step 3B and stops. Do not collect implementation approval or resolve another target after Step 3B in that run.
+A later explicit implementation request with approved scope may start the separate Step 4 and Step 5 chain.
+Step 3C is an optional, standalone step requiring a separate explicit request and a Human SME final report that is not yet applied.
+Never chain it automatically after Step 3B or continue from it into Step 4. After Step 3C, stop for explicit approval of the amended plan's implementation scope.
 Manual execution uses a fresh chat for each step.
 
 ## Step map
@@ -80,6 +83,22 @@ The Human SME final report is the generated report path with `-final` inserted b
 These derived names never establish run identity.
 Handoff paths are not run-scoped and cannot establish run identity either.
 
+## Human SME amendment state
+
+Resolve the original and `-final` report paths from the Step 3C wrapper for the selected run.
+Validate the original report, final report, Step 2 review, and Step 3A plan using the Step 3C authority; a final report alone is not sufficient.
+The Step 3C wrapper also binds the inventory, planning log, handoffs, optional report assembly, superseded directory, and validator. Preserve those bindings rather than inventing alternate paths.
+
+Compute the final report's SHA256 and compare it with the plan's `plan_amendment.source_artifacts.final_report_sha256`:
+
+* No final report: Step 3C is not applicable to automatic routing. For an explicit Step 3C request, report the exact missing path and stop.
+* Final report exists; no recorded matching hash: the amendment is pending. Execute Step 3C only on an explicit amendment request. For an implementation request, stop and return the standalone Step 3C invocation without executing it, even when implementation selectors were supplied.
+* Hash matches: the final report is already applied. Do not rerun Step 3C or request an overwrite; for an explicit Step 3C request, report that state and stop.
+
+For an amended plan, validate completion against Step 3C as well as its retained Step 3A requirements.
+Require the authority's amendment validator to report `PASSED` and its remaining completion checks to pass; a matching hash or regenerated handoff alone does not establish completion.
+Use only the plan path and version named by `implementation_authority` for subsequent Step 4 routing, never a superseded copy or either report.
+
 ## Routing procedure
 
 ### 1. Classify existing artifacts
@@ -100,6 +119,7 @@ An explicit step request takes precedence over automatic routing but never bypas
 For an explicit implementation request, target Step 4 after Step 3A and scope approval; a Step 3B report is not required.
 For an explicit review request, target Step 5 using the exact implementation record.
 Confirm before rerunning a step whose authoritative output already exists.
+Step 3C amends existing Step 2 and Step 3A artifacts by design. Applying a different final-report hash is a new amendment, not a request to rerun those earlier steps; apply the Step 3C authority's stop conditions.
 
 For automatic routing, apply the following rows from top to bottom within the selected run and implementation scope.
 An absent next output is eligible only when its actual required prerequisites are complete.
@@ -111,12 +131,14 @@ An absent next output is eligible only when its actual required prerequisites ar
 | Step 1 inventory is absent and no downstream artifact exists                       | Resolve Step 1                             |
 | Step 1 is complete; Step 2 findings are absent                                     | Resolve Step 2                             |
 | Step 2 is complete; Step 3A plan is absent                                         | Resolve Step 3A                            |
-| Step 3A is complete; a `-final` report exists whose SHA256 is not the plan's `plan_amendment.source_artifacts.final_report_sha256` | Resolve Step 3C            |
 | Step 3A is complete; Step 3B report is absent; no implementation request was made  | Resolve Step 3B                            |
-| Step 3A and Step 3B are complete; no implementation request was made               | Report assessment complete; await approval |
+| Step 3A and Step 3B are complete; no implementation request was made               | Report assessment complete; stop           |
 
 Do not start Step 4 merely because a plan or report exists.
-Do not resolve Step 4 while an unapplied `-final` report exists; resolve Step 3C first and report why.
+An existing `-final` report never adds Step 3C to automatic assessment routing.
+Do not resolve Step 4 while an unapplied `-final` report exists; stop and return the Step 3C invocation for a separate explicit amendment request.
+Resolving Step 3C does not extend an active assessment or implementation chain. Return its standalone invocation, then require a separate Step 4 approval after amendment completion.
+Do not regenerate Step 3B after Step 3C; the Human SME final report remains the presentation artifact.
 Explicit user-supplied implementation selectors can establish an implementation request, but must still satisfy the approval gate.
 For status or next-step requests, describe the selected action without executing it or requesting approval to execute it.
 If no row applies, report the unresolved state and required input rather than guessing.
@@ -126,10 +148,11 @@ If no row applies, report the unresolved state and required input rather than gu
 1. Read the target wrapper's bound `agent`, input names, defaults, and path bindings.
 2. Resolve only that step's required values from the request and validated run artifacts. Ask for missing values in one focused interaction.
 3. Validate all prerequisites declared by the authoritative prompt. Step numbering alone does not create a prerequisite.
-4. Before Step 4, require explicit approved `priorities`, `waves`, or `changeIds` from the user and apply the plan's approval conditions. All three cannot be empty.
-5. Preserve selectors literally. Step 4, not the router, resolves and freezes change IDs according to its authoritative prompt. Use `commitMode=none` unless the user explicitly chooses the supported `per_change` mode.
-6. Before Step 5, use `implementationArtifact` exactly as reported by Step 4 and validated against the selected run. Preserve its frozen change IDs; do not reselect scope.
-7. Return the resolved invocation. The caller executes, validates the resulting artifact, then asks this skill to resolve again.
+4. For Step 3C, pass supplied `smeName`, `smeRole`, and `smeRationale` unchanged. They are optional; leave missing values empty and let Step 3C record its governed approval metadata and open items.
+5. Before Step 4, require explicit approved `priorities`, `waves`, or `changeIds` from the user and apply the current authoritative plan's approval conditions. All three cannot be empty. After Step 3C, present the amended plan's available selectors and obtain explicit scope approval rather than carrying pre-amendment selectors forward automatically.
+6. Preserve selectors literally. Step 4, not the router, resolves and freezes change IDs according to its authoritative prompt. Use `commitMode=none` unless the user explicitly chooses the supported `per_change` mode.
+7. Before Step 5, use `implementationArtifact` exactly as reported by Step 4 and validated against the selected run. Preserve its frozen change IDs; do not reselect scope.
+8. Return the resolved invocation. The caller executes, validates the resulting artifact, then asks this skill to resolve again.
 
 ## Artifact paths
 
@@ -150,12 +173,15 @@ For non-path conflicts, apply repository governance precedence; stop when no dec
 * Handoff disagrees with its artifact: use the authoritative artifact and report the handoff exception.
 * Unknown bound agent: report the wrapper's exact `agent` value; do not substitute another agent.
 * Missing approval or unresolved plan condition: stop before Step 4 and request the specific decision.
+* Final report already applied: report the matching hash and authoritative plan version; do not rerun Step 3C.
+* Pending Human SME amendment: do not extend the assessment chain. For an implementation request, stop and return the standalone Step 3C invocation for a separate explicit amendment request.
 * Incomplete output: report the failed completion requirement; do not advance or automatically overwrite it.
 
 ## Response format
 
 Return intent, run identity, target step or stop reason, bound agent, wrapper and authority paths, validated prerequisite paths, expected output location when known, and the resolved slash command.
 List unresolved inputs, approval requirements, path divergences, and blockers separately.
+For Step 3C, also return the original and final report paths, amendment state, current plan version, expected amended review/plan/handoff/log paths, and the post-amendment Step 4 approval gate.
 Leave no required placeholder unresolved in a runnable command. Optional empty selectors are allowed.
 Do not claim execution or completion while routing, create a separate run index, or write assessment artifacts.
 
